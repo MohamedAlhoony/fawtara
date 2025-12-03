@@ -93,13 +93,10 @@ import { useThemeMode } from "@/lib/providers/ThemeProvider";
 import { useLocale, useTranslations } from "use-intl";
 import Image from "next/image";
 import LanguageSwitcher from "@/components/languageSwitcherButton";
-import NotificationBadge from "@/components/NotificationBadge";
 import { toast } from "react-toastify";
 import { useUser } from "@/lib/providers/UserProvider";
 import { FrontendPermissions } from "@/lib/constants/permissions";
-import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 // import { useMaintenanceStatus } from "@/hooks/useMaintenanceStatus";
-import { SleepModeOverlay } from "@/components/SleepModeOverlay";
 import { useInactivity } from "@/hooks/useInactivity";
 
 const drawerWidth = 240;
