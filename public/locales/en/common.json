@@ -34,12 +34,18 @@
       "clearFilters": "Clear Filters",
       "id": "ID",
       "invoiceNo": "Invoice No",
+      "details": "Details",
+      "viewDetails": "View Details",
       "statusLabels": {
         "NEW": "New",
         "ACTIVE": "Active",
         "REJECTED": "Rejected",
         "PAID": "Paid",
         "PAYMENT_PENDING": "Payment Pending"
+      },
+      "commission_Type": {
+        "FIXED": "Fixed",
+        "PERCENTAGE": "Percentage"
       },
       "status": "Status",
       "billIssuer": "Bill Issuer",

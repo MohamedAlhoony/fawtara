@@ -72,7 +72,7 @@ function Page() {
       ? { id: Number(searchParams.get("userId")) }
       : null
   );
-  // STS1 token filter state from URL
+  // STS1 token filter from URL
   const [sts1Token, setSts1Token] = useState<string>(
     searchParams.get("sts1token") || ""
   );
@@ -232,9 +232,10 @@ function Page() {
   const renderPDF = React.useCallback(
     (doc: jsPDF, invoice: any, userObj: any) => {
       const isRTL = locale?.startsWith("ar");
+      const currencyLabel = isRTL ? "دينار" : "LYD";
       const pageWidth = 210;
       const pageHeight = 297;
-      const marginX = 10; // reduced margin (was 20)
+      const marginX = 10;
       const align = isRTL ? "right" : "left";
       const startX = isRTL ? pageWidth - marginX : marginX;
 
@@ -250,7 +251,7 @@ function Page() {
       doc.addImage(khalesLogo, "PNG", pageWidth - 70, 10, 50, 18);
 
       // Footer image: decreased width and centered
-      const FOOTER_HEIGHT = 120; // keep your increased height
+      const FOOTER_HEIGHT = 130; // keep your increased height
       const FOOTER_WIDTH = 205; // decreased from full pageWidth (210)
       const footerX = (pageWidth - FOOTER_WIDTH) / 2;
 
@@ -261,35 +262,39 @@ function Page() {
         footerImg,
         "PNG",
         footerX,
-        pageHeight - FOOTER_HEIGHT - 10,
+        pageHeight - FOOTER_HEIGHT,
         FOOTER_WIDTH,
         FOOTER_HEIGHT
       );
 
-      // Header under the logo: Invoice No + Today's date (move up a bit)
-      doc.setFontSize(12); // smaller header font (was 13)
-      doc.setTextColor(30, 30, 30);
-      const headerY = 26; // was 32
-      const todayStr = new Date().toLocaleDateString(locale as any);
+      // Centered header: invoice no + date (top), then title
+      const centerX = pageWidth / 2;
+      const titleText = isRTL
+        ? "فاتورة شحن عداد الكهرباء"
+        : "Electric Meter Top-up Invoice";
+      const todayStr = formatDate(new Date(), locale);
       const invoiceLabel = isRTL ? "رقم الفاتورة" : "Invoice No";
-      const dateLabel = isRTL ? "تاريخ اليوم" : "Today";
-      //   doc.text(
-      //     `${invoiceLabel}: ${invoice?.invoice_no ?? "-"}`,
-      //     startX,
-      //     headerY,
-      //     { align }
-      //   );
-      //   doc.text(`${dateLabel}: ${todayStr}`, startX, headerY + 6, { align }); // tighter spacing
+      const dateLabel = isRTL ? "التاريخ" : "Date";
+
+      doc.setTextColor(30, 30, 30);
+      doc.setFontSize(11);
+      doc.text(`${invoiceLabel}: ${invoice?.invoice_no ?? "-"}`, centerX, 12, {
+        align: "center",
+      });
+      doc.text(`${dateLabel}: ${todayStr}`, centerX, 18, { align: "center" });
+
+      doc.setFontSize(18);
+      doc.text(titleText, centerX, 28, { align: "center" });
 
       // Compute fields from metadata as requested
       let meterNumber = "";
       let packageName = "";
-      let creditVentAmount = "0 دينار";
-      let serviceCharge = "0 دينار";
+      let creditVentAmount = `0 ${currencyLabel}`;
+      let serviceCharge = `0 ${currencyLabel}`;
       let sts1token = "";
-      let meterFee = "0 دينار";
+      let meterFee = `0 ${currencyLabel}`;
       let historicalFee = 0;
-      let otherFee = "0 دينار";
+      let otherFee = `0 ${currencyLabel}`;
 
       if (invoice?.metadata?.CreditVendTx?.STS1Token) {
         sts1token = invoice.metadata?.CreditVendTx?.STS1Token;
@@ -300,26 +305,26 @@ function Page() {
         packageName = pkg.startsWith("pkg_") ? pkg.replace("pkg_", "") : pkg;
       }
       if (invoice?.metadata?.CreditVendTx?.Amout) {
-        creditVentAmount = invoice.metadata?.CreditVendTx.Amout + " دينار";
+        creditVentAmount = `${invoice.metadata?.CreditVendTx.Amout} ${currencyLabel}`;
       }
       if (invoice?.metadata?.RecoveryTx?.Amout) {
-        otherFee = invoice.metadata?.RecoveryTx.Amout + " دينار";
+        otherFee = `${invoice.metadata?.RecoveryTx.Amout} ${currencyLabel}`;
       }
       if (invoice?.metadata?.ServiceChrgTx?.length) {
         invoice.metadata?.ServiceChrgTx.forEach((charge: any) => {
           if (charge.AccDesc == "chargefee") {
-            serviceCharge = charge.Amout + " دينار";
+            serviceCharge = `${charge.Amout} ${currencyLabel}`;
           } else if (
             charge.AccDesc == "resident fee" ||
             charge.AccDesc == "C&I"
           ) {
-            meterFee = charge.Amout + " دينار";
+            meterFee = `${charge.Amout} ${currencyLabel}`;
           } else if (String(charge.AccDesc || "").includes("historical")) {
             historicalFee += parseFloat(charge.Amout);
           }
         });
       }
-      const historicalFeeStr = (historicalFee || 0).toString() + " دينار";
+      const historicalFeeStr = `${historicalFee || 0} ${currencyLabel}`;
 
       // Bring data even more up
       let y = 48; // was 62
@@ -346,10 +351,13 @@ function Page() {
         invoice?.user?.full_name || invoice?.user?.name || "-"
       );
       drawRow(isRTL ? "رقم العداد" : "Meter Number", meterNumber || "-");
-      drawRow(isRTL ? "قيمة الباقة" : "Package", packageName || "-");
+      drawRow(
+        isRTL ? "قيمة الباقة" : "Package",
+        packageName ? `${packageName} ${currencyLabel}` : "-"
+      );
       drawRow(
         isRTL ? "تكلفة الخدمة" : "Invoice Total",
-        `${invoice?.invoice_total ?? "0"} ${isRTL ? "دينار" : "LYD"}`
+        `${invoice?.invoice_total ?? "0"} ${currencyLabel}`
       );
       drawRow(isRTL ? "أجرة العداد" : "Meter Fee", meterFee);
       drawRow(isRTL ? "رسوم المعاملة" : "Service Charge", serviceCharge);
@@ -647,6 +655,7 @@ function Page() {
                   <TableCell>{t("sts1Token")}</TableCell>
                   <TableCell>{t("user")}</TableCell>
                   <TableCell>{t("gecolTokenInfoCreatedAt")}</TableCell>
+                  <TableCell>{t("details") || "View Details"}</TableCell>
                   <TableCell>{t("print") || "Print"}</TableCell>
                 </TableRow>
               </TableHead>
@@ -686,18 +695,28 @@ function Page() {
                       <TableCell>{inv.invoice_total}</TableCell>
                       <TableCell>{paymentMethod?.name || "-"}</TableCell>
                       <TableCell>
-                        {installment?.commission_type || "-"}
+                        {installment?.commission_type === "FIXED"
+                          ? t(`commission_Type.${installment?.commission_type}`)
+                          : t(`commission_Type.PERCENTAGE`)}
                       </TableCell>
                       <TableCell>
                         {installment?.commission_value ?? "-"}
                       </TableCell>
                       <TableCell>
-                        {installment?.becom_commission_type ?? "-"}
+                        {installment?.becom_commission_type === "FIXED"
+                          ? t(
+                              `commission_Type.${installment?.becom_commission_type}`
+                            )
+                          : t(`commission_Type.PERCENTAGE`)}
                       </TableCell>
                       <TableCell>
                         {installment?.becom_commission_value ?? "-"}
                       </TableCell>
-                      <TableCell>{bankCommissionType ?? "-"}</TableCell>
+                      <TableCell>
+                        {bankCommissionType === "FIXED"
+                          ? t(`commission_Type.${bankCommissionType}`)
+                          : t(`commission_Type.PERCENTAGE`)}
+                      </TableCell>
                       <TableCell>{bankCommissionValue ?? "-"}</TableCell>
                       <TableCell>
                         {inv.is_prepaid ? t("yes") : t("no")}
@@ -709,6 +728,15 @@ function Page() {
                       <TableCell>
                         {formatDate(inv.gecol_token_info?.created_at, locale) ??
                           "-"}
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() => router.push(`/bills/${inv.id}`)}
+                        >
+                          {t("viewDetails") || "View Details"}
+                        </Button>
                       </TableCell>
                       <TableCell>
                         <Button

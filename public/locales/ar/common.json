@@ -40,6 +40,8 @@
       "paymentMethod": "طريقة الدفع",
       "commissionType": "نوع العمولة",
       "commissionValue": "قيمة العمولة",
+      "details": "التفاصيل",
+      "viewDetails": "عرض التفاصيل",
       "becomCommissionType": "نوع عمولة بيكوم",
       "becomCommissionValue": "قيمة عمولة بيكوم",
       "bankCommissionType": "نوع عمولة البنك",
@@ -48,8 +50,12 @@
       "isPrepaid": "مدفوع مسبقًا",
       "sts1Token": "رمز الشحن",
       "user": "المستخدم",
-      "gecolTokenInfoCreatedAt": "تاريخ إنشاء معلومات رمز الشركة العامة للكهرباء",
+      "gecolTokenInfoCreatedAt": "تاريخ الإنشاء",
       "invoiceStatus": "حالة الفاتورة",
+      "commission_Type": {
+        "FIXED": "ثابت",
+        "PERCENTAGE": "نسبة مئوية"
+      },
       "statusLabels": {
         "NEW": "جديد",
         "ACTIVE": "نشط",
