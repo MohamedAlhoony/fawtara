@@ -41,6 +41,7 @@ import { useLocale } from "use-intl";
 import { formatDate } from "@/utils/helpers";
 import PDFDialog from "@/components/PDFDialog/PDFDialog";
 import jsPDF from "jspdf";
+import Link from "next/link";
 
 function Page() {
   const t = useTranslations("app.bills");
@@ -721,7 +722,15 @@ function Page() {
                       <TableCell>
                         {inv.is_prepaid ? t("yes") : t("no")}
                       </TableCell>
-                      <TableCell>{sts1Token ?? "-"}</TableCell>
+                      <TableCell>
+                        {sts1Token && inv.gecol_token_info?.id ? (
+                          <Link href={`/gecol/tokenInfos/${inv.gecol_token_info.id}`}>
+                            {sts1Token}
+                          </Link>
+                        ) : (
+                          "-"
+                        )}
+                      </TableCell>
                       <TableCell>
                         {inv.user?.full_name || inv.user?.name || inv.user_id}
                       </TableCell>
@@ -733,7 +742,9 @@ function Page() {
                         <Button
                           size="small"
                           variant="text"
-                          onClick={() => router.push(`/bills/${inv.id}`)}
+                          onClick={() =>
+                            router.push(`/gecol/invoices/${inv.id}`)
+                          }
                         >
                           {t("viewDetails") || "View Details"}
                         </Button>

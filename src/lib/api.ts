@@ -90,3 +90,11 @@ export const getBillPaymentOrderById = async ({
 }): Promise<any> => {
   return api.get<any>(`/invoice-payment-orders/${billPaymentOrderId}`);
 };
+
+export const getGecolTokenInfo = async ({
+  gecolToken,
+}: {
+  gecolToken: string;
+}): Promise<any> => {
+  return api.get<any>(`gecol-token-infos/${gecolToken}`);
+};

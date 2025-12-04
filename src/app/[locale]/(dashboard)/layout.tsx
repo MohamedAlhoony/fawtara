@@ -120,7 +120,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         {
           title: t("dashboard.bills"),
           icon: (color: any) => <ReceiptLong color={color} />,
-          url: "/bills",
+          url: "/gecol/invoices",
           visible: true,
         },
         {
