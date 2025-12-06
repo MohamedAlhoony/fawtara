@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Animated network SVG — save as innovation_bg_moving.svg and embed inline or via <img> -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#04283b"/>
+      <stop offset="50%" stop-color="#06314b"/>
+      <stop offset="100%" stop-color="#031827"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)"/>
+
+  <!-- Group that will hold dynamic lines and nodes -->
+  <g id="lines" stroke="rgba(0,200,255,0.18)" stroke-width="1.2" stroke-linecap="round"></g>
+  <g id="dots" filter="url(#glow)"></g>
+
+  <!-- subtle moving particles for depth -->
+  <g id="particles" opacity="0.08"></g>
+
+  <script><![CDATA[
+    // Inline JS animates nodes and redraws lines each frame.
+    const svg = document.documentElement;
+    const W = 1920, H = 1280;
+    const NODES = 18; // number of nodes
+    const CONNECT = 4; // number of nearest neighbors to connect
+    const nodes = [];
+    const linesGroup = document.getElementById('lines');
+    const dotsGroup = document.getElementById('dots');
+    const partsGroup = document.getElementById('particles');
+
+    function rand(min, max){ return Math.random()*(max-min)+min; }
+
+    // initialize nodes
+    for(let i=0;i<NODES;i++){
+      nodes.push({
+        x: rand(0.05*W,0.95*W),
+        y: rand(0.05*H,0.95*H),
+        vx: rand(-0.25,0.25),
+        vy: rand(-0.25,0.25),
+        r: rand(2.8,6.5),
+        hue: rand(180,200)
+      });
+    }
+
+    // create particles for background depth
+    for(let i=0;i<40;i++){
+      const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      const px = rand(0, W), py = rand(0,H), pr = rand(0.6,3.2);
+      c.setAttribute('cx', px);
+      c.setAttribute('cy', py);
+      c.setAttribute('r', pr);
+      c.setAttribute('fill', 'white');
+      c.setAttribute('opacity', 0.02 + Math.random()*0.06);
+      partsGroup.appendChild(c);
+      // small floating
+      (function(el, sx, sy){
+        let t = rand(0,1000);
+        function update(){
+          t += 0.002 + Math.random()*0.002;
+          const nx = px + Math.sin(t*1.5 + sx)*6;
+          const ny = py + Math.cos(t + sy)*6;
+          el.setAttribute('cx', nx);
+          el.setAttribute('cy', ny);
+          requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      })(c, Math.random()*10, Math.random()*10);
+    }
+
+    // create SVG node elements
+    nodes.forEach((n)=>{
+      const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute('r', n.r);
+      c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', 'rgb(0,210,255)');
+      c.setAttribute('stroke-width', Math.max(1, n.r/3));
+      c.setAttribute('cx', n.x);
+      c.setAttribute('cy', n.y);
+      dotsGroup.appendChild(c);
+
+      const p = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      p.setAttribute('r', Math.max(0.7, n.r/2));
+      p.setAttribute('cx', n.x);
+      p.setAttribute('cy', n.y);
+      p.setAttribute('fill', 'rgb(0,200,255)');
+      p.setAttribute('opacity', 0.95);
+      dotsGroup.appendChild(p);
+      n.el = c;
+      n.core = p;
+    });
+
+    // helper to compute distance
+    function dist(a,b){ const dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+
+    // animation loop
+    function animate(){
+      // update positions
+      nodes.forEach(n=>{
+        n.x += n.vx;
+        n.y += n.vy;
+        // bounce edges softly
+        if(n.x < 20 || n.x > W-20) n.vx *= -1;
+        if(n.y < 20 || n.y > H-20) n.vy *= -1;
+
+        // gentle random drift
+        n.vx += (Math.random()-0.5)*0.02;
+        n.vy += (Math.random()-0.5)*0.02;
+        n.vx = Math.max(Math.min(n.vx, 0.9), -0.9);
+        n.vy = Math.max(Math.min(n.vy, 0.9), -0.9);
+      });
+
+      // rebuild lines: nearest neighbors
+      while(linesGroup.firstChild) linesGroup.removeChild(linesGroup.firstChild);
+      nodes.forEach((n, i)=>{
+        // find nearest neighbors
+        const others = nodes.map((o, idx)=> ({o, idx, d: dist(n,o)})).filter(x=>x.idx!==i).sort((a,b)=>a.d-b.d).slice(0,CONNECT);
+        others.forEach(o=>{
+          const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+          line.setAttribute('x1', n.x);
+          line.setAttribute('y1', n.y);
+          line.setAttribute('x2', o.o.x);
+          line.setAttribute('y2', o.o.y);
+          const alpha = Math.max(0.06, 0.28 - (o.d / 700)); // fade with distance
+          line.setAttribute('stroke', `rgba(0,200,255,${alpha})`);
+          line.setAttribute('stroke-width', Math.max(0.6, 1.2 - o.d/400));
+          linesGroup.appendChild(line);
+        });
+      });
+
+      // update node elements positions and pulse
+      const t = Date.now()/800;
+      nodes.forEach(n=>{
+        n.el.setAttribute('cx', n.x);
+        n.el.setAttribute('cy', n.y);
+        n.core.setAttribute('cx', n.x);
+        n.core.setAttribute('cy', n.y);
+        const pulse = 1 + Math.sin(t + n.x*0.01 + n.y*0.01)*0.12;
+        n.el.setAttribute('transform', `scale(${pulse})`);
+        n.core.setAttribute('opacity', 0.7 + Math.abs(Math.sin(t*1.1 + n.x*0.01))*0.3);
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    // interactive: slight attraction to mouse
+    let mx = -1000, my = -1000;
+    svg.addEventListener('mousemove', (e)=>{
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX; pt.y = e.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      mx = loc.x; my = loc.y;
+    });
+    svg.addEventListener('mouseleave', ()=>{ mx = -1000; my = -1000; });
+
+    // subtle effect: nodes attracted/repelled by mouse
+    function microAdjust(){
+      nodes.forEach(n=>{
+        const dx = mx - n.x, dy = my - n.y;
+        const d2 = dx*dx + dy*dy;
+        if(d2 < 25000 && d2>1){
+          const f = (1 - Math.sqrt(d2)/160) * 0.08;
+          n.vx += dx * 0.0008 * f;
+          n.vy += dy * 0.0008 * f;
+        }
+      });
+      setTimeout(microAdjust, 80);
+    }
+
+    // initialization
+    requestAnimationFrame(animate);
+    microAdjust();
+
+  ]]></script>
+</svg>

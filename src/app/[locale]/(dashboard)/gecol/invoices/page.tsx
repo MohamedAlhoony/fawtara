@@ -42,6 +42,7 @@ import { formatDate } from "@/utils/helpers";
 import PDFDialog from "@/components/PDFDialog/PDFDialog";
 import jsPDF from "jspdf";
 import Link from "next/link";
+import AddIcon from "@mui/icons-material/Add";
 
 function Page() {
   const t = useTranslations("app.bills");
@@ -54,7 +55,9 @@ function Page() {
 
   // Initialize filters from URL
   const [page, setPage] = useState(Number(searchParams.get("page") || 0));
-  const [rowsPerPage] = useState(Number(searchParams.get("rowsPerPage") || 10));
+  const [rowsPerPage, setRowsPerPage] = useState(
+    Number(searchParams.get("rowsPerPage") || 10)
+  );
   const [fromDate, setFromDate] = useState<string>(
     searchParams.get("fromDate") || ""
   );
@@ -395,7 +398,7 @@ function Page() {
     const res = await getInvoicesByBillIssuer({
       billIssuerId: billIssuerId as string,
       page: 1,
-      limit: 100000,
+      limit: 1000000,
       invoice_status: invoiceStatus,
       user_id: selectedUser?.id,
       from_date: fromDate || undefined,
@@ -503,6 +506,14 @@ function Page() {
               defaultExport(exportData);
             }}
           />
+          <Button
+            variant="contained"
+            color="primary"
+            startIcon={<AddIcon />}
+            onClick={() => router.push(`/${locale}/gecol/invoices/create`)}
+          >
+            {t("newInvoice", { default: "New Invoice" })}
+          </Button>
         </Box>
       </Toolbar>
 
@@ -626,6 +637,34 @@ function Page() {
         </Grid>
       </Grid>
 
+      {/* rowsPerPage selector */}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "flex-end",
+          mb: 1,
+        }}
+      >
+        <TextField
+          select
+          size="small"
+          label={t("rowsPerPage") || "Rows per page"}
+          value={rowsPerPage}
+          onChange={(e) => {
+            const value = Number(e.target.value) || 10;
+            setRowsPerPage(value);
+            setPage(0);
+          }}
+          sx={{ width: 160 }}
+        >
+          {[10, 25, 50, 100].map((opt) => (
+            <MenuItem key={opt} value={opt}>
+              {opt}
+            </MenuItem>
+          ))}
+        </TextField>
+      </Box>
+
       {isLoading ? (
         <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
           <CircularProgress />
@@ -724,7 +763,9 @@ function Page() {
                       </TableCell>
                       <TableCell>
                         {sts1Token && inv.gecol_token_info?.id ? (
-                          <Link href={`/gecol/tokenInfos/${inv.gecol_token_info.id}`}>
+                          <Link
+                            href={`/gecol/tokenInfos/${inv.gecol_token_info.id}`}
+                          >
                             {sts1Token}
                           </Link>
                         ) : (

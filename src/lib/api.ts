@@ -1,5 +1,9 @@
 import api from "@/lib/axios";
-
+import {
+  bankName as _bankName,
+  accountId as _accountId,
+  payment_method_identifier as _payment_method_identifier,
+} from "./const";
 export const login = async ({
   phoneNumber,
   password,
@@ -97,4 +101,43 @@ export const getGecolTokenInfo = async ({
   gecolToken: string;
 }): Promise<any> => {
   return api.get<any>(`gecol-token-infos/${gecolToken}`);
+};
+
+export const checkMeter = async ({
+  meterNumber,
+}: {
+  meterNumber: string;
+}): Promise<any> => {
+  return api.get<any>("/gecol/check-meter", {
+    params: { meter_number: meterNumber },
+  });
+};
+
+export const getAllPackages = async (): Promise<any> => {
+  return api.get<any>("/gecol/get-all-packages");
+};
+
+export const generateGecolToken = async ({
+  meterNumber,
+  bankName = _bankName,
+  accountId = _accountId,
+  packageName,
+  paymentMethodIdentifier = _payment_method_identifier,
+  phoneNumber,
+}: {
+  meterNumber: string;
+  bankName?: string;
+  accountId?: string;
+  packageName: string;
+  paymentMethodIdentifier?: string;
+  phoneNumber: string;
+}): Promise<any> => {
+  return api.post<any>("/gecol-token-infos/generate-token", {
+    meter_number: meterNumber,
+    bank_name: bankName,
+    account_id: accountId,
+    package_name: packageName,
+    payment_method_identifier: paymentMethodIdentifier,
+    phone_number: phoneNumber,
+  });
 };

@@ -108,7 +108,7 @@ export const Login = () => {
       sx={{
         width: "100%",
         height: "100%", // full viewport height
-        backgroundImage: "url(/images/pattern-background.jpg)", // from public folder
+        backgroundImage: "url(/images/innovated-bg.svg)", // from public folder
         backgroundSize: "cover", // scale image to cover box
         backgroundPosition: "center", // center the image
         backgroundRepeat: "no-repeat", // prevent tiling

@@ -10,3 +10,6 @@ export const CardFormat = [
 ];
 
 export const LibyanaBillIssuerId = "bac767c0-47b6-459b-a42e-1473e2f47290";
+export const bankName = "libyana_cash";
+export const accountId = "092";
+export const payment_method_identifier = "LIBYANA_CASH";
