@@ -141,3 +141,24 @@ export const generateGecolToken = async ({
     phone_number: phoneNumber,
   });
 };
+
+export const getGecolTokenInfos = async ({
+  from_date,
+  to_date,
+  status,
+  package_name,
+}: {
+  from_date?: string;
+  to_date?: string;
+  status?: string;
+  package_name?: string;
+}): Promise<any> => {
+  return api.get<any>("/gecol-token-infos", {
+    params: {
+      from_date,
+      to_date,
+      status,
+      package_name,
+    },
+  });
+};
