@@ -5,7 +5,7 @@ import { deleteCookie } from "@/utils/cookie";
 import { navigate } from "@/lib/actions";
 import { toast } from "react-toastify";
 // export const apiUrl = "http://160.19.97.180:3030";
-export const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+export const apiUrl = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 const api = axios.create({
   baseURL: apiUrl,
 });
