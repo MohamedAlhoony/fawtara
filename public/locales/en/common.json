@@ -29,7 +29,33 @@
       },
       "password": "Password"
     },
-
+    "meterRecords": {
+      "title": "GECOL Token Records",
+      "clearFilters": "Clear Filters",
+      "id": "ID",
+      "details": "Details",
+      "viewDetails": "View Details",
+      "code": "Code",
+      "meterNumber": "Meter number",
+      "user": "User",
+      "package": "Package",
+      "phoneNumber": "Phone number",
+      "amount": "Amount",
+      "statusLabel": "Status",
+      "paymentMethod": "Payment method",
+      "invoiceId": "Invoice",
+      "createdAt": "Created at",
+      "fromDate": "From date",
+      "toDate": "To date",
+      "all": "All",
+      "loadError": "Failed to load data",
+      "rowsPerPage": "Rows per page",
+      "status": {
+        "completed": "Completed",
+        "failed": "Failed",
+        "rejected": "Rejected"
+      }
+    },
     "generateGecolToken": {
       "title": "New invoice",
       "back": "Back",

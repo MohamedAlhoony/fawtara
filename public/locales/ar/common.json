@@ -102,6 +102,33 @@
       "print": "طباعة",
       "printFileName": "إيصال الفاتورة"
     },
+    "meterRecords": {
+      "title": "سجلات العدادات",
+      "details": "التفاصيل",
+      "viewDetails": "عرض التفاصيل",
+      "clearFilters": "مسح الفلاتر",
+      "id": "المعرف",
+      "code": "الرمز",
+      "meterNumber": "رقم العداد",
+      "user": "المستخدم",
+      "package": "الباقة",
+      "phoneNumber": "رقم الهاتف",
+      "amount": "المبلغ",
+      "statusLabel": "الحالة",
+      "paymentMethod": "طريقة الدفع",
+      "invoiceId": "الفاتورة",
+      "createdAt": "تاريخ الإنشاء",
+      "fromDate": "من تاريخ",
+      "toDate": "إلى تاريخ",
+      "all": "الكل",
+      "loadError": "فشل في جلب البيانات",
+      "rowsPerPage": "عدد الصفوف في الصفحة",
+      "status": {
+        "completed": "مكتمل",
+        "failed": "فشل",
+        "rejected": "مرفوض"
+      }
+    },
     "generateGecolToken": {
       "title": "فاتورة جديدة",
       "back": "رجوع",

@@ -147,11 +147,15 @@ export const getGecolTokenInfos = async ({
   to_date,
   status,
   package_name,
+  page,
+  limit,
 }: {
   from_date?: string;
   to_date?: string;
-  status?: string;
+  status?: "completed" | "failed" | "rejected";
   package_name?: string;
+  page?: number;
+  limit?: number;
 }): Promise<any> => {
   return api.get<any>("/gecol-token-infos", {
     params: {
@@ -159,6 +163,16 @@ export const getGecolTokenInfos = async ({
       to_date,
       status,
       package_name,
+      page,
+      limit,
     },
   });
+};
+
+export const gecolFindByMeterNumber = async ({
+  meterNumber,
+}: {
+  meterNumber: string;
+}): Promise<any> => {
+  return api.get<any>(`/gecol-token-infos/find-by-meter-number/${meterNumber}`);
 };

@@ -126,7 +126,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         {
           title: t("dashboard.meterReadings"),
           icon: (color: any) => <Assessment color={color} />,
-          url: "/meter-readings",
+          url: "/gecol/tokenInfos",
           visible: true,
         },
       ],
