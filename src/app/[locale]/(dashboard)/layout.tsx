@@ -113,6 +113,25 @@ function Layout({ children }: { children: React.ReactNode }) {
   const t = useTranslations("app"); // Use translations for layout strings
   const sideBarList = [
     {
+      sectionTitle: t("dashboard.customersManagement"),
+      icon: <Group />,
+      visible: true,
+      subItems: [
+        {
+          title: t("dashboard.customers"),
+          icon: (color: any) => <Group color={color} />,
+          url: "/customers",
+          visible: true,
+        },
+        {
+          title: t("dashboard.newCustomer"),
+          icon: (color: any) => <PersonAdd color={color} />,
+          url: "/customers/create",
+          visible: true,
+        },
+      ],
+    },
+    {
       sectionTitle: t("dashboard.electricityBills"),
       icon: <FlashOn />,
       visible: true,

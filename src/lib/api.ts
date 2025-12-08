@@ -176,3 +176,18 @@ export const gecolFindByMeterNumber = async ({
 }): Promise<any> => {
   return api.get<any>(`/gecol-token-infos/find-by-meter-number/${meterNumber}`);
 };
+
+export const getCustomers = async ({
+  page,
+  limit,
+}: {
+  page: number;
+  limit: number;
+}): Promise<any> => {
+  return api.get<any>("/customers-list", {
+    params: {
+      page,
+      limit,
+    },
+  });
+};

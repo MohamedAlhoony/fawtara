@@ -52,13 +52,13 @@ export const Login = () => {
   // const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null);
 
   // Warn if reCAPTCHA site key is missing
-  useEffect(() => {
-    if (!process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
-      console.error(
-        "NEXT_PUBLIC_RECAPTCHA_SITE_KEY is not configured in environment variables"
-      );
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (!process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
+  //     console.error(
+  //       "NEXT_PUBLIC_RECAPTCHA_SITE_KEY is not configured in environment variables"
+  //     );
+  //   }
+  // }, []);
 
   // const router = useRouter();
   const mutation = useMutation({
