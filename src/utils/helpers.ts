@@ -1,4 +1,4 @@
-export const phoneRegex = /^(091|092|093|094|095)\d{7}$/; // local phone number regex
+export const phoneRegex = /^(91|92|93|94|95)\d{7}$/; // local phone number regex
 export const globalPhoneRegex =
   /^(?:\+\d{1,3}\d{7,14}|(091|092|093|094|095)\d{7})$/; // global and local phone number regex
 export const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; // Email regex

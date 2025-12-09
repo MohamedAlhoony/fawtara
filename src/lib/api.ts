@@ -191,3 +191,144 @@ export const getCustomers = async ({
     },
   });
 };
+
+export const sendOtpToCreateCustomer = async ({
+  name,
+  bank_account,
+  phone,
+  whatsapp_no,
+  email,
+  national_number,
+  passport_number,
+  profile_number,
+}: {
+  name: string;
+  bank_account: string;
+  phone: string;
+  whatsapp_no: string;
+  email: string;
+  national_number: string;
+  passport_number: string;
+  profile_number: string;
+}): Promise<any> => {
+  return api.post<any>("/customers/send-otp-to-create", {
+    name,
+    bank_account,
+    phone,
+    whatsapp_no,
+    email,
+    national_number,
+    passport_number,
+    profile_number,
+  });
+};
+
+export const verifyOtpToCreateCustomer = async ({
+  name,
+  bank_account,
+  phone,
+  whatsapp_no,
+  email,
+  national_number,
+  passport_number,
+  profile_number,
+  otp,
+}: {
+  name: string;
+  bank_account: string;
+  phone: string;
+  whatsapp_no: string;
+  email: string;
+  national_number: string;
+  passport_number: string;
+  profile_number: string;
+  otp: string;
+}): Promise<any> => {
+  return api.post<any>("/customers", {
+    name,
+    bank_account,
+    phone,
+    whatsapp_no,
+    email,
+    national_number,
+    passport_number,
+    profile_number,
+    otp,
+  });
+};
+
+export const updateCustomer = async ({
+  id,
+  name,
+  bank_account,
+  phone,
+  whatsapp_no,
+  email,
+  national_number,
+  passport_number,
+  profile_number,
+}: {
+  id: string;
+  name: string;
+  bank_account: string;
+  phone: string;
+  whatsapp_no: string;
+  email: string;
+  national_number: string;
+  passport_number: string;
+  profile_number: string;
+}): Promise<any> => {
+  return api.post<any>(`/customers/${id}?_method=PUT`, {
+    name,
+    bank_account,
+    phone,
+    whatsapp_no,
+    email,
+    national_number,
+    passport_number,
+    profile_number,
+  });
+};
+
+export const getCustomerDetails = async ({
+  id,
+}: {
+  id: string;
+}): Promise<any> => {
+  // backend currently returns `{ id, name, ... }` directly (no `data` wrapper)
+  const res = await api.get<any>(`/customers/${id}`);
+  return res.data;
+};
+
+export const createSubCustomer = async ({
+  name,
+  bank_account,
+  phone,
+  whatsapp_no = "",
+  email = "",
+  customer_id,
+}: {
+  name: string;
+  bank_account: string;
+  phone: string;
+  whatsapp_no?: string;
+  email?: string;
+  customer_id: number;
+}): Promise<any> => {
+  return api.post<any>("/sub-customers", {
+    name,
+    bank_account,
+    phone,
+    whatsapp_no,
+    email,
+    customer_id,
+  });
+};
+
+export const getCustomerSubCustomers = async ({
+  id,
+}: {
+  id: string;
+}): Promise<any> => {
+  return api.get<any>(`customers/all-sub-customers/${id}`);
+};

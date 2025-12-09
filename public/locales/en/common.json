@@ -242,6 +242,108 @@
       "createSubCustomer": "Create sub-customer",
       "viewSubCustomers": "View sub-customers",
       "loadError": "Failed to load customers."
+    },
+    "createCustomer": {
+      "title": "Create Customer",
+      "name": "Name",
+      "bankAccount": "Bank Account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "nationalNumber": "National Number",
+      "passportNumber": "Passport Number",
+      "profileNumber": "Profile Number",
+      "createButton": "Create Customer",
+      "messages": {
+        "nameIsRequired": "Name is required.",
+        "nameMinLength": "Name must be at least 10 characters.",
+        "phoneIsRequired": "Phone number is required.",
+        "invalidPhone": "Invalid phone number.",
+        "invalidEmail": "Invalid email address.",
+        "nationalNumberIsRequired": "National number is required."
+      },
+      "otpDialog": {
+        "title": "Verify OTP",
+        "description": "We have sent a one-time password (OTP) to the provided phone number. Please enter it below to confirm creating the customer.",
+        "otpLabel": "OTP Code",
+        "cancel": "Cancel",
+        "confirm": "Confirm"
+      }
+    },
+    "updateCustomer": {
+      "title": "Update Customer",
+      "loading": "Loading customer data...",
+      "name": "Name",
+      "bankAccount": "Bank Account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "nationalNumber": "National Number",
+      "passportNumber": "Passport Number",
+      "profileNumber": "Profile Number",
+      "updateButton": "Update Customer",
+      "messages": {
+        "nameIsRequired": "Name is required.",
+        "nameMinLength": "Name must be at least 10 characters.",
+        "phoneIsRequired": "Phone number is required.",
+        "invalidPhone": "Invalid phone number.",
+        "invalidEmail": "Invalid email address.",
+        "nationalNumberIsRequired": "National number is required."
+      }
+    },
+    "createSubCustomer": {
+      "title": "Create Sub-Customer",
+      "name": "Name",
+      "bankAccount": "Bank Account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "createButton": "Create Sub-Customer",
+      "messages": {
+        "nameIsRequired": "Name is required.",
+        "nameMinLength": "Name must be at least 3 characters.",
+        "bankAccountIsRequired": "Bank account is required.",
+        "phoneIsRequired": "Phone number is required.",
+        "invalidPhone": "Invalid phone number.",
+        "invalidEmail": "Invalid email address."
+      }
+    },
+    "customerDetails": {
+      "title": "Customer details",
+      "back": "Back",
+      "loadError": "Failed to load customer details.",
+      "section_customerData": "Customer data",
+      "section_userData": "User data",
+      "section_subCustomers": "Sub customers",
+      "subCustomersLoadError": "Failed to load sub customers.",
+      "noSubCustomers": "No sub customers found.",
+      "id": "ID",
+      "name": "Name",
+      "bankAccount": "Bank account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "email": "Email",
+      "profileNumber": "Profile number",
+      "nationalNumber": "National number",
+      "passportNumber": "Passport number",
+      "billIssuerId": "Bill issuer ID",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "userName": "Username",
+      "userFullName": "User full name",
+      "userPhone": "User phone",
+      "subCustomerId": "Sub customer ID",
+      "options": "Options",
+      "edit": "Edit",
+      "viewDetails": "View details",
+      "details": "Details",
+      "subCustomerName": "Sub customer name",
+      "subCustomerPhone": "Sub customer phone",
+      "subCustomerBankAccount": "Sub customer bank account",
+      "subCustomerCreatedAt": "Sub customer created at"
+    },
+    "common": {
+      "cancel": "Cancel"
     }
   }
 }

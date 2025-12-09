@@ -242,6 +242,108 @@
       "createSubCustomer": "إنشاء زبون فرعي",
       "viewSubCustomers": "عرض الزبائن الفرعيين",
       "loadError": "فشل تحميل قائمة الزبائن."
+    },
+    "createCustomer": {
+      "title": "زبون جديد",
+      "name": "الاسم",
+      "bankAccount": "الحساب البنكي",
+      "phone": "الهاتف",
+      "whatsapp": "واتساب",
+      "email": "البريد الإلكتروني",
+      "nationalNumber": "الرقم الوطني",
+      "passportNumber": "رقم الجواز",
+      "profileNumber": "رقم الملف",
+      "createButton": "إنشاء زبون",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب.",
+        "nameMinLength": "يجب أن يكون الاسم 10 أحرف على الأقل.",
+        "phoneIsRequired": "رقم الهاتف مطلوب.",
+        "invalidPhone": "رقم الهاتف غير صالح.",
+        "invalidEmail": "البريد الإلكتروني غير صالح.",
+        "nationalNumberIsRequired": "الرقم الوطني مطلوب."
+      },
+      "otpDialog": {
+        "title": "تأكيد رمز التحقق",
+        "description": "تم إرسال رمز تحقق لمرة واحدة (OTP) إلى رقم الهاتف المدخل، يرجى إدخاله أدناه لتأكيد إنشاء الزبون.",
+        "otpLabel": "رمز التحقق",
+        "cancel": "إلغاء",
+        "confirm": "تأكيد"
+      }
+    },
+    "updateCustomer": {
+      "title": "تحديث الزبون",
+      "loading": "جاري تحميل بيانات الزبون...",
+      "name": "الاسم",
+      "bankAccount": "الحساب البنكي",
+      "phone": "الهاتف",
+      "whatsapp": "واتساب",
+      "email": "البريد الإلكتروني",
+      "nationalNumber": "الرقم الوطني",
+      "passportNumber": "رقم الجواز",
+      "profileNumber": "رقم الملف",
+      "updateButton": "تحديث الزبون",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب.",
+        "nameMinLength": "يجب أن يكون الاسم 10 أحرف على الأقل.",
+        "phoneIsRequired": "رقم الهاتف مطلوب.",
+        "invalidPhone": "رقم الهاتف غير صالح.",
+        "invalidEmail": "البريد الإلكتروني غير صالح.",
+        "nationalNumberIsRequired": "الرقم الوطني مطلوب."
+      }
+    },
+    "createSubCustomer": {
+      "title": "إضافة زبون فرعي",
+      "name": "الاسم",
+      "bankAccount": "الحساب البنكي",
+      "phone": "رقم الهاتف",
+      "whatsapp": "واتساب",
+      "email": "البريد الإلكتروني",
+      "createButton": "إضافة زبون فرعي",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب.",
+        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "bankAccountIsRequired": "رقم الحساب البنكي مطلوب.",
+        "phoneIsRequired": "رقم الهاتف مطلوب.",
+        "invalidPhone": "رقم الهاتف غير صالح.",
+        "invalidEmail": "البريد الإلكتروني غير صالح."
+      }
+    },
+    "customerDetails": {
+      "title": "تفاصيل الزبون",
+      "back": "رجوع",
+      "loadError": "فشل في تحميل تفاصيل الزبون.",
+      "section_customerData": "بيانات الزبون",
+      "section_userData": "بيانات المستخدم",
+      "section_subCustomers": "الزبائن الفرعيين",
+      "subCustomersLoadError": "فشل في تحميل الزبائن الفرعيين.",
+      "noSubCustomers": "لا يوجد زبائن فرعيين.",
+      "id": "الرقم التعريفي",
+      "name": "الاسم",
+      "bankAccount": "رقم الحساب البنكي",
+      "phone": "رقم الهاتف",
+      "whatsapp": "رقم الواتساب",
+      "email": "البريد الإلكتروني",
+      "profileNumber": "رقم الملف",
+      "nationalNumber": "الرقم الوطني",
+      "passportNumber": "رقم جواز السفر",
+      "billIssuerId": "رقم مُصدر الفاتورة",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "تاريخ التعديل",
+      "userName": "اسم المستخدم",
+      "userFullName": "الاسم الكامل للمستخدم",
+      "userPhone": "هاتف المستخدم",
+      "subCustomerId": "رقم الزبون الفرعي",
+      "subCustomerName": "اسم الزبون الفرعي",
+      "subCustomerPhone": "هاتف الزبون الفرعي",
+      "subCustomerBankAccount": "حساب الزبون الفرعي البنكي",
+      "options": "الخيارات",
+      "edit": "تعديل",
+      "viewDetails": "عرض التفاصيل",
+      "details": "التفاصيل",
+      "subCustomerCreatedAt": "تاريخ إنشاء الزبون الفرعي"
+    },
+    "common": {
+      "cancel": "إلغاء"
     }
   }
 }

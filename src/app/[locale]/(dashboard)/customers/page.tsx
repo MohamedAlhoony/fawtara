@@ -88,7 +88,7 @@ function Page() {
   const handleEdit = () => {
     if (!selectedCustomerId) return;
     // adjust route as needed
-    router.push(`/${locale}/customers/${selectedCustomerId}/edit`);
+    router.push(`/${locale}/customers/${selectedCustomerId}/update`);
     handleCloseMenu();
   };
 
