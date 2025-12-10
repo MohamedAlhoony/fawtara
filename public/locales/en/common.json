@@ -344,6 +344,80 @@
     },
     "common": {
       "cancel": "Cancel"
+    },
+    "subCustomers": {
+      "title": "Sub Customers",
+      "id": "ID",
+      "name": "Name",
+      "bankAccount": "Bank account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "email": "Email",
+      "customer": "Customer",
+      "user": "User",
+      "details": "Details",
+      "options": "Options",
+      "viewDetails": "View details",
+      "create": "Create sub customer",
+      "search": "Search",
+      "edit": "Edit",
+      "loadError": "Failed to load data"
+    },
+    "updateSubCustomer": {
+      "title": "Update Sub-Customer",
+      "name": "Name",
+      "bankAccount": "Bank Account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "updateButton": "Update Sub-Customer",
+      "messages": {
+        "nameIsRequired": "Name is required.",
+        "nameMinLength": "Name must be at least 3 characters.",
+        "bankAccountIsRequired": "Bank account is required.",
+        "phoneIsRequired": "Phone number is required.",
+        "invalidPhone": "Invalid phone number.",
+        "invalidEmail": "Invalid email address."
+      }
+    },
+    "subCustomerDetails": {
+      "title": "Sub-customer details",
+      "loadError": "Failed to load sub customer details.",
+      "back": "Back",
+
+      "id": "ID",
+      "name": "Name",
+      "bankAccount": "Bank account",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "email": "Email",
+      "customerId": "Customer ID",
+      "userId": "User ID",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+
+      "customerName": "Customer name",
+      "customerBankAccount": "Customer bank account",
+      "customerPhone": "Customer phone",
+      "customerWhatsapp": "Customer WhatsApp number",
+      "customerEmail": "Customer email",
+      "customerProfileNumber": "Customer profile number",
+      "customerNationalNumber": "Customer national number",
+      "customerPassportNumber": "Customer passport number",
+      "customerBillIssuerId": "Customer bill issuer ID",
+      "customerCreatedAt": "Customer created at",
+      "customerUpdatedAt": "Customer updated at",
+
+      "userName": "User name",
+      "userFullName": "User full name",
+      "userPhone": "User phone",
+      "userEmail": "User email",
+      "userCreatedAt": "User created at",
+      "userUpdatedAt": "User updated at",
+
+      "section_subCustomerData": "Sub-customer data",
+      "section_customerData": "Customer data",
+      "section_userData": "User data"
     }
   }
 }

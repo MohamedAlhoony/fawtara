@@ -344,6 +344,80 @@
     },
     "common": {
       "cancel": "إلغاء"
+    },
+    "subCustomers": {
+      "title": "الزبائن الفرعيين",
+      "id": "المعرف",
+      "name": "الاسم",
+      "bankAccount": "الحساب البنكي",
+      "phone": "رقم الجوال",
+      "whatsapp": "رقم الواتساب",
+      "email": "البريد الإلكتروني",
+      "customer": "الزبون الرئيسي",
+      "user": "المستخدم",
+      "details": "التفاصيل",
+      "options": "الخيارات",
+      "viewDetails": "عرض التفاصيل",
+      "create": "إنشاء زبون فرعي",
+      "search": "بحث",
+      "edit": "تعديل",
+      "loadError": "فشل في تحميل البيانات"
+    },
+    "updateSubCustomer": {
+      "title": "تعديل الزبون الفرعي",
+      "name": "الاسم",
+      "bankAccount": "الحساب البنكي",
+      "phone": "رقم الجوال",
+      "whatsapp": "رقم الواتساب",
+      "email": "البريد الإلكتروني",
+      "updateButton": "تحديث الزبون الفرعي",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب.",
+        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "bankAccountIsRequired": "رقم الحساب البنكي مطلوب.",
+        "phoneIsRequired": "رقم الجوال مطلوب.",
+        "invalidPhone": "رقم الجوال غير صالح.",
+        "invalidEmail": "البريد الإلكتروني غير صالح."
+      }
+    },
+    "subCustomerDetails": {
+      "title": "تفاصيل الزبون الفرعي",
+      "loadError": "فشل في تحميل بيانات الزبون الفرعي.",
+      "back": "رجوع",
+
+      "id": "المعرف",
+      "name": "الاسم",
+      "bankAccount": "رقم الحساب البنكي",
+      "phone": "رقم الجوال",
+      "whatsapp": "رقم الواتساب",
+      "email": "البريد الإلكتروني",
+      "customerId": "معرف الزبون",
+      "userId": "معرف المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "تاريخ التعديل",
+
+      "customerName": "اسم الزبون",
+      "customerBankAccount": "الحساب البنكي للزبون",
+      "customerPhone": "جوال الزبون",
+      "customerWhatsapp": "واتساب الزبون",
+      "customerEmail": "البريد الإلكتروني للزبون",
+      "customerProfileNumber": "رقم ملف الزبون",
+      "customerNationalNumber": "الرقم الوطني للزبون",
+      "customerPassportNumber": "رقم جواز سفر الزبون",
+      "customerBillIssuerId": "معرف مُصدر الفاتورة للزبون",
+      "customerCreatedAt": "تاريخ إنشاء الزبون",
+      "customerUpdatedAt": "تاريخ تعديل بيانات الزبون",
+
+      "userName": "اسم المستخدم",
+      "userFullName": "الاسم الكامل للمستخدم",
+      "userPhone": "هاتف المستخدم",
+      "userEmail": "البريد الإلكتروني للمستخدم",
+      "userCreatedAt": "تاريخ إنشاء المستخدم",
+      "userUpdatedAt": "تاريخ تعديل بيانات المستخدم",
+
+      "section_subCustomerData": "بيانات الزبون الفرعي",
+      "section_customerData": "بيانات الزبون الرئيسي",
+      "section_userData": "بيانات المستخدم"
     }
   }
 }

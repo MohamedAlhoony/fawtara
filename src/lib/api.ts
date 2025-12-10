@@ -295,9 +295,15 @@ export const getCustomerDetails = async ({
 }: {
   id: string;
 }): Promise<any> => {
-  // backend currently returns `{ id, name, ... }` directly (no `data` wrapper)
-  const res = await api.get<any>(`/customers/${id}`);
-  return res.data;
+  return api.get<any>(`/customers/${id}`);
+};
+
+export const getSubCustomerDetails = async ({
+  id,
+}: {
+  id: string;
+}): Promise<any> => {
+  return api.get<any>(`/sub-customers/${id}`);
 };
 
 export const createSubCustomer = async ({
@@ -316,6 +322,33 @@ export const createSubCustomer = async ({
   customer_id: number;
 }): Promise<any> => {
   return api.post<any>("/sub-customers", {
+    name,
+    bank_account,
+    phone,
+    whatsapp_no,
+    email,
+    customer_id,
+  });
+};
+
+export const updateSubCustomer = async ({
+  id,
+  name,
+  bank_account,
+  phone,
+  whatsapp_no = "",
+  email = "",
+  customer_id,
+}: {
+  name: string;
+  bank_account: string;
+  phone: string;
+  whatsapp_no?: string;
+  email?: string;
+  customer_id: number;
+  id: string;
+}): Promise<any> => {
+  return api.put<any>(`/sub-customers/${id}`, {
     name,
     bank_account,
     phone,

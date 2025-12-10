@@ -54,7 +54,7 @@ function CreateSubCustomerPage() {
       });
     },
     onSuccess: (res) => {
-      router.push(`/${locale}/customers`);
+      router.push(`/${locale}/customers/${customerId}/sub-customers`);
     },
   });
 
@@ -63,7 +63,7 @@ function CreateSubCustomerPage() {
   };
 
   const handleCancel = () => {
-    router.push(`/${locale}/customers`);
+    router.back();
   };
 
   return (
