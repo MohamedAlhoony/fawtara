@@ -12,6 +12,9 @@
       "bills": "Bills",
       "profile": "Profile",
       "resetPassword": "Reset Password",
+      "invoicesManagement": "Invoices Management",
+      "invoices": "Invoices",
+      "newInvoice": "New Invoice",
       "customersManagement": "Customers Management",
       "customers": "Customers",
       "newCustomer": "New Customer",
@@ -180,6 +183,7 @@
       "title": "Bill Details",
       "loadError": "Failed to load bill details.",
       "section_customerData": "Customer Data",
+      "creditAmount": "Net Charging Value",
       "section_invoiceData": "Invoice Data",
       "section_detailsData": "Details",
       "customerId": "Customer ID",
@@ -425,6 +429,46 @@
       "section_subCustomerData": "Sub-customer data",
       "section_customerData": "Customer data",
       "section_userData": "User data"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "clearFilters": "Clear filters",
+      "newInvoice": "New invoice",
+      "invoiceNo": "Invoice number",
+      "invoiceStatus": "Invoice status",
+      "fromDate": "From date",
+      "toDate": "To date",
+      "rowsPerPage": "Rows per page",
+      "all": "All",
+      "id": "ID",
+      "status": "Status",
+      "billIssuer": "Bill issuer",
+      "invoiceTotal": "Invoice total",
+      "isPrepaid": "Is prepaid",
+      "yes": "Yes",
+      "no": "No",
+      "paymentMethod": "Payment method",
+      "commissionType": "Commission type",
+      "commissionValue": "Commission value",
+      "becomCommissionType": "Becom commission type",
+      "becomCommissionValue": "Becom commission value",
+      "bankCommissionType": "Bank commission type",
+      "bankCommissionValue": "Bank commission value",
+      "user": "User",
+      "createdAt": "Created at",
+      "details": "Details",
+      "viewDetails": "View details",
+      "loadError": "Failed to load invoices.",
+      "statusLabels": {
+        "NEW": "New",
+        "ACTIVE": "Active",
+        "PAID": "Paid",
+        "REJECTED": "Rejected"
+      },
+      "commission_Type": {
+        "FIXED": "Fixed",
+        "PERCENTAGE": "Percentage"
+      }
     }
   }
 }

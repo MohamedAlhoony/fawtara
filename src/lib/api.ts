@@ -365,3 +365,39 @@ export const getCustomerSubCustomers = async ({
 }): Promise<any> => {
   return api.get<any>(`customers/all-sub-customers/${id}`);
 };
+export type InvoiceStatusType = "ACTIVE" | "NEW" | "PAID" | "REJECTED";
+export const getInvoicePaymentOrderList = async ({
+  from_date,
+  to_date,
+  invoice_status,
+  page,
+  limit,
+}: {
+  from_date?: string;
+  to_date?: string;
+  invoice_status?: InvoiceStatusType;
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>(`/invoice-payment-order-list`, {
+    params: {
+      from_date,
+      to_date,
+      invoice_status,
+      page,
+      limit,
+    },
+  });
+};
+
+export const getInvoicePaymentOrderListByInvoiceNo = async ({
+  invoice_no,
+}: {
+  invoice_no: string;
+}): Promise<any> => {
+  return api.get<any>(`/invoice-payment-orders/search/by-invoice-no`, {
+    params: {
+      invoice_no,
+    },
+  });
+};

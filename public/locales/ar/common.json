@@ -13,6 +13,9 @@
       "profile": "الملف الشخصي",
       "customersManagement": "إدارة الزبائن",
       "customers": "الزبائن",
+      "invoicesManagement": "إدارة الفواتير",
+      "invoices": "أمر سداد الفواتير",
+      "newInvoice": "إنشاء فاتورة",
       "newCustomer": "زبون جديد",
       "resetPassword": "إعادة تعيين كلمة المرور",
       "logout": "تسجيل الخروج",
@@ -71,6 +74,7 @@
     },
     "billDetails": {
       "title": "تفاصيل الفاتورة",
+      "creditAmount": "صافي  قيمة الشحن",
       "loadError": "فشل في تحميل تفاصيل الفاتورة.",
       "section_customerData": "بيانات الزبون",
       "section_invoiceData": "بيانات الفاتورة",
@@ -425,6 +429,46 @@
       "section_subCustomerData": "بيانات الزبون الفرعي",
       "section_customerData": "بيانات الزبون الرئيسي",
       "section_userData": "بيانات المستخدم"
+    },
+    "invoices": {
+      "title": "الفواتير",
+      "clearFilters": "مسح الفلاتر",
+      "newInvoice": "إنشاء فاتورة",
+      "invoiceNo": "رقم الفاتورة",
+      "invoiceStatus": "حالة الفاتورة",
+      "fromDate": "من تاريخ",
+      "toDate": "إلى تاريخ",
+      "rowsPerPage": "عدد الصفوف في الصفحة",
+      "all": "الكل",
+      "id": "المعرف",
+      "status": "الحالة",
+      "billIssuer": "مزود الخدمة",
+      "invoiceTotal": "إجمالي الفاتورة",
+      "isPrepaid": "مدفوعة مسبقًا",
+      "yes": "نعم",
+      "no": "لا",
+      "paymentMethod": "طريقة الدفع",
+      "commissionType": "نوع العمولة",
+      "commissionValue": "قيمة العمولة",
+      "becomCommissionType": "نوع عمولة بيكوم",
+      "becomCommissionValue": "قيمة عمولة بيكوم",
+      "bankCommissionType": "نوع عمولة البنك",
+      "bankCommissionValue": "قيمة عمولة البنك",
+      "user": "المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "details": "التفاصيل",
+      "viewDetails": "عرض التفاصيل",
+      "loadError": "فشل في تحميل الفواتير.",
+      "statusLabels": {
+        "NEW": "جديدة",
+        "ACTIVE": "فعالة",
+        "PAID": "مدفوعة",
+        "REJECTED": "مرفوضة"
+      },
+      "commission_Type": {
+        "FIXED": "ثابتة",
+        "PERCENTAGE": "نسبة مئوية"
+      }
     }
   }
 }

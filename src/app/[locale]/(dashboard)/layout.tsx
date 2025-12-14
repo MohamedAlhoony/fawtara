@@ -113,13 +113,32 @@ function Layout({ children }: { children: React.ReactNode }) {
   const t = useTranslations("app"); // Use translations for layout strings
   const sideBarList = [
     {
+      sectionTitle: t("dashboard.invoicesManagement"),
+      icon: <ReceiptLong />,
+      visible: true,
+      subItems: [
+        {
+          title: t("dashboard.invoices"),
+          icon: (color: any) => <ReceiptLong color={color} />,
+          url: "/invoices",
+          visible: true,
+        },
+        {
+          title: t("dashboard.newInvoice"),
+          icon: (color: any) => <Add color={color} />,
+          url: "/invoices/create",
+          visible: true,
+        },
+      ],
+    },
+    {
       sectionTitle: t("dashboard.customersManagement"),
-      icon: <Group />,
+      icon: <PeopleAlt />,
       visible: true,
       subItems: [
         {
           title: t("dashboard.customers"),
-          icon: (color: any) => <Group color={color} />,
+          icon: (color: any) => <PeopleAlt color={color} />,
           url: "/customers",
           visible: true,
         },
@@ -138,7 +157,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       subItems: [
         {
           title: t("dashboard.bills"),
-          icon: (color: any) => <ReceiptLong color={color} />,
+          icon: (color: any) => <Paid color={color} />,
           url: "/gecol/invoices",
           visible: true,
         },
