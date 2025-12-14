@@ -312,7 +312,7 @@
       "createButton": "Create Sub-Customer",
       "messages": {
         "nameIsRequired": "Name is required.",
-        "nameMinLength": "Name must be at least 3 characters.",
+        "nameMinLength": "Name must be at least 10 characters.",
         "bankAccountIsRequired": "Bank account is required.",
         "phoneIsRequired": "Phone number is required.",
         "invalidPhone": "Invalid phone number.",
@@ -384,7 +384,7 @@
       "updateButton": "Update Sub-Customer",
       "messages": {
         "nameIsRequired": "Name is required.",
-        "nameMinLength": "Name must be at least 3 characters.",
+        "nameMinLength": "Name must be at least 10 characters.",
         "bankAccountIsRequired": "Bank account is required.",
         "phoneIsRequired": "Phone number is required.",
         "invalidPhone": "Invalid phone number.",
@@ -468,6 +468,53 @@
       "commission_Type": {
         "FIXED": "Fixed",
         "PERCENTAGE": "Percentage"
+      }
+    },
+    "createInvoice": {
+      "title": "Create Invoice",
+      "back": "Back",
+      "paymentStatus": "Paid?",
+      "paymentStatusNo": "No",
+      "paymentStatusYes": "Yes",
+      "invoiceTotal": "Invoice Total",
+      "customer": "Customer",
+      "branch": "Branch",
+      "noCustomers": "No customers found",
+      "noBranches": "No branches found",
+      "messages": {
+        "invoiceTotalIsRequired": "Invoice total is required",
+        "invoiceTotalMin": "Amount must be greater than 0",
+        "customerIsRequired": "Customer is required",
+        "branchIsRequired": "Branch is required"
+      },
+      "subCustomer": "Sub Customer",
+      "noSubCustomers": "No sub customers found",
+      "selectCustomerFirst": "Select a customer first",
+      "addNewSubCustomer": "Add new sub customer",
+      "photo": "Photo (optional)",
+      "createButton": "Create",
+      "cancel": "Cancel",
+      "createError": "Failed to create invoice.",
+      "successTitle": "Invoice Created",
+      "successMessage": "Invoice created successfully",
+      "invoiceNo": "Invoice No",
+      "close": "Close",
+      "sendPaymentLink": "Send payment link",
+      "payNow": "Pay now",
+      "createSubCustomerError": "Failed to create sub customer.",
+      "createSubCustomer": {
+        "name": "Name",
+        "bankAccount": "Bank account",
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "createButton": "Create sub customer",
+        "messages": {
+          "nameIsRequired": "Name is required",
+          "nameMinLength": "Name must be at least 10 characters",
+          "invalidPhone": "Invalid phone number format",
+          "invalidEmail": "Invalid email address"
+        }
       }
     }
   }

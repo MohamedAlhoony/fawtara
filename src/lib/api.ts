@@ -401,3 +401,89 @@ export const getInvoicePaymentOrderListByInvoiceNo = async ({
     },
   });
 };
+
+export const sendPaymentLink = async ({
+  invoiceId,
+}: {
+  invoiceId: string;
+}): Promise<any> => {
+  return api.post<any>(
+    `/invoice-payment-orders/${invoiceId}/send-payment-link`
+  );
+};
+
+export const payBill_initTransaction = async ({
+  customerCardId = "",
+  customerBankName,
+  MerchantBankName,
+  merchantIban,
+  amount,
+  billNumber,
+  transactionReference,
+}: {
+  customerCardId?: string;
+  customerBankName: string;
+  MerchantBankName: string;
+  merchantIban: string;
+  amount: number;
+  billNumber: string;
+  transactionReference: string;
+}): Promise<any> => {
+  return api.post<any>("/paybill/init-transaction", {
+    customerCardId,
+    customerBankName,
+    MerchantBankName,
+    merchantIban,
+    amount,
+    billNumber,
+    transactionReference,
+  });
+};
+
+export const createWithOnlyOneInstallment = async ({
+  payment_status,
+  invoice_total,
+  customer_id,
+  branch_id,
+  sub_customer_id,
+  photo,
+}: {
+  payment_status: 1 | 0;
+  invoice_total: number;
+  customer_id: number;
+  branch_id: number;
+  sub_customer_id?: number;
+  photo?: File;
+}): Promise<any> => {
+  const formData = new FormData();
+  formData.append("payment_status", String(payment_status));
+  formData.append("invoice_total", String(invoice_total));
+  formData.append("customer_id", String(customer_id));
+  formData.append("branch_id", String(branch_id));
+
+  if (sub_customer_id !== undefined && sub_customer_id !== null) {
+    formData.append("sub_customer_id", String(sub_customer_id));
+  }
+
+  if (photo) {
+    formData.append("photo", photo);
+  }
+
+  return api.post<any>(
+    "/invoice-payment-orders/create-with-only-one-installment",
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  );
+};
+
+export const getBillIssuerBranches = async ({
+  billIssuerId,
+}: {
+  billIssuerId: string;
+}): Promise<any> => {
+  return api.get<any>(`/bill-issuers-braches/${billIssuerId}`);
+};

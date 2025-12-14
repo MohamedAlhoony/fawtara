@@ -91,7 +91,7 @@ function CreateSubCustomerPage() {
             rules={{
               required: t("createSubCustomer.messages.nameIsRequired"),
               minLength: {
-                value: 3,
+                value: 10, // was 3
                 message: t("createSubCustomer.messages.nameMinLength"),
               },
             }}

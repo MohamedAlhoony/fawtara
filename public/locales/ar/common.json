@@ -312,7 +312,7 @@
       "createButton": "إضافة زبون فرعي",
       "messages": {
         "nameIsRequired": "الاسم مطلوب.",
-        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "nameMinLength": "يجب أن يكون الاسم 10 أحرف على الأقل.",
         "bankAccountIsRequired": "رقم الحساب البنكي مطلوب.",
         "phoneIsRequired": "رقم الهاتف مطلوب.",
         "invalidPhone": "رقم الهاتف غير صالح.",
@@ -354,7 +354,8 @@
       "subCustomerCreatedAt": "تاريخ إنشاء الزبون الفرعي"
     },
     "common": {
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "back": "رجوع"
     },
     "subCustomers": {
       "title": "الزبائن الفرعيين",
@@ -384,7 +385,7 @@
       "updateButton": "تحديث الزبون الفرعي",
       "messages": {
         "nameIsRequired": "الاسم مطلوب.",
-        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "nameMinLength": "يجب أن يكون الاسم 10 أحرف على الأقل.",
         "bankAccountIsRequired": "رقم الحساب البنكي مطلوب.",
         "phoneIsRequired": "رقم الجوال مطلوب.",
         "invalidPhone": "رقم الجوال غير صالح.",
@@ -468,6 +469,53 @@
       "commission_Type": {
         "FIXED": "ثابتة",
         "PERCENTAGE": "نسبة مئوية"
+      }
+    },
+    "createInvoice": {
+      "title": "إنشاء فاتورة",
+      "back": "رجوع",
+      "paymentStatus": "مدفوعة؟",
+      "paymentStatusNo": "لا",
+      "paymentStatusYes": "نعم",
+      "invoiceTotal": "إجمالي الفاتورة",
+      "customer": "الزبون",
+      "branch": "الفرع",
+      "noCustomers": "لا يوجد عملاء",
+      "messages": {
+        "invoiceTotalIsRequired": "إجمالي الفاتورة مطلوب",
+        "invoiceTotalMin": "يجب أن يكون المبلغ أكبر من 0",
+        "customerIsRequired": "الزبون مطلوب",
+        "branchIsRequired": "الفرع مطلوب"
+      },
+      "subCustomer": "الزبون الفرعي",
+      "noSubCustomers": "لا يوجد عملاء فرعيون",
+      "selectCustomerFirst": "الرجاء اختيار الزبون أولاً",
+      "addNewSubCustomer": "إضافة عميل فرعي جديد",
+      "photo": "صورة (اختياري)",
+      "createButton": "إنشاء",
+      "cancel": "إلغاء",
+      "createError": "فشل إنشاء الفاتورة.",
+      "successTitle": "تم إنشاء الفاتورة",
+      "successMessage": "تم إنشاء الفاتورة بنجاح",
+      "invoiceNo": "رقم الفاتورة",
+      "close": "إغلاق",
+      "sendPaymentLink": "إرسال رابط الدفع",
+      "payNow": "ادفع الآن",
+      "createSubCustomerError": "فشل إنشاء الزبون الفرعي.",
+      "noBranches": "لا توجد فروع",
+      "createSubCustomer": {
+        "name": "الاسم",
+        "bankAccount": "رقم الحساب البنكي",
+        "phone": "رقم الهاتف",
+        "whatsapp": "واتساب",
+        "email": "البريد الإلكتروني",
+        "createButton": "إنشاء عميل فرعي",
+        "messages": {
+          "nameIsRequired": "الاسم مطلوب",
+          "nameMinLength": "يجب أن لا يقل الاسم عن 10 أحرف",
+          "invalidPhone": "صيغة رقم الهاتف غير صحيحة",
+          "invalidEmail": "صيغة البريد الإلكتروني غير صحيحة"
+        }
       }
     }
   }

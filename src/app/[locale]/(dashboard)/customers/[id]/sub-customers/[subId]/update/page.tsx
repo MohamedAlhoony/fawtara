@@ -131,7 +131,7 @@ function UpdateSubCustomerPage() {
             rules={{
               required: t("updateSubCustomer.messages.nameIsRequired"),
               minLength: {
-                value: 3,
+                value: 10,
                 message: t("updateSubCustomer.messages.nameMinLength"),
               },
             }}
