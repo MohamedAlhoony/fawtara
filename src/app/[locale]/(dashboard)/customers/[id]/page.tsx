@@ -67,7 +67,7 @@ const CustomerDetailsPage: React.FC = () => {
     queryKey: ["customerDetails", id],
     queryFn: () => getCustomerDetails({ id }),
     enabled: !!id,
-    select: (res) => res.data,
+    select: (res) => res.data?.data,
   });
 
   const {

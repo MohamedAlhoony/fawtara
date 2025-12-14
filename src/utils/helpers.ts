@@ -5,6 +5,12 @@ export const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; //
 export const passwordRegex =
   /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\W]{8,}$/;
 
+// 13-digit national number (digits only)
+export const nationalNoRegex = /^\d{13}$/;
+
+// Passport: 6–8 chars, uppercase letters and digits
+export const passportRegex = /^[A-Z0-9]{6,8}$/;
+
 export const formatDate = (data: Date | string, locale: string) => {
   if (!data) {
     return locale === "en" ? "Not value" : "غير متوفر";

@@ -57,11 +57,7 @@ export default function GenerateTokenPage() {
       return res?.data;
     },
     onSuccess: (data) => {
-      const isOk =
-        data?.data?.isSuccessResultStatus === true &&
-        String(data?.data?.response || "")
-          .toLowerCase()
-          .includes("meter exist");
+      const isOk = data?.data?.isSuccessResultStatus === true;
       if (isOk) {
         setStep(2);
       }

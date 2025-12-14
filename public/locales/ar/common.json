@@ -19,7 +19,7 @@
       "messages": {
         "loggedoutSuccessfully": "تم تسجيل الخروج بنجاح."
       },
-      "meterReadings": "قراءات العدادات"
+      "meterReadings": "شحن العدادات"
     },
     "login": {
       "invoicingSystem": "نظام الفوترة",
@@ -106,8 +106,9 @@
       "printFileName": "إيصال الفاتورة"
     },
     "meterRecords": {
-      "title": "سجلات العدادات",
+      "title": "سجل العدادات",
       "details": "التفاصيل",
+      "sts1Token": "رمز الشحن",
       "viewDetails": "عرض التفاصيل",
       "clearFilters": "مسح الفلاتر",
       "id": "المعرف",
@@ -116,7 +117,7 @@
       "user": "المستخدم",
       "package": "الباقة",
       "phoneNumber": "رقم الهاتف",
-      "amount": "المبلغ",
+      "amount": "القيمة",
       "statusLabel": "الحالة",
       "paymentMethod": "طريقة الدفع",
       "invoiceId": "الفاتورة",
@@ -133,7 +134,7 @@
       }
     },
     "generateGecolToken": {
-      "title": "فاتورة جديدة",
+      "title": "شحن عداد الكهرباء",
       "back": "رجوع",
       "step": "الخطوة",
       "meterNumber": "رقم العداد",
@@ -170,6 +171,8 @@
       "title": "قائمة أمر سداد الفواتير",
       "clearFilters": "مسح الفلاتر",
       "rowsPerPage": "عدد النتائج",
+      "package": "الباقة",
+      "meterNumber": "رقم العداد",
       "id": "المعرف",
       "invoiceNo": "رقم الفاتورة",
       "status": "الحالة",
@@ -180,9 +183,9 @@
       "commissionValue": "قيمة العمولة",
       "details": "التفاصيل",
       "viewDetails": "عرض التفاصيل",
-      "newInvoice": "فاتورة جديدة",
-      "becomCommissionType": "نوع عمولة بيكوم",
-      "becomCommissionValue": "قيمة عمولة بيكوم",
+      "newInvoice": "شحن عداد الكهرباء",
+      "becomCommissionType": "نوع عمولة بكم",
+      "becomCommissionValue": "قيمة عمولة بكم",
       "bankCommissionType": "نوع عمولة البنك",
       "print": "طباعة",
       "bankCommissionValue": "قيمة عمولة البنك",
@@ -260,6 +263,8 @@
         "phoneIsRequired": "رقم الهاتف مطلوب.",
         "invalidPhone": "رقم الهاتف غير صالح.",
         "invalidEmail": "البريد الإلكتروني غير صالح.",
+        "invalidNationalNumber": "يجب أن يكون الرقم الوطني مكونًا من 13 رقمًا.",
+        "invalidPassportNumber": "يجب أن يكون رقم الجواز بين 6 إلى 8 أحرف كبيرة وأرقام.",
         "nationalNumberIsRequired": "الرقم الوطني مطلوب."
       },
       "otpDialog": {
@@ -285,6 +290,8 @@
       "messages": {
         "nameIsRequired": "الاسم مطلوب.",
         "nameMinLength": "يجب أن يكون الاسم 10 أحرف على الأقل.",
+        "invalidNationalNumber": "يجب أن يكون الرقم الوطني مكونًا من 13 رقمًا.",
+        "invalidPassportNumber": "يجب أن يكون رقم الجواز بين 6 إلى 8 أحرف كبيرة وأرقام.",
         "phoneIsRequired": "رقم الهاتف مطلوب.",
         "invalidPhone": "رقم الهاتف غير صالح.",
         "invalidEmail": "البريد الإلكتروني غير صالح.",

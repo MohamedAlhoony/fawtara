@@ -20,7 +20,12 @@ import { useLocale } from "next-intl";
 import { useTranslations } from "use-intl";
 import { PermissionGuard } from "@/components/PermissionGuard";
 import { FrontendPermissions } from "@/lib/constants/permissions";
-import { emailRegex, phoneRegex } from "@/utils/helpers";
+import {
+  emailRegex,
+  phoneRegex,
+  nationalNoRegex,
+  passportRegex,
+} from "@/utils/helpers";
 
 type CreateCustomerFormValues = {
   name: string;
@@ -238,6 +243,12 @@ function CreateCustomerPage() {
             control={control}
             rules={{
               required: t("createCustomer.messages.nationalNumberIsRequired"),
+              pattern: {
+                value: nationalNoRegex,
+                message: t(
+                  "createCustomer.messages.invalidNationalNumber" // expects 13 digits
+                ),
+              },
             }}
             render={({ field }) => (
               <TextField
@@ -256,11 +267,15 @@ function CreateCustomerPage() {
           <Controller
             name="passport_number"
             control={control}
-            rules={
-              {
-                // optional
-              }
-            }
+            rules={{
+              // optional but must match pattern if provided
+              pattern: {
+                value: passportRegex,
+                message: t(
+                  "createCustomer.messages.invalidPassportNumber" // expects 6–8 uppercase letters/digits
+                ),
+              },
+            }}
             render={({ field }) => (
               <TextField
                 {...field}

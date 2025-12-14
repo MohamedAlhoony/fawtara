@@ -112,9 +112,11 @@ function CreateSubCustomerPage() {
           <Controller
             name="bank_account"
             control={control}
-            rules={{
-              required: t("createSubCustomer.messages.bankAccountIsRequired"),
-            }}
+            rules={
+              {
+                // required: t("createSubCustomer.messages.bankAccountIsRequired"),
+              }
+            }
             render={({ field }) => (
               <TextField
                 {...field}
@@ -133,7 +135,7 @@ function CreateSubCustomerPage() {
             name="phone"
             control={control}
             rules={{
-              required: t("createSubCustomer.messages.phoneIsRequired"),
+              // required: t("createSubCustomer.messages.phoneIsRequired"),
               pattern: {
                 value: phoneRegex,
                 message: t("createSubCustomer.messages.invalidPhone"),

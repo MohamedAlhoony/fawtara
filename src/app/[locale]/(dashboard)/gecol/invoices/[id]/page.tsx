@@ -204,6 +204,21 @@ const BillDetailsPage = () => {
     },
     { label: t("invoiceTotal"), value: invoice.invoice_total ?? dash },
     {
+      label: t("package"),
+      value:
+        (invoice.gecol_token_info?.package_name || "").replace(/^pkg_/, "") ||
+        dash,
+    },
+    {
+      label: t("serviceCharge"),
+      value:
+        invoice.metadata?.ServiceChrgTx?.[0]?.Amout ??
+        (invoice.metadata?.ServiceChrgTx?.length
+          ? invoice.metadata?.ServiceChrgTx?.map((c: any) => c.Amout).join(", ")
+          : dash),
+    },
+    { label: t("tenderAmount"), value: invoice.metadata?.TenderAmount ?? dash },
+    {
       label: t("status"),
       value: (
         <Chip
@@ -247,30 +262,17 @@ const BillDetailsPage = () => {
         invoice.metadata?.CreditVendTx?.MeterDetail?.MeterNumber ||
         dash,
     },
-    {
-      label: t("package"),
-      value:
-        (invoice.gecol_token_info?.package_name || "").replace(/^pkg_/, "") ||
-        dash,
-    },
+
     {
       label: t("sts1Token"),
       value: invoice.metadata?.CreditVendTx?.STS1Token || dash,
     },
-    {
-      label: t("serviceCharge"),
-      value:
-        invoice.metadata?.ServiceChrgTx?.[0]?.Amout ??
-        (invoice.metadata?.ServiceChrgTx?.length
-          ? invoice.metadata?.ServiceChrgTx?.map((c: any) => c.Amout).join(", ")
-          : dash),
-    },
-    { label: t("tenderAmount"), value: invoice.metadata?.TenderAmount ?? dash },
+
     { label: t("respDateTime"), value: invoice.metadata?.RespDateTime ?? dash },
   ];
 
   const sections = [
-    { id: "customer", title: t("section_customerData"), rows: customerRows },
+    // { id: "customer", title: t("section_customerData"), rows: customerRows },
     { id: "invoice", title: t("section_invoiceData"), rows: invoiceRows },
     { id: "details", title: t("section_detailsData"), rows: detailsRows },
   ];

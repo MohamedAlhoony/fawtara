@@ -683,6 +683,7 @@ function Page() {
                   <TableCell>{t("invoiceNo")}</TableCell>
                   <TableCell>{t("status")}</TableCell>
                   <TableCell>{t("billIssuer")}</TableCell>
+                  <TableCell>{t("package")}</TableCell>
                   <TableCell>{t("invoiceTotal")}</TableCell>
                   <TableCell>{t("paymentMethod")}</TableCell>
                   <TableCell>{t("commissionType")}</TableCell>
@@ -692,6 +693,7 @@ function Page() {
                   <TableCell>{t("bankCommissionType")}</TableCell>
                   <TableCell>{t("bankCommissionValue")}</TableCell>
                   <TableCell>{t("isPrepaid")}</TableCell>
+                  <TableCell>{t("meterNumber")}</TableCell>
                   <TableCell>{t("sts1Token")}</TableCell>
                   <TableCell>{t("user")}</TableCell>
                   <TableCell>{t("gecolTokenInfoCreatedAt")}</TableCell>
@@ -732,6 +734,16 @@ function Page() {
                           inv.bill_issuer?.name_en ||
                           inv.bill_issuer_id}
                       </TableCell>
+                      <TableCell>
+                        {inv.gecol_token_info?.package_name
+                          ? inv.gecol_token_info.package_name.startsWith("pkg_")
+                            ? inv.gecol_token_info.package_name.replace(
+                                "pkg_",
+                                ""
+                              )
+                            : inv.gecol_token_info.package_name
+                          : "-"}
+                      </TableCell>
                       <TableCell>{inv.invoice_total}</TableCell>
                       <TableCell>{paymentMethod?.name || "-"}</TableCell>
                       <TableCell>
@@ -760,6 +772,9 @@ function Page() {
                       <TableCell>{bankCommissionValue ?? "-"}</TableCell>
                       <TableCell>
                         {inv.is_prepaid ? t("yes") : t("no")}
+                      </TableCell>
+                      <TableCell>
+                        {inv.gecol_token_info?.meter_number || "-"}
                       </TableCell>
                       <TableCell>
                         {sts1Token && inv.gecol_token_info?.id ? (

@@ -396,7 +396,7 @@ function Page() {
             <MenuItem value="">{t("all")}</MenuItem>
             {packageOptions.map((pkg) => (
               <MenuItem key={pkg.packageName} value={pkg.packageName}>
-                {pkg.packageName}
+                {pkg.packageName.slice(4, pkg.packageName.length)}
               </MenuItem>
             ))}
           </TextField>
@@ -445,10 +445,11 @@ function Page() {
                   <TableCell>{t("id")}</TableCell>
                   <TableCell>{t("code")}</TableCell>
                   <TableCell>{t("meterNumber")}</TableCell>
+                  <TableCell> {t("sts1Token")}</TableCell>
                   <TableCell>{t("user")}</TableCell>
                   <TableCell>{t("package")}</TableCell>
-                  <TableCell>{t("phoneNumber")}</TableCell>
                   <TableCell>{t("amount")}</TableCell>
+                  <TableCell>{t("phoneNumber")}</TableCell>
                   <TableCell>{t("statusLabel")}</TableCell>
                   <TableCell>{t("paymentMethod")}</TableCell>
                   <TableCell>{t("invoiceId")}</TableCell>
@@ -468,11 +469,18 @@ function Page() {
                       <TableCell>{row.code}</TableCell>
                       <TableCell>{row.meter_number}</TableCell>
                       <TableCell>
+                        {row.metadata?.CreditVendTx?.STS1Token ?? "-"}
+                      </TableCell>
+                      <TableCell>
                         {row.user?.full_name || row.user?.name || row.user_id}
                       </TableCell>
-                      <TableCell>{row.package_name}</TableCell>
-                      <TableCell>{row.phone_number}</TableCell>
+                      <TableCell>
+                        {row.package_name
+                          ? row.package_name.slice(4, row.package_name.length)
+                          : "-"}
+                      </TableCell>
                       <TableCell>{row.amount}</TableCell>
+                      <TableCell>{row.phone_number}</TableCell>
                       <TableCell>{statusLabel(row.status)}</TableCell>
                       <TableCell>{row.payment_method?.name || "-"}</TableCell>
                       <TableCell>

@@ -17,7 +17,12 @@ import { useLocale } from "next-intl";
 import { useTranslations } from "use-intl";
 import { PermissionGuard } from "@/components/PermissionGuard";
 import { FrontendPermissions } from "@/lib/constants/permissions";
-import { emailRegex, phoneRegex } from "@/utils/helpers";
+import {
+  emailRegex,
+  phoneRegex,
+  nationalNoRegex,
+  passportRegex,
+} from "@/utils/helpers";
 
 type UpdateCustomerFormValues = {
   name: string;
@@ -248,6 +253,12 @@ function UpdateCustomerPage() {
             control={control}
             rules={{
               required: t("updateCustomer.messages.nationalNumberIsRequired"),
+              pattern: {
+                value: nationalNoRegex,
+                message: t(
+                  "updateCustomer.messages.invalidNationalNumber" // expects 13 digits
+                ),
+              },
             }}
             render={({ field }) => (
               <TextField
@@ -266,7 +277,15 @@ function UpdateCustomerPage() {
           <Controller
             name="passport_number"
             control={control}
-            rules={{}}
+            rules={{
+              // optional but must match pattern if provided
+              pattern: {
+                value: passportRegex,
+                message: t(
+                  "updateCustomer.messages.invalidPassportNumber" // expects 6–8 uppercase letters/digits
+                ),
+              },
+            }}
             render={({ field }) => (
               <TextField
                 {...field}

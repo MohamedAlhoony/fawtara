@@ -19,7 +19,7 @@
       "messages": {
         "loggedoutSuccessfully": "Logged out successfully."
       },
-      "meterReadings": "Meter Readings"
+      "meterReadings": "Meter Charging"
     },
     "login": {
       "invoicingSystem": "Invoicing System",
@@ -35,6 +35,7 @@
     "meterRecords": {
       "title": "GECOL Token Records",
       "clearFilters": "Clear Filters",
+      "sts1Token": "STS1 Token",
       "id": "ID",
       "details": "Details",
       "viewDetails": "View Details",
@@ -102,6 +103,8 @@
       "rowsPerPage": "Rows Per Page",
       "details": "Details",
       "viewDetails": "View Details",
+      "package": "Package",
+      "meterNumber": "Meter Number",
       "statusLabels": {
         "NEW": "New",
         "ACTIVE": "Active",
@@ -256,6 +259,8 @@
       "createButton": "Create Customer",
       "messages": {
         "nameIsRequired": "Name is required.",
+        "invalidNationalNumber": "National number must be 13 digits.",
+        "invalidPassportNumber": "Passport number must be between 6 to 8 uppercase letters and digits.",
         "nameMinLength": "Name must be at least 10 characters.",
         "phoneIsRequired": "Phone number is required.",
         "invalidPhone": "Invalid phone number.",
@@ -287,6 +292,8 @@
         "nameMinLength": "Name must be at least 10 characters.",
         "phoneIsRequired": "Phone number is required.",
         "invalidPhone": "Invalid phone number.",
+        "invalidNationalNumber": "National number must be 13 digits.",
+        "invalidPassportNumber": "Passport number must be between 6 to 8 uppercase letters and digits.",
         "invalidEmail": "Invalid email address.",
         "nationalNumberIsRequired": "National number is required."
       }
