@@ -557,9 +557,13 @@ export default function CreateInvoicePage() {
                 render={() => (
                   <TextField
                     type="file"
-                    inputProps={{ accept: "application/pdf" }}
+                    variant="outlined"
                     label={t("photo", { default: "Invoice PDF (optional)" })}
                     fullWidth
+                    InputLabelProps={{
+                      shrink: true, // keep label visible above "Choose file"
+                    }}
+                    inputProps={{ accept: "application/pdf" }}
                     onChange={(e) =>
                       handleFileChange(
                         (e.target as HTMLInputElement).files as FileList | null
