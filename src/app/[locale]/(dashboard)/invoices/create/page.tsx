@@ -283,11 +283,11 @@ export default function CreateInvoicePage() {
         <Typography variant="h5" mb={2} gutterBottom>
           {t("title", { default: "Create Invoice" })}
         </Typography>
-        <Box sx={{ display: "flex", gap: 1 }}>
+        {/* <Box sx={{ display: "flex", gap: 1 }}>
           <Button variant="outlined" onClick={() => router.back()}>
             {t("back", { default: "Back" })}
           </Button>
-        </Box>
+        </Box> */}
       </Toolbar>
 
       <Paper sx={{ p: 2, mb: 2 }}>
