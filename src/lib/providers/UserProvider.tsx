@@ -94,10 +94,13 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [isAuthenticated]);
 
   useEffect(() => {
-    if (data?.data?.data) {
-      setUser(data.data.data);
+    if ((data as any)?.data?.data) {
+      setUser((data as any).data.data as User);
     }
   }, [data]);
+
+  // derived flag: do we have a user loaded?
+  const hasUser = !!user;
 
   // Check if user has a specific permission key
   const hasPermission = (permissionKey: string): boolean => {
@@ -117,8 +120,8 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
     return permissionKeys.some((key) => userPermissions.includes(key));
   };
 
-  if (loading) {
-    // Show a loader while fetching user data
+  if (loading && !hasUser) {
+    // Show a loader while fetching user data and no user yet
     return (
       <Box
         sx={{
@@ -133,8 +136,8 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
     );
   }
 
-  if (error && !pathname?.endsWith("/login")) {
-    // Handle error state (optional)
+  if (error && !hasUser && !pathname?.endsWith("/login")) {
+    // Show error only if there is no user data yet
     return (
       <Box
         sx={{

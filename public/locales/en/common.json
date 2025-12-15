@@ -516,6 +516,151 @@
           "invalidEmail": "Invalid email address"
         }
       }
+    },
+    "billIssuers": {
+      "title": "Bill Issuers",
+      "id": "ID",
+      "viewDetails": "View details",
+      "details": "Details",
+      "nameAr": "Name (AR)",
+      "nameEn": "Name (EN)",
+      "categories": {
+        "COMPANY": "Company",
+        "INDIVIDUAL": "Individual"
+      },
+      "category": "Category",
+      "activityType": "Activity Type",
+      "canCreatePrePaid": "Can create pre-paid invoices",
+      "authorizedEmployee": "Authorized employee",
+      "authorizedPhone": "Authorized phone",
+      "email": "Email",
+      "createdAt": "Created At",
+      "yes": "Yes",
+      "no": "No",
+      "create": "Create Bill Issuer",
+      "loadError": "Failed to load bill issuers",
+      "noData": "No bill issuers found",
+      "options": "Options",
+      "edit": "Edit"
+    },
+    "createBillIssuer": {
+      "title": "Update Bill Issuer",
+      "arabicName": "Arabic Name",
+      "englishName": "English Name",
+      "category": "Category",
+      "categories": {
+        "COMPANY": "Company",
+        "INDIVIDUAL": "Individual"
+      },
+      "email": "Email",
+      "authorizedEmployee": "Authorized Employee",
+      "authorizedPhone": "Authorized Employee Phone",
+      "activityTypeId": "Activity Type",
+      "commissionType": "Commission Type",
+      "commissionTypes": {
+        "PERCENTAGE": "Percentage",
+        "FIXED": "Fixed"
+      },
+      "commissionValue": "Bill Issuer Commission Value",
+      "becomCommissionType": "Becom Commission Type",
+      "becomCommissionValue": "Becom Commission Value",
+      "logo": "Logo",
+      "updateButton": "Update Bill Issuer",
+      "messages": {
+        "arabicNameIsRequired": "Arabic name is required",
+        "englishNameIsRequired": "English name is required",
+        "authorizedEmployeeMinLength": "Authorized employee name must be at least 10 characters.",
+        "categoryIsRequired": "Category is required",
+        "emailIsRequired": "Email is required",
+        "invalidEmail": "Invalid email address",
+        "authorizedEmployeeIsRequired": "Authorized employee is required",
+        "authorizedPhoneIsRequired": "Authorized employee phone is required",
+        "invalidPhone": "Invalid phone number",
+        "activityTypeIsRequired": "Activity type is required",
+        "commissionTypeIsRequired": "Commission type is required",
+        "commissionValueIsRequired": "Commission value is required",
+        "invalidCommissionValue": "Invalid commission value",
+        "becomCommissionTypeIsRequired": "Becom commission type is required",
+        "becomCommissionValueIsRequired": "Becom commission value is required",
+        "invalidBecomCommissionValue": "Invalid Becom commission value",
+        "logoIsRequired": "Logo is required"
+      }
+    },
+    "billIssuerDetails": {
+      "title": "Bill issuer details",
+      "loadError": "Failed to load bill issuer details.",
+      "yes": "Yes",
+      "no": "No",
+
+      "section_general": "General information",
+      "section_commission": "Commission",
+      "section_system": "System",
+      "section_relations": "Relations",
+      "section_media": "Media",
+
+      "id": "ID",
+      "nameAr": "Name (Arabic)",
+      "nameEn": "Name (English)",
+      "category": "Category",
+      "email": "Email",
+      "authorizedEmployee": "Authorized employee",
+      "authorizedPhone": "Authorized phone",
+      "activityType": "Activity type",
+
+      "commissionType": "Commission type",
+      "commissionValue": "Commission value",
+      "becomCommissionType": "Becom commission type",
+      "becomCommissionValue": "Becom commission value",
+      "canCreatePrePaid": "Can create pre‑paid invoices",
+
+      "apiKey": "API key",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "isDefaultPaymentsAllowed": "Default payments allowed",
+      "bankPaymentId": "Bank payment ID",
+
+      "ownerUser": "Owner user",
+
+      "logoPreview": "Logo preview",
+      "logoFileName": "Logo file name",
+      "logoMimeType": "Logo MIME type",
+      "logoUrl": "Logo URL",
+      "openLogo": "Open logo",
+
+      "noActivityType": "No activity type",
+      "back": "Back",
+
+      "categories": {
+        "COMPANY": "Company",
+        "INDIVIDUAL": "Individual"
+      },
+
+      "commissionTypes": {
+        "FIXED": "Fixed",
+        "PERCENTAGE": "Percentage"
+      }
+    },
+    "billIssuerBranches": {
+      "title": "Bill Issuer Branches",
+      "createBranch": "Create Branch",
+      "search": "Search",
+      "loadError": "Error loading branches",
+      "id": "ID",
+      "name": "Name",
+      "address": "Address",
+      "longitude": "Longitude",
+      "latitude": "Latitude",
+      "city": "City",
+      "areaId": "Area ID",
+      "billIssuerArabicName": "Bill Issuer (AR)",
+      "billIssuerEnglishName": "Bill Issuer (EN)",
+      "user": "User",
+      "createdAt": "Created At",
+      "details": "Details",
+      "viewDetails": "View Details",
+      "options": "Options",
+      "edit": "Edit",
+      "noData": "No branches found"
     }
   }
 }

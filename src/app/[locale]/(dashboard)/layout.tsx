@@ -86,6 +86,8 @@ import {
   ReportProblem,
   Assessment,
   FlashOn,
+  BusinessOutlined,
+  AddBusinessOutlined,
 } from "@mui/icons-material";
 import { useAuth } from "@/lib/providers/AuthProvider";
 import { useTheme } from "@mui/material/styles"; // Import useTheme to access the theme
@@ -112,6 +114,25 @@ function Layout({ children }: { children: React.ReactNode }) {
   const { user, hasPermission } = useUser();
   const t = useTranslations("app"); // Use translations for layout strings
   const sideBarList = [
+    {
+      sectionTitle: t("dashboard.billIssuersManagement"),
+      icon: <BusinessOutlined />,
+      visible: true,
+      subItems: [
+        {
+          title: t("dashboard.billIssuers"),
+          icon: (color: any) => <BusinessOutlined color={color} />,
+          url: "/bill-issuers",
+          visible: true,
+        },
+        {
+          title: t("dashboard.newBillIssuer"),
+          icon: (color: any) => <AddBusinessOutlined color={color} />,
+          url: "/bill-issuers/create",
+          visible: true,
+        },
+      ],
+    },
     {
       sectionTitle: t("dashboard.invoicesManagement"),
       icon: <ReceiptLong />,

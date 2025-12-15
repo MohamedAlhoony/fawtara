@@ -487,3 +487,160 @@ export const getBillIssuerBranches = async ({
 }): Promise<any> => {
   return api.get<any>(`/bill-issuers-braches/${billIssuerId}`);
 };
+
+export const getBillIssuersList = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>(`/bill-issuers-list`, {
+    params: {
+      page,
+      limit,
+    },
+  });
+};
+
+export const createBillIssuer = async ({
+  arabicName,
+  englishName,
+  category,
+  email,
+  authorizedEmployee,
+  authorizedPhoneNumber,
+  activityTypeId,
+  commissionType,
+  commissionValue,
+  becomCommissionType,
+  becomCommissionValue,
+  logo,
+}: {
+  arabicName: string;
+  englishName: string;
+  category: "COMPANY" | "INDIVIDUAL";
+  email: string;
+  authorizedEmployee: string;
+  authorizedPhoneNumber: string;
+  activityTypeId: string;
+  commissionType?: "PERCENTAGE" | "FIXED";
+  commissionValue?: string;
+  becomCommissionType?: "PERCENTAGE" | "FIXED";
+  becomCommissionValue?: string;
+  logo?: File;
+}): Promise<any> => {
+  const formData = new FormData();
+  formData.append("name_ar", arabicName);
+  formData.append("name_en", englishName);
+  formData.append("category", category);
+  formData.append("email", email);
+  formData.append("authorized_employee", authorizedEmployee);
+  formData.append("authorized_phone", authorizedPhoneNumber);
+  formData.append("activity_type_id", activityTypeId);
+
+  if (commissionType) {
+    formData.append("commission_type", commissionType);
+  }
+  if (commissionValue) {
+    formData.append("commission_value", commissionValue);
+  }
+  if (becomCommissionType) {
+    formData.append("becom_commission_type", becomCommissionType);
+  }
+  if (becomCommissionValue) {
+    formData.append("becom_commission_value", becomCommissionValue);
+  }
+  if (logo) {
+    formData.append("logo", logo);
+  }
+
+  return api.post<any>("/bill-issuers", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+};
+export const updateBillIssuer = async ({
+  id,
+  arabicName,
+  englishName,
+  category,
+  email,
+  authorizedEmployee,
+  authorizedPhoneNumber,
+  activityTypeId,
+  commissionType,
+  commissionValue,
+  becomCommissionType,
+  becomCommissionValue,
+  logo,
+}: {
+  id: string;
+  arabicName: string;
+  englishName: string;
+  category: "COMPANY" | "INDIVIDUAL";
+  email: string;
+  authorizedEmployee: string;
+  authorizedPhoneNumber: string;
+  activityTypeId: string;
+  commissionType?: "PERCENTAGE" | "FIXED";
+  commissionValue?: string;
+  becomCommissionType?: "PERCENTAGE" | "FIXED";
+  becomCommissionValue?: string;
+  logo?: File;
+}): Promise<any> => {
+  const formData = new FormData();
+  formData.append("name_ar", arabicName);
+  formData.append("name_en", englishName);
+  formData.append("category", category);
+  formData.append("email", email);
+  formData.append("authorized_employee", authorizedEmployee);
+  formData.append("authorized_phone", authorizedPhoneNumber);
+  formData.append("activity_type_id", activityTypeId);
+
+  if (commissionType) {
+    formData.append("commission_type", commissionType);
+  }
+  if (commissionValue) {
+    formData.append("commission_value", commissionValue);
+  }
+  if (becomCommissionType) {
+    formData.append("becom_commission_type", becomCommissionType);
+  }
+  if (becomCommissionValue) {
+    formData.append("becom_commission_value", becomCommissionValue);
+  }
+  if (logo) {
+    formData.append("logo", logo);
+  }
+
+  return api.post<any>(`/bill-issuers/${id}?_method=PUT`, formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+};
+
+export const getActivityTypes = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>("/activity-types-list", {
+    params: {
+      page,
+      limit,
+    },
+  });
+};
+
+export const getBillIssuerBranchesList = async ({
+  billIssuerId,
+}: {
+  billIssuerId: string;
+}): Promise<any> => {
+  return api.get<any>(`/bill-issuers-braches/${billIssuerId}`);
+};
