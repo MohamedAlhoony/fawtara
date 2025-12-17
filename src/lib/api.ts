@@ -644,3 +644,101 @@ export const getBillIssuerBranchesList = async ({
 }): Promise<any> => {
   return api.get<any>(`/bill-issuers-braches/${billIssuerId}`);
 };
+
+export const getCitiesList = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>("/cities-list", {
+    params: {
+      page,
+      limit,
+    },
+  });
+};
+
+export const getAreasList = async ({
+  cityId,
+  page,
+  limit,
+}: {
+  cityId?: string;
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>(`/cities/${cityId}/areas`, {
+    params: {
+      page,
+      limit,
+    },
+  });
+};
+
+export const createBillIssuerBranch = async ({
+  billIssuerId,
+  name,
+  address,
+  longitude,
+  latitude,
+  cityId,
+  areaId,
+}: {
+  billIssuerId: string;
+  name: string;
+  address: string;
+  longitude: number;
+  latitude: number;
+  cityId: string;
+  areaId: string;
+}): Promise<any> => {
+  return api.post<any>("/branches", {
+    name,
+    address,
+    longitude,
+    latitude,
+    city_id: cityId,
+    area_id: areaId,
+    bill_issuer_id: billIssuerId,
+  });
+};
+
+export const updateBillIssuerBranch = async ({
+  branchId,
+  billIssuerId,
+  name,
+  address,
+  longitude,
+  latitude,
+  cityId,
+  areaId,
+}: {
+  billIssuerId: string;
+  name: string;
+  branchId: string;
+  address: string;
+  longitude: number;
+  latitude: number;
+  cityId: string;
+  areaId: string;
+}): Promise<any> => {
+  return api.put<any>(`/branches/${branchId}`, {
+    name,
+    address,
+    longitude,
+    latitude,
+    city_id: cityId,
+    area_id: areaId,
+    bill_issuer_id: billIssuerId,
+  });
+};
+
+export const getBranchById = async ({
+  branchId,
+}: {
+  branchId: string;
+}): Promise<any> => {
+  return api.get<any>(`/branches/${branchId}`);
+};

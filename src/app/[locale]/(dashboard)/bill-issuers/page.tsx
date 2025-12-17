@@ -99,6 +99,11 @@ function BillIssuersPage() {
     router.push(`/${locale}/bill-issuers/${billIssuerId}`);
   };
 
+  // add view branches handler
+  const handleViewBranches = (billIssuerId: string) => {
+    router.push(`/${locale}/bill-issuers/${billIssuerId}/branches`);
+  };
+
   // --- export logic (similar to customers page) ---
   const [loadingExcel, setLoadingExcel] = useState(false);
   const [loadingPDF, setLoadingPDF] = useState(false);
@@ -229,6 +234,9 @@ function BillIssuersPage() {
                   </TableCell>
                   <TableCell>{t("email", { default: "Email" })}</TableCell>
                   <TableCell>
+                    {t("branches", { default: "View branches" })}
+                  </TableCell>
+                  <TableCell>
                     {t("details", { default: "View details" })}
                   </TableCell>
                   <TableCell>{t("options", { default: "Options" })}</TableCell>
@@ -257,6 +265,15 @@ function BillIssuersPage() {
                       <Button
                         variant="text"
                         size="small"
+                        onClick={() => handleViewBranches(b.id)}
+                      >
+                        {t("viewBranches", { default: "Branches" })}
+                      </Button>
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        variant="text"
+                        size="small"
                         onClick={() => handleViewDetails(b.id)}
                       >
                         {t("viewDetails", { default: "View" })}
@@ -274,7 +291,7 @@ function BillIssuersPage() {
                 ))}
                 {billIssuers.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={12} align="center">
+                    <TableCell colSpan={13} align="center">
                       {t("noData", { default: "No bill issuers found" })}
                     </TableCell>
                   </TableRow>

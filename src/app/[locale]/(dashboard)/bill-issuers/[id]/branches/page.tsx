@@ -25,7 +25,7 @@ import AddBusinessIcon from "@mui/icons-material/AddBusiness";
 import { useTranslations } from "next-intl";
 import { useLocale } from "use-intl";
 import { useParams, useRouter } from "next/navigation";
-import { getBillIssuerBranchesList } from "@/lib/api";
+import { getBillIssuerBranchesList, getBillIssuerById } from "@/lib/api";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
 
 function Page() {
@@ -34,11 +34,26 @@ function Page() {
   const router = useRouter();
   const { id }: { id: string } = useParams();
 
+  // fetch bill issuer details
+  const {
+    data: billIssuerResp,
+    isLoading: isIssuerLoading,
+    isError: isIssuerError,
+  } = useQuery({
+    queryKey: ["bill-issuer-by-id", id],
+    queryFn: () => getBillIssuerById({ billIssuerId: id }),
+    staleTime: 5000,
+  });
+
+  const billIssuer = billIssuerResp?.data?.data ?? billIssuerResp?.data ?? null;
+  const billIssuerName =
+    billIssuer?.name_ar || billIssuer?.name_en || billIssuer?.name || "-";
+
   // replace `search` with globalFilter like sub-customers page
   const [globalFilter, setGlobalFilter] = useState("");
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["bill-issuer-branches"],
+    queryKey: ["bill-issuer-branches", id],
     queryFn: () => getBillIssuerBranchesList({ billIssuerId: id }),
     staleTime: 5000,
   });
@@ -104,7 +119,9 @@ function Page() {
   const handleEdit = () => {
     if (!selectedBranchId) return;
     // adjust route as needed
-    router.push(`/${locale}/bill-issuer-branches/${selectedBranchId}/update`);
+    router.push(
+      `/${locale}/bill-issuers/${id}/branches/${selectedBranchId}/update`
+    );
     handleCloseMenu();
   };
 
@@ -151,7 +168,16 @@ function Page() {
         }}
       >
         <Typography variant="h5" mb={2} gutterBottom>
-          {t("title", { default: "Bill Issuer Branches" })}
+          {t("title", { default: "Bill Issuer Branches" })}{" "}
+          {!isIssuerLoading && !isIssuerError && billIssuerName !== "-" && (
+            <Typography
+              component="span"
+              variant="h6"
+              sx={{ ml: 1, fontWeight: 400, color: "text.secondary" }}
+            >
+              ({billIssuerName})
+            </Typography>
+          )}
         </Typography>
         <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
           <ExportButtons
@@ -173,7 +199,7 @@ function Page() {
             color="primary"
             startIcon={<AddBusinessIcon />}
             onClick={() =>
-              router.push(`/${locale}/bill-issuer-branches/create`)
+              router.push(`/${locale}/bill-issuers/${id}/branches/create`)
             }
           >
             {t("createBranch", { default: "Create Branch" })}
@@ -265,7 +291,9 @@ function Page() {
                         size="small"
                         variant="text"
                         onClick={() =>
-                          router.push(`/${locale}/bill-issuer-branches/${b.id}`)
+                          router.push(
+                            `/${locale}/bill-issuers/${id}/branches/${b.id}`
+                          )
                         }
                       >
                         {t("viewDetails", {
