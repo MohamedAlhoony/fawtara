@@ -785,3 +785,80 @@ export const disableUserStatus = async ({
 }): Promise<any> => {
   return api.delete<any>(`/users/${userId}`);
 };
+
+export const getRolesList = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>("/roles-list", {
+    params: {
+      page,
+    },
+  });
+};
+
+export const createUser = async ({
+  bill_issuer_id,
+  full_name,
+  name,
+  email,
+  password,
+  phone,
+  roles,
+}: {
+  bill_issuer_id: string;
+  full_name: string;
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  roles: number[];
+}): Promise<any> => {
+  return api.post<any>("/users", {
+    bill_issuer_id,
+    full_name,
+    name,
+    email,
+    password,
+    phone,
+    roles,
+  });
+};
+
+export const updateUser = async ({
+  userId,
+  bill_issuer_id,
+  full_name,
+  name,
+  email,
+  phone,
+  roles,
+}: {
+  userId: string;
+  bill_issuer_id: string;
+  full_name: string;
+  name: string;
+  email: string;
+  phone: string;
+  roles: number[];
+}): Promise<any> => {
+  return api.put<any>(`/users/${userId}`, {
+    bill_issuer_id,
+    full_name,
+    name,
+    email,
+    phone,
+    roles,
+  });
+};
+
+export const getUserById = async ({
+  userId,
+}: {
+  userId: string;
+}): Promise<any> => {
+  return api.get<any>(`/users/${userId}`);
+};

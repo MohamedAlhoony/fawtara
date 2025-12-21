@@ -221,7 +221,7 @@ function Page() {
 
   const handleEditUser = () => {
     if (menuUserId == null) return;
-    router.push(`/${locale}/users/${menuUserId}/edit`);
+    router.push(`/${locale}/users/${menuUserId}/update`);
     handleMenuClose();
   };
 
