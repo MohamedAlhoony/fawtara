@@ -862,3 +862,43 @@ export const getUserById = async ({
 }): Promise<any> => {
   return api.get<any>(`/users/${userId}`);
 };
+
+export const createRole = async ({
+  title,
+  permissions,
+}: {
+  title: string;
+  permissions: number[];
+}): Promise<any> => {
+  return api.post<any>("/roles", {
+    title,
+    permissions,
+  });
+};
+
+export const updateRole = async ({
+  roleId,
+  title,
+  permissions,
+}: {
+  roleId: string;
+  title: string;
+  permissions: number[];
+}): Promise<any> => {
+  return api.put<any>(`/roles/${roleId}`, {
+    title,
+    permissions,
+  });
+};
+
+export const fetchPermissions = async (): Promise<any> => {
+  return api.get<any>("/permissions");
+};
+
+export const getRoleById = async ({
+  roleId,
+}: {
+  roleId: string;
+}): Promise<any> => {
+  return api.get<any>(`/roles/${roleId}`);
+};

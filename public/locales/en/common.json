@@ -888,6 +888,66 @@
       "roleId": "Role ID",
       "roleTitle": "Role Title",
       "noRoles": "No roles"
+    },
+    "roles": {
+      "title": "Roles",
+      "id": "ID",
+      "user": "User",
+      "name": "Name",
+      "createdAt": "Created At",
+      "permissions": "Permissions",
+      "details": "Details",
+      "actions": "Actions",
+      "viewDetails": "View Details",
+      "edit": "Edit",
+      "newRole": "New Role",
+      "search": "Search",
+      "searchHelper": "Search by role title",
+      "clearFilters": "Clear Filters",
+      "loadError": "Failed to load roles. Please try again."
+    },
+    "createRole": {
+      "title": "Create Role",
+      "roleName": "Role Name",
+      "permissions": "Permissions",
+      "createButton": "Create Role",
+      "messages": {
+        "roleNameIsRequired": "Role name is required",
+        "roleNameMinLength": "Role name must be at least 3 characters",
+        "permissionsIsRequired": "At least one permission is required"
+      }
+    },
+    "updateRole": {
+      "title": "Update Role",
+      "roleName": "Role Name",
+      "permissions": "Permissions",
+      "updateButton": "Update",
+      "messages": {
+        "roleNameIsRequired": "Role name is required",
+        "roleNameMinLength": "Role name must be at least 3 characters",
+        "permissionsIsRequired": "Please select at least one permission"
+      }
+    },
+    "roleDetails": {
+      "loadError": "Failed to load role details.",
+      "back": "Back",
+      "id": "ID",
+      "title": "Title",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "userId": "User ID",
+      "userName": "User Name",
+      "userFullName": "Full Name",
+      "userEmail": "Email",
+      "userPhone": "Phone",
+      "userCreatedAt": "User Created At",
+      "titlePage": "Role Details",
+      "section_roleData": "Role Data",
+      "section_user": "User",
+      "section_permissions": "Permissions",
+      "permissionId": "Permission ID",
+      "permissionTitle": "Permission Title",
+      "noPermissions": "No permissions assigned."
     }
   }
 }

@@ -884,6 +884,66 @@
       "roleId": "معرف الدور",
       "roleTitle": "اسم الدور",
       "noRoles": "لا توجد أدوار"
+    },
+    "roles": {
+      "title": "الأدوار",
+      "id": "المعرف",
+      "name": "الاسم",
+      "user": "المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "permissions": "الصلاحيات",
+      "details": "التفاصيل",
+      "actions": "الإجراءات",
+      "viewDetails": "عرض التفاصيل",
+      "edit": "تعديل",
+      "newRole": "دور جديد",
+      "search": "بحث",
+      "searchHelper": "ابحث باسم الدور",
+      "clearFilters": "مسح الفلاتر",
+      "loadError": "فشل في تحميل الأدوار. يرجى المحاولة مرة أخرى."
+    },
+    "createRole": {
+      "title": "إنشاء دور",
+      "roleName": "اسم الدور",
+      "permissions": "الصلاحيات",
+      "createButton": "إنشاء الدور",
+      "messages": {
+        "roleNameIsRequired": "اسم الدور مطلوب",
+        "roleNameMinLength": "يجب أن يكون اسم الدور 3 أحرف على الأقل",
+        "permissionsIsRequired": "يجب اختيار صلاحية واحدة على الأقل"
+      }
+    },
+    "updateRole": {
+      "title": "تحديث الدور",
+      "roleName": "اسم الدور",
+      "permissions": "الصلاحيات",
+      "updateButton": "تحديث",
+      "messages": {
+        "roleNameIsRequired": "اسم الدور مطلوب",
+        "roleNameMinLength": "يجب أن يكون اسم الدور 3 أحرف على الأقل",
+        "permissionsIsRequired": "يرجى اختيار صلاحية واحدة على الأقل"
+      }
+    },
+    "roleDetails": {
+      "loadError": "فشل في تحميل تفاصيل الدور.",
+      "back": "عودة",
+      "id": "المعرف",
+      "title": "العنوان",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "تاريخ التحديث",
+      "userId": "معرف المستخدم",
+      "userName": "اسم المستخدم",
+      "userFullName": "الاسم الكامل",
+      "userEmail": "البريد الإلكتروني",
+      "userPhone": "رقم الهاتف",
+      "userCreatedAt": "تاريخ إنشاء المستخدم",
+      "titlePage": "تفاصيل الدور",
+      "section_roleData": "بيانات الدور",
+      "section_user": "المستخدم",
+      "section_permissions": "الصلاحيات",
+      "permissionId": "معرف الصلاحية",
+      "permissionTitle": "عنوان الصلاحية",
+      "noPermissions": "لا توجد صلاحيات مضافة."
     }
   }
 }
