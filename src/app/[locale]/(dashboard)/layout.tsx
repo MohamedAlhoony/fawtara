@@ -88,6 +88,7 @@ import {
   FlashOn,
   BusinessOutlined,
   AddBusinessOutlined,
+  People,
 } from "@mui/icons-material";
 import { useAuth } from "@/lib/providers/AuthProvider";
 import { useTheme } from "@mui/material/styles"; // Import useTheme to access the theme
@@ -186,6 +187,25 @@ function Layout({ children }: { children: React.ReactNode }) {
           title: t("dashboard.meterReadings"),
           icon: (color: any) => <Assessment color={color} />,
           url: "/gecol/tokenInfos",
+          visible: true,
+        },
+      ],
+    },
+    {
+      sectionTitle: t("dashboard.usersManagement"),
+      icon: <People />,
+      visible: true,
+      subItems: [
+        {
+          title: t("dashboard.users"),
+          icon: (color: any) => <People color={color} />,
+          url: "/users",
+          visible: true,
+        },
+        {
+          title: t("dashboard.roles"),
+          icon: (color: any) => <Security color={color} />,
+          url: "/roles",
           visible: true,
         },
       ],

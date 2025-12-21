@@ -742,3 +742,46 @@ export const getBranchById = async ({
 }): Promise<any> => {
   return api.get<any>(`/branches/${branchId}`);
 };
+
+export const getUsersList = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>("/users-list", {
+    params: {
+      page,
+      limit,
+    },
+  });
+};
+
+export const getUsersSearchText = async ({
+  searchText,
+}: {
+  searchText: string;
+}): Promise<any> => {
+  return api.get<any>(
+    `/users/search/full-search?searchText=${encodeURIComponent(searchText)}`
+  );
+};
+
+export const enableUsreStatus = async ({
+  userId,
+}: {
+  userId: string;
+}): Promise<any> => {
+  return api.post<any>(`/users/enable-user`, {
+    id: userId,
+  });
+};
+
+export const disableUserStatus = async ({
+  userId,
+}: {
+  userId: string;
+}): Promise<any> => {
+  return api.delete<any>(`/users/${userId}`);
+};

@@ -21,6 +21,9 @@
       "customersManagement": "Customers Management",
       "customers": "Customers",
       "newCustomer": "New Customer",
+      "usersManagement": "Users Management",
+      "users": "Users",
+      "roles": "Roles",
       "logout": "Logout",
       "messages": {
         "loggedoutSuccessfully": "Logged out successfully."
@@ -32,7 +35,7 @@
       "loginButton": "Login",
       "localeButton": "العربية",
       "forgotPassword": "Forgot Password?",
-      "username": "Phone Number",
+      "username": "Email",
       "messages": {
         "loggedinSuccessfully": "Logged in successfully."
       },
@@ -785,6 +788,32 @@
       "section_location": "Location",
       "section_system": "System Information",
       "section_media": "Media"
+    },
+    "users": {
+      "title": "Users",
+      "id": "ID",
+      "name": "Name",
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "billIssuer": "Bill Issuer",
+      "roles": "Roles",
+      "createdAt": "Created At",
+      "status": "Status",
+      "details": "Details",
+      "actions": "Actions",
+      "clearFilters": "Clear Filters",
+      "newUser": "New User",
+      "search": "Search",
+      "searchHelper": "Search by name, email, or phone",
+      "loadError": "An error occurred while loading data",
+      "viewDetails": "View Details",
+      "edit": "Edit",
+      "statusConfirmTitle": "Confirm Status Change",
+      "statusConfirmEnable": "Are you sure you want to enable this user?",
+      "statusConfirmDisable": "Are you sure you want to disable this user?",
+      "cancel": "Cancel",
+      "proceed": "Proceed"
     }
   }
 }

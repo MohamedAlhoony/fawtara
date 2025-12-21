@@ -69,7 +69,7 @@ api.interceptors.response.use(
       if (!currentPath.includes("/login")) {
         deleteCookie("authToken"); // Clear token from cookies
         deleteCookie("expiresIn"); // Clear expiration time
-        navigate(`/${locale}/login`);
+        window.location.reload();
       }
     }
     return Promise.reject(error);

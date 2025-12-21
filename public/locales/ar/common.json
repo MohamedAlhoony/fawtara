@@ -22,6 +22,9 @@
       "newCustomer": "زبون جديد",
       "resetPassword": "إعادة تعيين كلمة المرور",
       "logout": "تسجيل الخروج",
+      "usersManagement": "إدارة المستخدمين",
+      "users": "المستخدمين",
+      "roles": "الأدوار",
       "messages": {
         "loggedoutSuccessfully": "تم تسجيل الخروج بنجاح."
       },
@@ -781,6 +784,32 @@
       "section_location": "الموقع",
       "section_system": "معلومات النظام",
       "section_media": "الوسائط"
+    },
+    "users": {
+      "title": "المستخدمون",
+      "id": "المعرف",
+      "name": "الاسم",
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "billIssuer": "جهة إصدار الفاتورة",
+      "roles": "الأدوار",
+      "createdAt": "تاريخ الإنشاء",
+      "status": "الحالة",
+      "details": "التفاصيل",
+      "actions": "الإجراءات",
+      "clearFilters": "مسح الفلاتر",
+      "newUser": "مستخدم جديد",
+      "search": "بحث",
+      "searchHelper": "ابحث بالاسم أو البريد الإلكتروني أو الهاتف",
+      "loadError": "حدث خطأ أثناء تحميل البيانات",
+      "viewDetails": "عرض التفاصيل",
+      "edit": "تعديل",
+      "statusConfirmTitle": "تأكيد تغيير الحالة",
+      "statusConfirmEnable": "هل أنت متأكد أنك تريد تفعيل هذا المستخدم؟",
+      "statusConfirmDisable": "هل أنت متأكد أنك تريد تعطيل هذا المستخدم؟",
+      "cancel": "إلغاء",
+      "proceed": "متابعة"
     }
   }
 }
