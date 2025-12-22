@@ -17,6 +17,10 @@
       "billIssuers": "مُصدري الفواتير",
       "newBillIssuer": "مُصدر فاتورة جديد",
       "invoicesManagement": "أمر سداد الفواتير",
+      "settingsManagement": "الإعدادات",
+      "activityTypes": "أنواع الأنشطة",
+      "cities": "المدن",
+      "auditLogs": "سجلات التدقيق",
       "invoices": "أمر سداد الفواتير",
       "newInvoice": "فاتورة جديدة",
       "newCustomer": "زبون جديد",
@@ -944,6 +948,136 @@
       "permissionId": "معرف الصلاحية",
       "permissionTitle": "عنوان الصلاحية",
       "noPermissions": "لا توجد صلاحيات مضافة."
+    },
+    "activityTypes": {
+      "title": "أنواع النشاط",
+      "id": "المعرف",
+      "name": "الاسم",
+      "user": "المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "statusConfirmTitle": "تأكيد تغيير الحالة",
+      "statusConfirmDisable": "هل أنت متأكد أنك تريد تعطيل هذا النوع من النشاط؟",
+      "statusConfirmEnable": "هل أنت متأكد أنك تريد تفعيل هذا النوع من النشاط؟",
+      "proceed": "متابعة",
+      "cancel": "إلغاء",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "edit": "تعديل",
+      "search": "بحث",
+      "searchHelper": "اكتب لتصفية أنواع النشاط",
+      "clearFilters": "مسح الفلاتر",
+      "newActivityType": "نوع نشاط جديد",
+      "loadError": "فشل في تحميل أنواع النشاط."
+    },
+    "createActivityType": {
+      "title": "إنشاء نوع نشاط جديد",
+
+      "name": "اسم نوع النشاط",
+      "createButton": "إنشاء",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب",
+        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل"
+      }
+    },
+    "updateActivityType": {
+      "title": "تحديث نوع النشاط",
+      "name": "الاسم",
+      "updateButton": "تحديث",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب",
+        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل"
+      }
+    },
+    "updateCity": {
+      "title": "تحديث المدينة",
+      "name": "اسم المدينة",
+      "updateButton": "تحديث",
+      "messages": {
+        "nameIsRequired": "اسم المدينة مطلوب",
+        "nameMinLength": "يجب أن يكون اسم المدينة 3 أحرف على الأقل"
+      }
+    },
+    "cities": {
+      "title": "المدن",
+      "areas": "المناطق",
+      "showAreas": "عرض المناطق",
+      "id": "المعرف",
+      "name": "اسم المدينة",
+      "user": "المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "status": "الحالة",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "actions": "الإجراءات",
+      "edit": "تعديل",
+      "newCity": "مدينة جديدة",
+      "search": "بحث",
+      "searchHelper": "ابحث باسم المدينة",
+      "clearFilters": "مسح الفلاتر",
+      "loadError": "حدث خطأ أثناء تحميل البيانات"
+    },
+    "createCity": {
+      "title": "إضافة مدينة",
+      "name": "اسم المدينة",
+      "createButton": "إضافة",
+      "messages": {
+        "nameIsRequired": "اسم المدينة مطلوب",
+        "nameMinLength": "يجب أن يكون اسم المدينة 3 أحرف على الأقل"
+      }
+    },
+    "areas": {
+      "title": "المناطق",
+      "id": "المعرف",
+      "name": "الاسم",
+      "createdAt": "تاريخ الإنشاء",
+      "status": "الحالة",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "actions": "الإجراءات",
+      "edit": "تعديل",
+      "newArea": "منطقة جديدة",
+      "search": "بحث",
+      "searchHelper": "ابحث باسم المنطقة",
+      "clearFilters": "مسح الفلاتر",
+      "loadError": "فشل في تحميل المناطق"
+    },
+    "createArea": {
+      "title": "إنشاء منطقة جديدة",
+      "name": "اسم المنطقة",
+      "createButton": "إنشاء",
+      "cancel": "إلغاء",
+      "messages": {
+        "nameIsRequired": "اسم المنطقة مطلوب.",
+        "nameMinLength": "يجب أن يكون اسم المنطقة 3 أحرف على الأقل."
+      }
+    },
+    "updateArea": {
+      "title": "تحديث المنطقة",
+      "name": "اسم المنطقة",
+      "updateButton": "تحديث",
+      "cancel": "إلغاء",
+      "messages": {
+        "nameIsRequired": "اسم المنطقة مطلوب.",
+        "nameMinLength": "يجب أن يكون اسم المنطقة 3 أحرف على الأقل."
+      }
+    },
+    "auditLogs": {
+      "title": "سجلات التدقيق",
+      "id": "المعرف",
+      "description": "الوصف",
+      "subjectId": "معرف الموضوع",
+      "subjectType": "نوع الموضوع",
+      "user": "المستخدم",
+      "host": "المضيف",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "تاريخ التحديث",
+      "properties": "الخصائص",
+      "viewProperties": "عرض",
+      "close": "إغلاق",
+      "rowsPerPage": "عدد الصفوف في الصفحة",
+      "loadError": "فشل في تحميل سجلات التدقيق."
     }
   }
 }

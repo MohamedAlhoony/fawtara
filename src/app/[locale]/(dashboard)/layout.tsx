@@ -89,6 +89,10 @@ import {
   BusinessOutlined,
   AddBusinessOutlined,
   People,
+  LocalActivity,
+  TuneOutlined,
+  Assignment,
+  FactCheck,
 } from "@mui/icons-material";
 import { useAuth } from "@/lib/providers/AuthProvider";
 import { useTheme } from "@mui/material/styles"; // Import useTheme to access the theme
@@ -206,6 +210,31 @@ function Layout({ children }: { children: React.ReactNode }) {
           title: t("dashboard.roles"),
           icon: (color: any) => <Security color={color} />,
           url: "/roles",
+          visible: true,
+        },
+      ],
+    },
+    {
+      sectionTitle: t("dashboard.settingsManagement"),
+      icon: <Settings />,
+      visible: true,
+      subItems: [
+        {
+          title: t("dashboard.activityTypes"),
+          icon: (color: any) => <Assignment color={color} />,
+          url: "/activityTypes",
+          visible: true,
+        },
+        {
+          title: t("dashboard.cities"),
+          icon: (color: any) => <LocationCity color={color} />,
+          url: "/cities",
+          visible: true,
+        },
+        {
+          title: t("dashboard.auditLogs"),
+          icon: (color: any) => <FactCheck color={color} />,
+          url: "/auditLogs",
           visible: true,
         },
       ],

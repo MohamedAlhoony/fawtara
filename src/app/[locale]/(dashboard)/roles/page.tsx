@@ -54,49 +54,38 @@ function Page() {
   const [searchText, setSearchText] = useState<string>(
     searchParams.get("searchText") || ""
   );
-  const [debouncedSearchText, setDebouncedSearchText] =
-    useState<string>(searchText);
-
-  // debounce search text
-  useEffect(() => {
-    const h = setTimeout(() => setDebouncedSearchText(searchText.trim()), 500);
-    return () => clearTimeout(h);
-  }, [searchText]);
 
   // sync filters to URL
   useEffect(() => {
     const params = new URLSearchParams();
     params.set("page", String(page));
     params.set("rowsPerPage", String(rowsPerPage));
-    if (debouncedSearchText) params.set("searchText", debouncedSearchText);
+    if (searchText) params.set("searchText", searchText.trim());
     router.push(`?${params.toString()}`);
-  }, [page, rowsPerPage, debouncedSearchText, router]);
+  }, [page, rowsPerPage, searchText, router]);
 
-  // data query
+  // data query (no searchText in queryKey or queryFn)
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["rolesList", page, rowsPerPage, debouncedSearchText],
+    queryKey: ["rolesList", page, rowsPerPage],
     queryFn: async () => {
       const res = await getRolesList({
         page,
         limit: rowsPerPage,
       });
-      let roles = res?.data?.data?.data ?? [];
-      if (debouncedSearchText) {
-        roles = roles.filter((r: any) =>
-          r.title?.toLowerCase().includes(debouncedSearchText.toLowerCase())
-        );
-      }
       return {
-        data: {
-          ...res?.data?.data,
-          data: roles,
-        },
+        data: res?.data?.data,
       };
     },
     staleTime: 5000,
   });
 
-  const roles = data?.data?.data ?? [];
+  // client-side search
+  const allRoles = data?.data?.data ?? [];
+  const roles = searchText
+    ? allRoles.filter((r: any) =>
+        r.title?.toLowerCase().includes(searchText.trim().toLowerCase())
+      )
+    : allRoles;
   const currentPage = data?.data?.current_page ?? 1;
   const lastPage = data?.data?.last_page ?? 1;
 
@@ -110,9 +99,9 @@ function Page() {
       limit: 1000000,
     });
     let roles = res?.data?.data?.data ?? [];
-    if (debouncedSearchText) {
+    if (searchText) {
       roles = roles.filter((r: any) =>
-        r.title?.toLowerCase().includes(debouncedSearchText.toLowerCase())
+        r.title?.toLowerCase().includes(searchText.trim().toLowerCase())
       );
     }
     return roles;
@@ -143,7 +132,6 @@ function Page() {
 
   const handleClearFilters = () => {
     setSearchText("");
-    setDebouncedSearchText("");
     setPage(1);
   };
 

@@ -18,6 +18,10 @@
       "invoicesManagement": "Invoices Management",
       "invoices": "Invoices",
       "newInvoice": "New Invoice",
+      "settingsManagement": "Settings Management",
+      "activityTypes": "Activity Types",
+      "cities": "Cities",
+      "auditLogs": "Audit Logs",
       "customersManagement": "Customers Management",
       "customers": "Customers",
       "newCustomer": "New Customer",
@@ -948,6 +952,135 @@
       "permissionId": "Permission ID",
       "permissionTitle": "Permission Title",
       "noPermissions": "No permissions assigned."
+    },
+    "activityTypes": {
+      "title": "Activity Types",
+      "id": "ID",
+      "name": "Name",
+      "user": "User",
+      "statusConfirmTitle": "Confirm Status Change",
+      "statusConfirmDisable": "Are you sure you want to disable this activity type?",
+      "statusConfirmEnable": "Are you sure you want to activate this activity type?",
+      "proceed": "Proceed",
+      "cancel": "Cancel",
+      "createdAt": "Created At",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Inactive",
+      "edit": "Edit",
+      "search": "Search",
+      "searchHelper": "Type to filter activity types",
+      "clearFilters": "Clear Filters",
+      "newActivityType": "New Activity Type",
+      "loadError": "Failed to load activity types."
+    },
+    "createActivityType": {
+      "title": "Create New Activity Type",
+      "name": "Activity Type Name",
+      "createButton": "Create",
+      "messages": {
+        "nameIsRequired": "Name is required",
+        "nameMinLength": "Name must be at least 3 characters"
+      }
+    },
+    "updateActivityType": {
+      "title": "Update Activity Type",
+      "name": "Name",
+      "updateButton": "Update",
+      "messages": {
+        "nameIsRequired": "Name is required",
+        "nameMinLength": "Name must be at least 3 characters"
+      }
+    },
+    "updateCity": {
+      "title": "Update City",
+      "name": "City Name",
+      "updateButton": "Update",
+      "messages": {
+        "nameIsRequired": "City name is required",
+        "nameMinLength": "City name must be at least 3 characters"
+      }
+    },
+    "cities": {
+      "title": "Cities",
+      "id": "ID",
+      "name": "City Name",
+      "user": "User",
+      "createdAt": "Created At",
+      "areas": "Areas",
+      "showAreas": "Show Areas",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "actions": "Actions",
+      "edit": "Edit",
+      "newCity": "New City",
+      "search": "Search",
+      "searchHelper": "Search by city name",
+      "clearFilters": "Clear Filters",
+      "loadError": "An error occurred while loading data"
+    },
+    "createCity": {
+      "title": "Add City",
+      "name": "City Name",
+      "createButton": "Add",
+      "messages": {
+        "nameIsRequired": "City name is required",
+        "nameMinLength": "City name must be at least 3 characters"
+      }
+    },
+    "areas": {
+      "title": "Areas",
+      "id": "ID",
+      "name": "Name",
+      "createdAt": "Created At",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "actions": "Actions",
+      "edit": "Edit",
+      "newArea": "New Area",
+      "search": "Search",
+      "searchHelper": "Search by area name",
+      "clearFilters": "Clear Filters",
+      "loadError": "Failed to load areas"
+    },
+    "createArea": {
+      "title": "Create New Area",
+      "name": "Area Name",
+      "createButton": "Create",
+      "cancel": "Cancel",
+      "messages": {
+        "nameIsRequired": "Area name is required.",
+        "nameMinLength": "Area name must be at least 3 characters."
+      }
+    },
+    "updateArea": {
+      "title": "Update Area",
+      "name": "Area Name",
+      "updateButton": "Update",
+      "cancel": "Cancel",
+      "messages": {
+        "nameIsRequired": "Area name is required.",
+        "nameMinLength": "Area name must be at least 3 characters."
+      }
+    },
+    "auditLogs": {
+      "title": "Audit Logs",
+      "id": "ID",
+      "description": "Description",
+      "subjectId": "Subject ID",
+      "subjectType": "Subject Type",
+      "user": "User",
+      "host": "Host",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "properties": "Properties",
+      "viewProperties": "View",
+      "close": "Close",
+      "rowsPerPage": "Rows per page",
+      "loadError": "Failed to load audit logs."
     }
   }
 }

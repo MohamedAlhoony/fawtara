@@ -660,6 +660,32 @@ export const getCitiesList = async ({
   });
 };
 
+export const createCity = async ({ name }: { name: string }): Promise<any> => {
+  return api.post<any>("/cities", {
+    name,
+  });
+};
+
+export const updateCity = async ({
+  cityId,
+  name,
+}: {
+  cityId: string;
+  name: string;
+}): Promise<any> => {
+  return api.put<any>(`/cities/${cityId}`, {
+    name,
+  });
+};
+
+export const getCityById = async ({
+  cityId,
+}: {
+  cityId: string;
+}): Promise<any> => {
+  return api.get<any>(`/cities/${cityId}`);
+};
+
 export const getAreasList = async ({
   cityId,
   page,
@@ -901,4 +927,105 @@ export const getRoleById = async ({
   roleId: string;
 }): Promise<any> => {
   return api.get<any>(`/roles/${roleId}`);
+};
+
+export const getActivityList = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>("/activity-types-list", {
+    params: {
+      page,
+      limit,
+    },
+  });
+};
+
+export const disableActivityType = async ({
+  activityTypeId,
+}: {
+  activityTypeId: string;
+}): Promise<any> => {
+  return api.delete<any>(`/activity-types/${activityTypeId}`);
+};
+
+export const enableActivityType = async ({
+  activityTypeId,
+}: {
+  activityTypeId: string;
+}): Promise<any> => {
+  return api.post<any>(`/activity-types/enable`, {
+    id: activityTypeId,
+  });
+};
+
+export const createActivityType = async ({
+  name,
+}: {
+  name: string;
+}): Promise<any> => {
+  return api.post<any>("/activity-types", {
+    name,
+  });
+};
+
+export const updateActivityType = async ({
+  id,
+  name,
+}: {
+  name: string;
+  id: string;
+}): Promise<any> => {
+  return api.put<any>(`activity-types/${id}`, {
+    name,
+  });
+};
+
+export const getCityAreas = async ({
+  cityId,
+}: {
+  cityId: string;
+}): Promise<any> => {
+  return api.get<any>(`/cities/${cityId}/areas`);
+};
+export const createArea = async ({
+  cityId,
+  name,
+}: {
+  cityId: string;
+  name: string;
+}): Promise<any> => {
+  return api.post<any>(`/areas`, {
+    name,
+    city_id: cityId,
+  });
+};
+export const updateArea = async ({
+  areaId,
+  name,
+}: {
+  areaId: string;
+  name: string;
+}): Promise<any> => {
+  return api.put<any>(`/areas/${areaId}?_method=PUT`, {
+    name,
+  });
+};
+
+export const getAuditLogs = async ({
+  page,
+  limit,
+}: {
+  page?: number;
+  limit?: number;
+}): Promise<any> => {
+  return api.get<any>("/audit-logs-list", {
+    params: {
+      page,
+      limit,
+    },
+  });
 };
