@@ -240,6 +240,7 @@ function Page() {
 
           {/* Properties Dialog */}
           <Dialog
+            style={{ direction: "ltr" }}
             open={openDialog}
             onClose={handleCloseDialog}
             maxWidth="md"
