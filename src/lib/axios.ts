@@ -24,18 +24,30 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+// Helper function to translate PDF sanitization error
+function translatePDFError(msg: string, locale: string) {
+  if (msg === "PDF sanitization failed" && locale === "ar") {
+    return "فشل فحص ملف PDF";
+  }
+  return msg;
+}
+
 // Add a response interceptor
 api.interceptors.response.use(
   (response) => {
     // If the response is successful, check the request method
     const method = response.config.method?.toUpperCase();
     if (method !== "GET" && response?.data?.message) {
+      let locale = "ar";
+      if (typeof window !== "undefined") {
+        locale = window.location.pathname.split("/")[1] || "ar";
+      }
       if (Array.isArray(response.data.message)) {
         response.data.message.forEach((msg: string) => {
-          toast.success(msg);
+          toast.success(translatePDFError(msg, locale));
         });
       } else if (response.data.message) {
-        toast.success(response.data.message);
+        toast.success(translatePDFError(response.data.message, locale));
       }
     }
     return response;
@@ -43,15 +55,19 @@ api.interceptors.response.use(
   (error) => {
     const method = error?.config?.method?.toUpperCase();
     const status = error?.response?.status;
+    let locale = "ar";
+    if (typeof window !== "undefined") {
+      locale = window.location.pathname.split("/")[1] || "ar";
+    }
     // For GET requests with 403, do not show toast error
     if (!(method === "GET" && status === 403)) {
       if (error?.response?.data?.message) {
         if (Array.isArray(error.response.data.message)) {
           error.response.data.message.forEach((msg: string) => {
-            toast.error(msg);
+            toast.error(translatePDFError(msg, locale));
           });
         } else {
-          toast.error(error.response.data.message);
+          toast.error(translatePDFError(error.response.data.message, locale));
         }
       } else {
         toast.error(error.message);
