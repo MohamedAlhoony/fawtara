@@ -191,6 +191,7 @@ function Page() {
       invoice_status: invoiceStatus || undefined,
       page: 1,
       limit: 1000000,
+      all: true,
     });
     // shape: { code, data: { data: Invoice[] } }
     return res?.data?.data?.data ?? [];

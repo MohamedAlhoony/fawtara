@@ -403,6 +403,7 @@ function Page() {
       user_id: selectedUser?.id,
       from_date: fromDate || undefined,
       to_date: toDate || undefined,
+      all: true,
     });
     return res?.data?.data?.data ?? [];
   };

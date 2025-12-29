@@ -256,7 +256,7 @@ function UpdateCustomerPage() {
               pattern: {
                 value: nationalNoRegex,
                 message: t(
-                  "updateCustomer.messages.invalidNationalNumber" // expects 13 digits
+                  "updateCustomer.messages.invalidNationalNumber" // expects 12 digits
                 ),
               },
             }}

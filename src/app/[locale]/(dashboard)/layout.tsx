@@ -239,6 +239,37 @@ function Layout({ children }: { children: React.ReactNode }) {
         },
       ],
     },
+    {
+      sectionTitle: t("dashboard.reportsManagement"),
+      icon: <Assessment />,
+      visible: true,
+      subItems: [
+        {
+          title: t("dashboard.reportInvoices"),
+          icon: (color: any) => <ReceiptLong color={color} />,
+          url: "/reports/invoices",
+          visible: true,
+        },
+        {
+          title: t("dashboard.settlements"),
+          icon: (color: any) => <AttachMoney color={color} />,
+          url: "/reports/settlements",
+          visible: true,
+        },
+        {
+          title: t("dashboard.collections"),
+          icon: (color: any) => <AccountBalanceWallet color={color} />,
+          url: "/reports/receipts",
+          visible: true,
+        },
+        {
+          title: t("dashboard.cashCollections"),
+          icon: (color: any) => <PointOfSale color={color} />,
+          url: "/reports/cashCollections",
+          visible: true,
+        },
+      ],
+    },
   ];
   const router = useRouter();
   const { logout } = useAuth();

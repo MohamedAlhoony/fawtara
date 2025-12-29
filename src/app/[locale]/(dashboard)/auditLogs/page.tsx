@@ -72,6 +72,7 @@ function Page() {
     const res = await getAuditLogs({
       page: 1,
       limit: 1000000,
+      all: true,
     });
     return res?.data?.data?.data ?? [];
   };
@@ -86,7 +87,7 @@ function Page() {
       [t("host")]: log.host,
       [t("createdAt")]: log.created_at,
       [t("updatedAt")]: log.updated_at,
-      [t("properties")]: JSON.stringify(log.properties),
+      // [t("properties")]: JSON.stringify(log.properties),
     }));
 
   const handleExport = async (type: "excel" | "pdf") => {

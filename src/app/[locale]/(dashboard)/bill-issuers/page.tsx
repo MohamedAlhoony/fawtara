@@ -112,6 +112,7 @@ function BillIssuersPage() {
     const res = await getBillIssuersList({
       page: 1,
       limit: 1000000,
+      all: true,
     });
     return res?.data?.data?.data ?? [];
   };

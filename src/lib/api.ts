@@ -38,9 +38,11 @@ export const getInvoicesByBillIssuer = async ({
   user_id,
   from_date,
   to_date,
+  all,
 }: {
   billIssuerId: string;
   limit: number;
+  all?: boolean;
   page: number;
   invoice_status?: InvoiceStatus;
   from_date?: string;
@@ -51,6 +53,7 @@ export const getInvoicesByBillIssuer = async ({
     params: {
       limit,
       page,
+      all,
       user_id,
       invoice_status,
       from_date,
@@ -149,6 +152,7 @@ export const getGecolTokenInfos = async ({
   package_name,
   page,
   limit,
+  all,
 }: {
   from_date?: string;
   to_date?: string;
@@ -156,6 +160,7 @@ export const getGecolTokenInfos = async ({
   package_name?: string;
   page?: number;
   limit?: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>("/gecol-token-infos", {
     params: {
@@ -165,6 +170,7 @@ export const getGecolTokenInfos = async ({
       package_name,
       page,
       limit,
+      all,
     },
   });
 };
@@ -180,14 +186,17 @@ export const gecolFindByMeterNumber = async ({
 export const getCustomers = async ({
   page,
   limit,
+  all,
 }: {
   page: number;
   limit: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>("/customers-list", {
     params: {
       page,
       limit,
+      all,
     },
   });
 };
@@ -372,12 +381,20 @@ export const getInvoicePaymentOrderList = async ({
   invoice_status,
   page,
   limit,
+  all,
+  is_collected,
+  does_not_have_settlement,
+  has_settlement,
 }: {
   from_date?: string;
   to_date?: string;
   invoice_status?: InvoiceStatusType;
   page?: number;
   limit?: number;
+  all?: boolean;
+  is_collected?: boolean;
+  does_not_have_settlement?: boolean;
+  has_settlement?: boolean;
 }): Promise<any> => {
   return api.get<any>(`/invoice-payment-order-list`, {
     params: {
@@ -386,6 +403,10 @@ export const getInvoicePaymentOrderList = async ({
       invoice_status,
       page,
       limit,
+      all,
+      is_collected,
+      does_not_have_settlement,
+      has_settlement,
     },
   });
 };
@@ -491,14 +512,17 @@ export const getBillIssuerBranches = async ({
 export const getBillIssuersList = async ({
   page,
   limit,
+  all,
 }: {
   page?: number;
   limit?: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>(`/bill-issuers-list`, {
     params: {
       page,
       limit,
+      all,
     },
   });
 };
@@ -648,14 +672,17 @@ export const getBillIssuerBranchesList = async ({
 export const getCitiesList = async ({
   page,
   limit,
+  all,
 }: {
   page?: number;
   limit?: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>("/cities-list", {
     params: {
       page,
       limit,
+      all,
     },
   });
 };
@@ -772,14 +799,17 @@ export const getBranchById = async ({
 export const getUsersList = async ({
   page,
   limit,
+  all,
 }: {
   page?: number;
   limit?: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>("/users-list", {
     params: {
       page,
       limit,
+      all,
     },
   });
 };
@@ -932,14 +962,17 @@ export const getRoleById = async ({
 export const getActivityList = async ({
   page,
   limit,
+  all,
 }: {
   page?: number;
   limit?: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>("/activity-types-list", {
     params: {
       page,
       limit,
+      all,
     },
   });
 };
@@ -1018,14 +1051,112 @@ export const updateArea = async ({
 export const getAuditLogs = async ({
   page,
   limit,
+  all,
 }: {
   page?: number;
   limit?: number;
+  all?: boolean;
 }): Promise<any> => {
   return api.get<any>("/audit-logs-list", {
     params: {
       page,
+      all,
       limit,
     },
   });
+};
+
+export const getSettlements = async ({
+  page,
+  limit,
+  all,
+}: {
+  page?: number;
+  limit?: number;
+  all?: boolean;
+}): Promise<any> => {
+  return api.get<any>("/settlements", {
+    params: {
+      page,
+      limit,
+      all,
+    },
+  });
+};
+
+export const getSettlementById = async ({
+  settlementId,
+}: {
+  settlementId: string;
+}): Promise<any> => {
+  return api.get<any>(`/settlements/${settlementId}`);
+};
+
+export const downloadSettlementPdf = async ({
+  settlementId,
+}: {
+  settlementId: string;
+}): Promise<any> => {
+  return api.get<any>(`/settlements/${settlementId}/download-pdf`, {
+    responseType: "blob",
+  });
+};
+
+export const getCashCollections = async ({
+  from_date,
+  to_date,
+  status,
+  page,
+  limit,
+  all,
+}: {
+  from_date?: string;
+  to_date?: string;
+  status?: "pending" | "completed" | "partially_completed";
+  page?: number;
+  limit?: number;
+  all?: boolean;
+}): Promise<any> => {
+  return api.get<any>("/cash-collections", {
+    params: {
+      from_date,
+      to_date,
+      status,
+      page,
+      limit,
+      all,
+    },
+  });
+};
+export const getCashCollectionById = async ({
+  id,
+}: {
+  id: string;
+}): Promise<any> => {
+  return api.get<any>(`/cash-collections/${id}`);
+};
+
+export const downloadCashCollection = async ({
+  id,
+}: {
+  id: string;
+}): Promise<any> => {
+  return api.get<any>(`/download-cash-collection/${id}`, {
+    responseType: "blob",
+  });
+};
+
+export const getFullAmountWithCommissions = async ({
+  invoice_status = "paid",
+}: {
+  invoice_status?: string;
+} = {}): Promise<any> => {
+  return api.get<any>(
+    "/invoice-payment-order/get-full-amount-with-commissions",
+    {
+      params: {
+        invoice_status,
+      },
+    }
+  );
 };

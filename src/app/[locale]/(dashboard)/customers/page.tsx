@@ -117,6 +117,7 @@ function Page() {
     const res = await getCustomers({
       page: 1,
       limit: 1000000,
+      all: true,
     });
     return res?.data?.data?.data ?? [];
   };

@@ -6,7 +6,7 @@ export const passwordRegex =
   /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\W]{8,}$/;
 
 // 13-digit national number (digits only)
-export const nationalNoRegex = /^\d{13}$/;
+export const nationalNoRegex = /^\d{12}$/;
 
 // Passport: 6–8 chars, uppercase letters and digits
 export const passportRegex = /^[A-Z0-9]{6,8}$/;

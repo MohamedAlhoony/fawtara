@@ -246,7 +246,7 @@ function CreateCustomerPage() {
               pattern: {
                 value: nationalNoRegex,
                 message: t(
-                  "createCustomer.messages.invalidNationalNumber" // expects 13 digits
+                  "createCustomer.messages.invalidNationalNumber" // expects 12 digits
                 ),
               },
             }}

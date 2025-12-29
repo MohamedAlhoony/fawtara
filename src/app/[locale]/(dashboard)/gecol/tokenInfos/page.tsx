@@ -205,6 +205,7 @@ function Page() {
       package_name: packageName || undefined,
       page: 1,
       limit: 1000000,
+      all: true,
     });
     return res?.data?.data?.data ?? [];
   };
