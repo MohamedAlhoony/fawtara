@@ -160,6 +160,7 @@ function UpdateUserPage() {
         {/* Phone */}
         <GridField
           name="phone"
+          placeholder="9X-XXXXXXX"
           label={t("updateUser.phone")}
           control={control}
           rules={{
@@ -282,6 +283,7 @@ const GridField = ({
   control,
   rules,
   error,
+  placeholder,
   type = "text",
 }: {
   name: keyof FormValues;
@@ -290,6 +292,7 @@ const GridField = ({
   rules: any;
   error: any;
   type?: string;
+  placeholder?: string;
 }) => (
   <Grid size={{ xs: 12, sm: 6, md: 4 }}>
     <Controller
@@ -299,6 +302,7 @@ const GridField = ({
       render={({ field }) => (
         <TextField
           {...field}
+          placeholder={placeholder ?? ""}
           value={field.value ?? ""}
           label={label}
           variant="outlined"

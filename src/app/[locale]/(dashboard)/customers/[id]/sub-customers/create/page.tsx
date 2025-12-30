@@ -144,6 +144,7 @@ function CreateSubCustomerPage() {
             render={({ field }) => (
               <TextField
                 {...field}
+                placeholder="91-XXXXXXX"
                 label={t("createSubCustomer.phone")}
                 fullWidth
                 error={!!errors.phone}
@@ -167,6 +168,7 @@ function CreateSubCustomerPage() {
             render={({ field }) => (
               <TextField
                 {...field}
+                placeholder="91-XXXXXXX"
                 label={t("createSubCustomer.whatsapp")}
                 fullWidth
                 error={!!errors.whatsapp_no}

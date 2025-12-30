@@ -278,7 +278,7 @@ function UpdateBillIssuerBranchPage() {
               name="longitude"
               control={control}
               rules={{
-                required: t("messages.longitudeIsRequired"),
+                // required: t("messages.longitudeIsRequired"),
                 validate: (v) =>
                   !isNaN(Number(v)) || (t("messages.invalidLongitude") as any),
               }}
@@ -299,7 +299,7 @@ function UpdateBillIssuerBranchPage() {
               name="latitude"
               control={control}
               rules={{
-                required: t("messages.latitudeIsRequired"),
+                // required: t("messages.latitudeIsRequired"),
                 validate: (v) =>
                   !isNaN(Number(v)) || (t("messages.invalidLatitude") as any),
               }}

@@ -228,15 +228,30 @@
     },
     "profile": {
       "title": "Profile",
-      "phoneNumber": "Phone Number",
-      "email": "Email",
-      "fullName": "Full Name",
-      "errorMessage": "Failed to load user data. Please try again later.",
       "userId": "User ID",
+      "fullName": "Full Name",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "role": "Role",
       "permissions": "Permissions",
-      "showPermissions": "Show Permissions",
       "hidePermissions": "Hide Permissions",
-      "role": "Role"
+      "showPermissions": "Show Permissions",
+      "billIssuer": "Bill Issuer",
+      "billIssuerId": "ID",
+      "billIssuerNameAr": "Name (AR)",
+      "billIssuerNameEn": "Name (EN)",
+      "billIssuerCategory": "Category",
+      "billIssuerEmail": "Email",
+      "billIssuerAuthorizedEmployee": "Authorized Employee",
+      "billIssuerAuthorizedPhone": "Authorized Phone",
+      "billIssuerCommissionType": "Commission Type",
+      "billIssuerCommissionValue": "Commission Value",
+      "noBillIssuer": "No Bill Issuer data",
+      "commission_Type": {
+        "FIXED": "Fixed",
+        "PERCENTAGE": "Percentage"
+      },
+      "errorMessage": "An error occurred while fetching the profile data."
     },
     "customers": {
       "title": "Customers",
@@ -1218,6 +1233,29 @@
         "PENDING": "Pending",
         "CANCELLED": "Cancelled"
       }
+    },
+    "resetPassword": {
+      "title": "Reset Password",
+      "phoneLabel": "Phone Number",
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Invalid phone number format",
+      "requestOtp": "Request OTP",
+      "otpLabel": "OTP Code",
+      "otpRequired": "OTP code is required",
+      "otpMinLength": "OTP must be at least 4 digits",
+      "newPasswordLabel": "New Password",
+      "newPasswordRequired": "New password is required",
+      "newPasswordMinLength": "Password must be at least 6 characters",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordRequired": "Please confirm your password",
+      "confirmPasswordNotMatch": "Passwords do not match",
+      "resetButton": "Reset Password",
+      "otpSentTo": "An OTP has been sent to <b>{phone}</b>",
+      "failedSendOtp": "Failed to send OTP. Please try again.",
+      "failedReset": "Failed to reset password. Please try again.",
+      "back": "Back",
+      "goToProfile": "Go to Profile",
+      "goToLogin": "Go to Login"
     }
   }
 }

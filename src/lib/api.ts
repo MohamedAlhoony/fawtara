@@ -22,7 +22,33 @@ export const login = async ({
 export const getProfile = async (): Promise<any> => {
   return api.get<any>("/me");
 };
-
+export const requestSendOTP = async ({
+  phoneNumber,
+}: {
+  phoneNumber: string;
+}): Promise<any> => {
+  return api.post<any>("/users/send-otp-to-reset-password", {
+    phone: phoneNumber,
+  });
+};
+export const completeResetPassword = async ({
+  phone,
+  otp,
+  new_password,
+  new_password_confirmation,
+}: {
+  phone: string;
+  otp: string;
+  new_password: string;
+  new_password_confirmation: string;
+}): Promise<any> => {
+  return api.post<any>("/users/reset-password", {
+    phone,
+    otp,
+    new_password,
+    new_password_confirmation,
+  });
+};
 export type InvoiceStatus =
   | "NEW"
   | "ACTIVE"

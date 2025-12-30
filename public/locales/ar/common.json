@@ -232,16 +232,31 @@
       "loadError": "فشل تحميل البيانات."
     },
     "profile": {
-      "title": "الحساب الشخصي",
-      "phoneNumber": "رقم الهاتف",
+      "title": "الملف الشخصي",
+      "userId": "معرف المستخدم",
       "fullName": "الاسم الكامل",
-      "permissions": "الصلاحيات",
       "email": "البريد الإلكتروني",
+      "phoneNumber": "رقم الهاتف",
+      "role": "الدور",
+      "permissions": "الصلاحيات",
       "hidePermissions": "إخفاء الصلاحيات",
       "showPermissions": "عرض الصلاحيات",
-      "userId": "معرف المستخدم",
-      "errorMessage": "فشل في تحميل بيانات المستخدم. يرجى المحاولة مرة أخرى لاحقًا.",
-      "role": "الدور"
+      "billIssuer": "مُصدر الفاتورة",
+      "billIssuerId": "المعرف",
+      "billIssuerNameAr": "الاسم (عربي)",
+      "billIssuerNameEn": "الاسم (إنجليزي)",
+      "billIssuerCategory": "الفئة",
+      "billIssuerEmail": "البريد الإلكتروني",
+      "billIssuerAuthorizedEmployee": "الموظف المفوض",
+      "billIssuerAuthorizedPhone": "هاتف الموظف المفوض",
+      "billIssuerCommissionType": "نوع العمولة",
+      "billIssuerCommissionValue": "قيمة العمولة",
+      "noBillIssuer": "لا توجد بيانات جهة الفوترة",
+      "commission_Type": {
+        "FIXED": "ثابتة",
+        "PERCENTAGE": "نسبة مئوية"
+      },
+      "errorMessage": "حدث خطأ أثناء جلب بيانات الملف الشخصي."
     },
     "customers": {
       "title": "الزبائن",
@@ -1220,6 +1235,29 @@
         "PENDING": "قيد الانتظار",
         "CANCELLED": "ملغاة"
       }
+    },
+    "resetPassword": {
+      "title": "إعادة تعيين كلمة المرور",
+      "phoneLabel": "رقم الهاتف",
+      "phoneRequired": "رقم الهاتف مطلوب",
+      "phoneInvalid": "تنسيق رقم الهاتف غير صحيح",
+      "requestOtp": "طلب رمز التحقق",
+      "otpLabel": "رمز التحقق",
+      "otpRequired": "رمز التحقق مطلوب",
+      "otpMinLength": "يجب أن يكون رمز التحقق 4 أرقام على الأقل",
+      "newPasswordLabel": "كلمة المرور الجديدة",
+      "newPasswordRequired": "كلمة المرور الجديدة مطلوبة",
+      "newPasswordMinLength": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+      "confirmPasswordNotMatch": "كلمتا المرور غير متطابقتين",
+      "resetButton": "إعادة تعيين كلمة المرور",
+      "otpSentTo": "تم إرسال رمز التحقق إلى <b>{phone}</b>",
+      "failedSendOtp": "فشل في إرسال رمز التحقق. حاول مرة أخرى.",
+      "failedReset": "فشل في إعادة تعيين كلمة المرور. حاول مرة أخرى.",
+      "back": "رجوع",
+      "goToProfile": "الملف الشخصي",
+      "goToLogin": "تسجيل الدخول"
     }
   }
 }

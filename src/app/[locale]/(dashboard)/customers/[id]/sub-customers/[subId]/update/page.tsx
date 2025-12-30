@@ -182,6 +182,7 @@ function UpdateSubCustomerPage() {
             render={({ field }) => (
               <TextField
                 {...field}
+                placeholder="91-XXXXXXX"
                 label={t("updateSubCustomer.phone")}
                 fullWidth
                 error={!!errors.phone}
@@ -205,6 +206,7 @@ function UpdateSubCustomerPage() {
             render={({ field }) => (
               <TextField
                 {...field}
+                placeholder="91-XXXXXXX"
                 label={t("updateSubCustomer.whatsapp")}
                 fullWidth
                 error={!!errors.whatsapp_no}

@@ -179,6 +179,7 @@ function CreateCustomerPage() {
             render={({ field }) => (
               <TextField
                 {...field}
+                placeholder="91XXXXXXX"
                 label={t("createCustomer.phone")}
                 fullWidth
                 error={!!errors.phone}
@@ -202,6 +203,7 @@ function CreateCustomerPage() {
             }}
             render={({ field }) => (
               <TextField
+                placeholder="91XXXXXXX"
                 {...field}
                 label={t("createCustomer.whatsapp")}
                 fullWidth

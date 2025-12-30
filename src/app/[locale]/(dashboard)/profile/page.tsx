@@ -131,6 +131,85 @@ function ProfilePage() {
             </Card>
           </Grid>
         )} */}
+        {/* Bill Issuer Card */}
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                {t("profile.billIssuer") || "Bill Issuer"}
+              </Typography>
+              {user?.bill_issuer ? (
+                <Box sx={{ pl: 1 }}>
+                  <Typography variant="body2">
+                    <strong>{t("profile.billIssuerId") || "ID"}:</strong>{" "}
+                    {user.bill_issuer.id}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerNameAr") || "Name (AR)"}:
+                    </strong>{" "}
+                    {user.bill_issuer.name_ar}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerNameEn") || "Name (EN)"}:
+                    </strong>{" "}
+                    {user.bill_issuer.name_en}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerCategory") || "Category"}:
+                    </strong>{" "}
+                    {user.bill_issuer.category}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>{t("profile.billIssuerEmail") || "Email"}:</strong>{" "}
+                    {user.bill_issuer.email}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerAuthorizedEmployee") ||
+                        "Authorized Employee"}
+                      :
+                    </strong>{" "}
+                    {user.bill_issuer.authorized_employee}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerAuthorizedPhone") ||
+                        "Authorized Phone"}
+                      :
+                    </strong>{" "}
+                    {user.bill_issuer.authorized_phone}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerCommissionType") ||
+                        "Commission Type"}
+                      :
+                    </strong>{" "}
+                    {t(
+                      `profile.commission_Type.${user.bill_issuer.commission_type}`
+                    )}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>
+                      {t("profile.billIssuerCommissionValue") ||
+                        "Commission Value"}
+                      :
+                    </strong>{" "}
+                    {user.bill_issuer.commission_value}
+                  </Typography>
+                  {/* Add more fields as needed */}
+                </Box>
+              ) : (
+                <Typography variant="body2">
+                  {t("profile.noBillIssuer") || "-"}
+                </Typography>
+              )}
+            </CardContent>
+          </Card>
+        </Grid>
       </Grid>
     </div>
   );

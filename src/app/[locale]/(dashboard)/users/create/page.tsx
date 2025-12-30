@@ -143,14 +143,15 @@ function CreateUserPage() {
         {/* Phone */}
         <GridField
           name="phone"
+          placeholder="9X-XXXXXXX"
           label={t("createUser.phone")}
           control={control}
           rules={{
             required: t("createUser.messages.phoneIsRequired"),
-            pattern: {
-              value: phoneRegex,
-              message: t("createUser.messages.invalidPhone"),
-            },
+            // pattern: {
+            //   value: phoneRegex,
+            //   message: t("createUser.messages.invalidPhone"),
+            // },
           }}
           error={errors.phone}
         />
@@ -297,6 +298,7 @@ const GridField = ({
   rules,
   error,
   type = "text",
+  placeholder,
 }: {
   name: keyof FormValues;
   label: string;
@@ -304,6 +306,7 @@ const GridField = ({
   rules: any;
   error: any;
   type?: string;
+  placeholder?: string;
 }) => (
   <Grid size={{ xs: 12, sm: 6, md: 4 }}>
     <Controller
@@ -315,6 +318,7 @@ const GridField = ({
           {...field}
           value={field.value ?? ""}
           label={label}
+          placeholder={placeholder ?? ""}
           variant="outlined"
           type={type}
           fullWidth

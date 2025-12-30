@@ -55,7 +55,9 @@ const CustomerDetailsPage: React.FC = () => {
   const handleEdit = () => {
     if (!selectedSubCustomerId) return;
     // Adjust the path to match your routing for editing sub-customers
-    router.push(`./sub-customers/${selectedSubCustomerId}/edit`);
+    router.push(
+      `/${locale}/customers/${id}/sub-customers/${selectedSubCustomerId}/update`
+    );
     handleCloseMenu();
   };
 
@@ -246,7 +248,9 @@ const CustomerDetailsPage: React.FC = () => {
                       variant="text"
                       size="small"
                       onClick={() =>
-                        router.push(`customers/${id}/sub-customers/${sc.id}`)
+                        router.push(
+                          `/${locale}/customers/${id}/sub-customers/${sc.id}`
+                        )
                       }
                     >
                       {t("viewDetails", { default: "View details" })}
