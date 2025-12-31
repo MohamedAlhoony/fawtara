@@ -17,6 +17,11 @@
       "newBillIssuer": "New Bill Issuer",
       "invoicesManagement": "Invoices Management",
       "invoices": "Invoices",
+      "reportInvoices": "Report Invoices",
+      "settlements": "Settlements",
+      "collections": "Collections",
+      "cashCollections": "Cash Collections",
+      "reportsManagement": "Reports Management",
       "newInvoice": "New Invoice",
       "settingsManagement": "Settings Management",
       "activityTypes": "Activity Types",
@@ -29,6 +34,7 @@
       "users": "Users",
       "roles": "Roles",
       "logout": "Logout",
+
       "messages": {
         "loggedoutSuccessfully": "Logged out successfully."
       },
@@ -70,6 +76,7 @@
       "status": {
         "completed": "Completed",
         "failed": "Failed",
+        "pending": "Pending",
         "rejected": "Rejected"
       }
     },
@@ -1256,6 +1263,33 @@
       "back": "Back",
       "goToProfile": "Go to Profile",
       "goToLogin": "Go to Login"
+    },
+    "createCashCollection": {
+      "title": "Create Cash Collection",
+      "backToUsers": "Back to Users",
+      "chooseUser": "Choose User",
+      "userInvoices": "{name}'s Invoices",
+      "selectAllApi": "Select All (API)",
+      "selectAllDisplayed": "Select All (Displayed)",
+      "clearSelection": "Clear Selection",
+      "invoiceNumber": "Invoice Number",
+      "amount": "Amount",
+      "paidAt": "Paid At",
+      "becomShare": "Becom Share",
+      "bankShare": "Bank Share",
+      "issuerShare": "Issuer Share",
+      "lyd": "LYD",
+      "noItems": "No items found",
+      "cashCollection": "Cash Collection",
+      "dialogTitle": "Confirm Cash Collection",
+      "dialogUser": "User",
+      "dialogInvoiceCount": "Invoice Count",
+      "dialogTotalAmount": "Total Amount",
+      "dialogBecomShare": "Becom Share",
+      "dialogBankShare": "Bank Share",
+      "dialogIssuerShare": "Issuer Share",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
     }
   }
 }

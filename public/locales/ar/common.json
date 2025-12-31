@@ -149,6 +149,7 @@
       "status": {
         "completed": "مكتمل",
         "failed": "فشل",
+        "pending": "قيد الانتظار",
         "rejected": "مرفوض"
       }
     },
@@ -1258,6 +1259,33 @@
       "back": "رجوع",
       "goToProfile": "الملف الشخصي",
       "goToLogin": "تسجيل الدخول"
+    },
+    "createCashCollection": {
+      "title": "إنشاء تحصيل نقدي",
+      "backToUsers": "العودة إلى المستخدمين",
+      "chooseUser": "اختر المستخدم",
+      "userInvoices": "فواتير المستخدم: {name}",
+      "selectAllApi": "تحديد الكل",
+      "selectAllDisplayed": "تحديد الكل المعروض فقط",
+      "clearSelection": "إلغاء التحديد",
+      "invoiceNumber": "رقم الفاتورة",
+      "amount": "المبلغ",
+      "paidAt": "تاريخ الدفع",
+      "becomShare": "حصة بكم",
+      "bankShare": "حصة البنك",
+      "noItems": "لا توجد عناصر",
+      "issuerShare": "حصة المصدر",
+      "lyd": "د.ل",
+      "cashCollection": "تحصيل نقدي",
+      "dialogTitle": "تأكيد التحصيل النقدي",
+      "dialogUser": "المستخدم",
+      "dialogInvoiceCount": "عدد الفواتير",
+      "dialogTotalAmount": "إجمالي المبلغ",
+      "dialogBecomShare": "حصة بكم",
+      "dialogBankShare": "حصة البنك",
+      "dialogIssuerShare": "حصة المصدر",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد"
     }
   }
 }

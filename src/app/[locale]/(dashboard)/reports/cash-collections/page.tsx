@@ -295,7 +295,9 @@ function Page() {
             startIcon={<Add />}
             variant="contained"
             color="primary"
-            onClick={() => router.push(`/${locale}/cash-collections/create`)}
+            onClick={() =>
+              router.push(`/${locale}/reports/cash-collections/create`)
+            }
           >
             {t("newCashCollection")}
           </Button>

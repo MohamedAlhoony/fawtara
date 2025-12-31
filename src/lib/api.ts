@@ -411,6 +411,7 @@ export const getInvoicePaymentOrderList = async ({
   is_collected,
   does_not_have_settlement,
   has_settlement,
+  user_id,
 }: {
   from_date?: string;
   to_date?: string;
@@ -418,6 +419,7 @@ export const getInvoicePaymentOrderList = async ({
   page?: number;
   limit?: number;
   all?: boolean;
+  user_id?: string;
   is_collected?: boolean;
   does_not_have_settlement?: boolean;
   has_settlement?: boolean;
@@ -428,6 +430,7 @@ export const getInvoicePaymentOrderList = async ({
       to_date,
       invoice_status,
       page,
+      user_id,
       limit,
       all,
       is_collected,
@@ -670,6 +673,14 @@ export const updateBillIssuer = async ({
       "Content-Type": "multipart/form-data",
     },
   });
+};
+
+export const getBillIssuerUsers = async ({
+  billIssuerId,
+}: {
+  billIssuerId: string;
+}): Promise<any> => {
+  return api.get<any>(`/bill-issuers/${billIssuerId}/users`);
 };
 
 export const getActivityTypes = async ({
@@ -1185,4 +1196,17 @@ export const getFullAmountWithCommissions = async ({
       },
     }
   );
+};
+
+export const createCashCollection = async ({
+  collected_from_user_id,
+  invoice_payment_order_ids,
+}: {
+  collected_from_user_id: number;
+  invoice_payment_order_ids: string[];
+}): Promise<any> => {
+  return api.post<any>("/cash-collections", {
+    collected_from_user_id,
+    invoice_payment_order_ids,
+  });
 };

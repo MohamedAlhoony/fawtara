@@ -265,7 +265,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         {
           title: t("dashboard.cashCollections"),
           icon: (color: any) => <PointOfSale color={color} />,
-          url: "/reports/cashCollections",
+          url: "/reports/cash-collections",
           visible: true,
         },
       ],
