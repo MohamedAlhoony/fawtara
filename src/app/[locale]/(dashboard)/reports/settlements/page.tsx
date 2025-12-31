@@ -225,7 +225,7 @@ function Page() {
             startIcon={<Add />}
             variant="contained"
             color="primary"
-            onClick={() => router.push(`/${locale}/settlements/create`)}
+            onClick={() => router.push(`/${locale}/reports/settlements/create`)}
           >
             {t("newSettlement")}
           </Button>

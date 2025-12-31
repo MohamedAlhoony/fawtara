@@ -64,13 +64,19 @@ export const getInvoicesByBillIssuer = async ({
   user_id,
   from_date,
   to_date,
+  does_not_have_settlement,
+  is_collected,
+  cash_collection_reference,
   all,
 }: {
   billIssuerId: string;
   limit: number;
   all?: boolean;
   page: number;
+  does_not_have_settlement?: boolean;
+  is_collected?: boolean;
   invoice_status?: InvoiceStatus;
+  cash_collection_reference?: string;
   from_date?: string;
   to_date?: string;
   user_id?: number;
@@ -79,9 +85,12 @@ export const getInvoicesByBillIssuer = async ({
     params: {
       limit,
       page,
+      is_collected,
       all,
+      does_not_have_settlement,
       user_id,
       invoice_status,
+      cash_collection_reference,
       from_date,
       to_date,
     },
@@ -1207,6 +1216,19 @@ export const createCashCollection = async ({
 }): Promise<any> => {
   return api.post<any>("/cash-collections", {
     collected_from_user_id,
+    invoice_payment_order_ids,
+  });
+};
+
+export const createSettlement = async ({
+  bill_issuer_id,
+  invoice_payment_order_ids,
+}: {
+  bill_issuer_id: string;
+  invoice_payment_order_ids: string[];
+}): Promise<any> => {
+  return api.post<any>("/settlements", {
+    bill_issuer_id,
     invoice_payment_order_ids,
   });
 };

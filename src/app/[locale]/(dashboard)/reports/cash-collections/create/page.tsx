@@ -26,6 +26,10 @@ import {
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import TextField from "@mui/material/TextField";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { enGB } from "date-fns/locale";
 
 // Replace with your billIssuerId source
 const BILL_ISSUER_ID = "bac767c0-47b6-459b-a42e-1473e2f47290";
@@ -39,6 +43,32 @@ export default function CreateCashCollectionPage() {
   const [allMode, setAllMode] = useState(false);
 
   const [dialogOpen, setDialogOpen] = useState(false);
+
+  const [fromDate, setFromDate] = useState<string>("");
+  const [toDate, setToDate] = useState<string>("");
+
+  // Update filters and refetch on change (like customers page)
+  const handleFromDateChange = (value: Date | null) => {
+    if (value) {
+      const year = value.getFullYear();
+      const month = String(value.getMonth() + 1).padStart(2, "0");
+      const day = String(value.getDate()).padStart(2, "0");
+      setFromDate(`${year}-${month}-${day}`);
+    } else {
+      setFromDate("");
+    }
+  };
+
+  const handleToDateChange = (value: Date | null) => {
+    if (value) {
+      const year = value.getFullYear();
+      const month = String(value.getMonth() + 1).padStart(2, "0");
+      const day = String(value.getDate()).padStart(2, "0");
+      setToDate(`${year}-${month}-${day}`);
+    } else {
+      setToDate("");
+    }
+  };
 
   const router = useRouter();
 
@@ -59,7 +89,14 @@ export default function CreateCashCollectionPage() {
     isLoading: loadingInvoices,
     refetch: refetchInvoices,
   } = useQuery({
-    queryKey: ["invoice-payment-orders", selectedUser?.id, allMode, step],
+    queryKey: [
+      "invoice-payment-orders",
+      selectedUser?.id,
+      allMode,
+      step,
+      fromDate,
+      toDate,
+    ],
     queryFn: () =>
       selectedUser
         ? getInvoicePaymentOrderList({
@@ -68,6 +105,8 @@ export default function CreateCashCollectionPage() {
             user_id: selectedUser.id,
             is_collected: false,
             all: allMode ? true : undefined,
+            from_date: fromDate || undefined,
+            to_date: toDate || undefined,
           })
         : Promise.resolve({ data: { data: [] } }),
     enabled: step === 2 && !!selectedUser,
@@ -169,6 +208,14 @@ export default function CreateCashCollectionPage() {
     });
   };
 
+  // Effect: refetch invoices when filters change (like customers page)
+  React.useEffect(() => {
+    if (step === 2 && selectedUser) {
+      refetchInvoices();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fromDate, toDate, selectedUser, step, allMode]);
+
   return (
     <div style={{ padding: 24 }}>
       <style>
@@ -261,6 +308,73 @@ export default function CreateCashCollectionPage() {
                 name: selectedUser.full_name,
               })}
             </h3>
+          </div>
+          {/* Date filters (auto apply, like customers page) */}
+          <div
+            style={{
+              display: "flex",
+              gap: 12,
+              marginBottom: 12,
+              alignItems: "center",
+            }}
+          >
+            <LocalizationProvider
+              dateAdapter={AdapterDateFns}
+              adapterLocale={enGB}
+            >
+              <DatePicker
+                label={t("app.createCashCollection.fromDate", {
+                  defaultValue: "From Date",
+                })}
+                value={fromDate ? new Date(fromDate) : null}
+                onChange={handleFromDateChange}
+                format="dd/MM/yyyy"
+                slotProps={{
+                  textField: {
+                    variant: "outlined",
+                    size: "small",
+                    sx: { minWidth: 180 },
+                    InputLabelProps: { shrink: true },
+                  },
+                }}
+              />
+            </LocalizationProvider>
+            <LocalizationProvider
+              dateAdapter={AdapterDateFns}
+              adapterLocale={enGB}
+            >
+              <DatePicker
+                label={t("app.createCashCollection.toDate", {
+                  defaultValue: "To Date",
+                })}
+                value={toDate ? new Date(toDate) : null}
+                onChange={handleToDateChange}
+                format="dd/MM/yyyy"
+                slotProps={{
+                  textField: {
+                    variant: "outlined",
+                    size: "small",
+                    sx: { minWidth: 180 },
+                    InputLabelProps: { shrink: true },
+                  },
+                }}
+              />
+            </LocalizationProvider>
+            {(fromDate || toDate) && (
+              <Button
+                variant="outlined"
+                color="secondary"
+                onClick={() => {
+                  setFromDate("");
+                  setToDate("");
+                }}
+                sx={{ height: 40 }}
+              >
+                {t("app.createCashCollection.clearFilters", {
+                  defaultValue: "Clear Filters",
+                })}
+              </Button>
+            )}
           </div>
           <div style={{ marginBottom: 12, display: "flex", gap: 8 }}>
             <Button
