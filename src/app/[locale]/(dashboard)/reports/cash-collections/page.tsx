@@ -391,13 +391,14 @@ function Page() {
                   <TableCell>{t("status")}</TableCell>
                   <TableCell>{t("createdAt")}</TableCell>
                   <TableCell>{t("updatedAt")}</TableCell>
+                  <TableCell>{t("details")}</TableCell>
                   <TableCell>{t("actions")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {collections.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={12} align="center">
+                    <TableCell colSpan={13} align="center">
                       {t("noItems") || "No items found"}
                     </TableCell>
                   </TableRow>
@@ -424,6 +425,19 @@ function Page() {
                       </TableCell>
                       <TableCell>
                         {formatDate(col.updated_at, locale)}
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          variant="text"
+                          size="small"
+                          onClick={() =>
+                            router.push(
+                              `/${locale}/reports/cash-collections/${col.id}`
+                            )
+                          }
+                        >
+                          {t("viewDetails")}
+                        </Button>
                       </TableCell>
                       <TableCell>
                         <IconButton onClick={(e) => handleMenuOpen(e, col.id)}>

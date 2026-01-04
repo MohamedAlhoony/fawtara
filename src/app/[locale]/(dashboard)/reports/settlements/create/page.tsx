@@ -24,7 +24,7 @@ import {
   TableCell,
   Paper,
 } from "@mui/material";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TextField from "@mui/material/TextField";
@@ -35,6 +35,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 
 export default function CreateSettlementPage() {
   const [step, setStep] = useState<1 | 2>(1);
+  const locale = useLocale();
   const [selectedIssuer, setSelectedIssuer] = useState<any>(null);
 
   const [selectedInvoiceIds, setSelectedInvoiceIds] = useState<string[]>([]);
@@ -530,12 +531,22 @@ export default function CreateSettlementPage() {
                         defaultValue: "المستخدم",
                       })}
                     </TableCell>
+                    <TableCell>
+                      {t("app.createSettlement.cashCollectionReference", {
+                        defaultValue: "مرجع التحصيل النقدي",
+                      })}
+                    </TableCell>
+                    <TableCell>
+                      {t("app.createSettlement.viewDetails", {
+                        defaultValue: "عرض التفاصيل",
+                      })}
+                    </TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {invoices.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={8} align="center">
+                      <TableCell colSpan={10} align="center">
                         {t("app.createSettlement.noItems", {
                           defaultValue: "لا توجد عناصر",
                         })}
@@ -597,6 +608,41 @@ export default function CreateSettlementPage() {
                               inv.user.email ||
                               inv.user.id
                             : ""}
+                        </TableCell>
+                        <TableCell>
+                          {inv.cash_collection?.reference ? (
+                            <Button
+                              variant="text"
+                              color="primary"
+                              onClick={() =>
+                                router.push(
+                                  `/${locale}/reports/cash-collections/${inv.cash_collection.id}`
+                                )
+                              }
+                              sx={{
+                                textTransform: "none",
+                                minWidth: 0,
+                                padding: 0,
+                              }}
+                            >
+                              {inv.cash_collection.reference}
+                            </Button>
+                          ) : (
+                            "-"
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <Button
+                            variant="text"
+                            size="small"
+                            onClick={() =>
+                              router.push(`/${locale}/invoices/${inv.id}`)
+                            }
+                          >
+                            {t("app.createSettlement.view", {
+                              defaultValue: "عرض",
+                            })}
+                          </Button>
                         </TableCell>
                       </TableRow>
                     ))
