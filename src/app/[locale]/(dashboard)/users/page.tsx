@@ -35,6 +35,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Add } from "@mui/icons-material";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import { formatDate } from "@/utils/helpers";
 import {
   getUsersList,
@@ -227,199 +228,201 @@ function Page() {
   };
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Toolbar
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <Typography variant="h5" mb={2} gutterBottom>
-          {t("title")}
-        </Typography>
-        <Box sx={{ display: "flex", gap: 2 }}>
-          <Button
-            onClick={handleClearFilters}
-            variant="outlined"
-            color="secondary"
-          >
-            {t("clearFilters")}
-          </Button>
-          <ExportButtons
-            data={[]}
-            fileName={t("title")}
-            loadingExcel={loadingExcel}
-            loadingPDF={loadingPDF}
-            onExportExcel={async (defaultExport) => {
-              const exportData = await handleExport("excel");
-              defaultExport(exportData);
-            }}
-            onExportPDF={async (defaultExport) => {
-              const exportData = await handleExport("pdf");
-              defaultExport(exportData);
-            }}
-          />
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() => router.push(`/${locale}/users/create`)}
-          >
-            {t("newUser")}
-          </Button>
-        </Box>
-      </Toolbar>
+    <PermissionGuard permission="user_access">
+      <Box sx={{ width: "100%" }}>
+        <Toolbar
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography variant="h5" mb={2} gutterBottom>
+            {t("title")}
+          </Typography>
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Button
+              onClick={handleClearFilters}
+              variant="outlined"
+              color="secondary"
+            >
+              {t("clearFilters")}
+            </Button>
+            <ExportButtons
+              data={[]}
+              fileName={t("title")}
+              loadingExcel={loadingExcel}
+              loadingPDF={loadingPDF}
+              onExportExcel={async (defaultExport) => {
+                const exportData = await handleExport("excel");
+                defaultExport(exportData);
+              }}
+              onExportPDF={async (defaultExport) => {
+                const exportData = await handleExport("pdf");
+                defaultExport(exportData);
+              }}
+            />
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() => router.push(`/${locale}/users/create`)}
+            >
+              {t("newUser")}
+            </Button>
+          </Box>
+        </Toolbar>
 
-      <Grid container spacing={2} sx={{ mb: 2 }}>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <TextField
-            label={t("search")}
-            variant="outlined"
-            fullWidth
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              if (e.target.value.trim()) {
-                setPage(1);
-              }
-            }}
-            helperText={t("searchHelper")}
-          />
+        <Grid container spacing={2} sx={{ mb: 2 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <TextField
+              label={t("search")}
+              variant="outlined"
+              fullWidth
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                if (e.target.value.trim()) {
+                  setPage(1);
+                }
+              }}
+              helperText={t("searchHelper")}
+            />
+          </Grid>
         </Grid>
-      </Grid>
 
-      {isLoading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
-          <CircularProgress />
-        </Box>
-      ) : isError ? (
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
-          <Typography color="error">{t("loadError")}</Typography>
-        </Box>
-      ) : (
-        <Box>
-          <TableContainer component={Paper}>
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>{t("id")}</TableCell>
-                  <TableCell>{t("name")}</TableCell>
-                  <TableCell>{t("fullName")}</TableCell>
-                  <TableCell>{t("email")}</TableCell>
-                  <TableCell>{t("phone")}</TableCell>
-                  <TableCell>{t("billIssuer")}</TableCell>
-                  <TableCell>{t("roles")}</TableCell>
-                  <TableCell>{t("createdAt")}</TableCell>
-                  <TableCell>{t("status")}</TableCell>
-                  <TableCell>{t("details")}</TableCell>
-                  <TableCell>{t("actions")}</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {users.map((u: any) => (
-                  <TableRow key={u.id}>
-                    <TableCell>{u.id}</TableCell>
-                    <TableCell>{u.name}</TableCell>
-                    <TableCell>{u.full_name}</TableCell>
-                    <TableCell>{u.email}</TableCell>
-                    <TableCell>{u.phone}</TableCell>
-                    <TableCell>
-                      {u.bill_issuer?.name_ar ||
-                        u.bill_issuer?.name_en ||
-                        u.bill_issuer_id}
-                    </TableCell>
-                    <TableCell>
-                      {(u.roles || []).map((r: any) => (
-                        <Chip
-                          key={r.id}
-                          label={r.title}
-                          size="small"
-                          sx={{ mr: 0.5, mb: 0.5 }}
-                        />
-                      ))}
-                    </TableCell>
-                    <TableCell>
-                      {u.created_at ? formatDate(u.created_at, locale) : "-"}
-                    </TableCell>
-                    <TableCell>
-                      {/* assume deleted_at === null => active */}
-                      <Switch
-                        color="primary"
-                        checked={!u.deleted_at}
-                        onChange={() =>
-                          openConfirm(u.id, Boolean(u.deleted_at))
-                        }
-                        disabled={statusLoading}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() => handleViewDetails(u.id)}
-                      >
-                        {t("viewDetails")}
-                      </Button>
-                    </TableCell>
-                    <TableCell>
-                      <IconButton
-                        size="small"
-                        onClick={(e) => handleMenuOpen(e, u.id)}
-                      >
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
+        {isLoading ? (
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+            <CircularProgress />
+          </Box>
+        ) : isError ? (
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+            <Typography color="error">{t("loadError")}</Typography>
+          </Box>
+        ) : (
+          <Box>
+            <TableContainer component={Paper}>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>{t("id")}</TableCell>
+                    <TableCell>{t("name")}</TableCell>
+                    <TableCell>{t("fullName")}</TableCell>
+                    <TableCell>{t("email")}</TableCell>
+                    <TableCell>{t("phone")}</TableCell>
+                    <TableCell>{t("billIssuer")}</TableCell>
+                    <TableCell>{t("roles")}</TableCell>
+                    <TableCell>{t("createdAt")}</TableCell>
+                    <TableCell>{t("status")}</TableCell>
+                    <TableCell>{t("details")}</TableCell>
+                    <TableCell>{t("actions")}</TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                </TableHead>
+                <TableBody>
+                  {users.map((u: any) => (
+                    <TableRow key={u.id}>
+                      <TableCell>{u.id}</TableCell>
+                      <TableCell>{u.name}</TableCell>
+                      <TableCell>{u.full_name}</TableCell>
+                      <TableCell>{u.email}</TableCell>
+                      <TableCell>{u.phone}</TableCell>
+                      <TableCell>
+                        {u.bill_issuer?.name_ar ||
+                          u.bill_issuer?.name_en ||
+                          u.bill_issuer_id}
+                      </TableCell>
+                      <TableCell>
+                        {(u.roles || []).map((r: any) => (
+                          <Chip
+                            key={r.id}
+                            label={r.title}
+                            size="small"
+                            sx={{ mr: 0.5, mb: 0.5 }}
+                          />
+                        ))}
+                      </TableCell>
+                      <TableCell>
+                        {u.created_at ? formatDate(u.created_at, locale) : "-"}
+                      </TableCell>
+                      <TableCell>
+                        {/* assume deleted_at === null => active */}
+                        <Switch
+                          color="primary"
+                          checked={!u.deleted_at}
+                          onChange={() =>
+                            openConfirm(u.id, Boolean(u.deleted_at))
+                          }
+                          disabled={statusLoading}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() => handleViewDetails(u.id)}
+                        >
+                          {t("viewDetails")}
+                        </Button>
+                      </TableCell>
+                      <TableCell>
+                        <IconButton
+                          size="small"
+                          onClick={(e) => handleMenuOpen(e, u.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
 
-          {/* hide pagination when searching */}
-          {mode !== "bySearchText" && (
-            <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
-              <Pagination
-                count={lastPage || 0}
-                page={currentPage || 1}
-                onChange={(_, value) => setPage(value)}
-                color="primary"
-              />
-            </Box>
-          )}
-        </Box>
-      )}
+            {/* hide pagination when searching */}
+            {mode !== "bySearchText" && (
+              <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
+                <Pagination
+                  count={lastPage || 0}
+                  page={currentPage || 1}
+                  onChange={(_, value) => setPage(value)}
+                  color="primary"
+                />
+              </Box>
+            )}
+          </Box>
+        )}
 
-      {/* actions menu */}
-      <Menu anchorEl={anchorEl} open={menuOpen} onClose={handleMenuClose}>
-        <MenuItem onClick={handleEditUser}>{t("edit")}</MenuItem>
-      </Menu>
+        {/* actions menu */}
+        <Menu anchorEl={anchorEl} open={menuOpen} onClose={handleMenuClose}>
+          <MenuItem onClick={handleEditUser}>{t("edit")}</MenuItem>
+        </Menu>
 
-      {/* status confirm dialog */}
-      <Dialog open={confirmOpen} onClose={handleConfirmClose}>
-        <DialogTitle>{t("statusConfirmTitle")}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            {pendingUser.enabled
-              ? t("statusConfirmEnable")
-              : t("statusConfirmDisable")}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleConfirmClose} disabled={statusLoading}>
-            {t("cancel")}
-          </Button>
-          <Button
-            onClick={handleConfirmProceed}
-            color="primary"
-            variant="contained"
-            disabled={statusLoading}
-          >
-            {t("proceed")}
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </Box>
+        {/* status confirm dialog */}
+        <Dialog open={confirmOpen} onClose={handleConfirmClose}>
+          <DialogTitle>{t("statusConfirmTitle")}</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+              {pendingUser.enabled
+                ? t("statusConfirmEnable")
+                : t("statusConfirmDisable")}
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleConfirmClose} disabled={statusLoading}>
+              {t("cancel")}
+            </Button>
+            <Button
+              onClick={handleConfirmProceed}
+              color="primary"
+              variant="contained"
+              disabled={statusLoading}
+            >
+              {t("proceed")}
+            </Button>
+          </DialogActions>
+        </Dialog>
+      </Box>
+    </PermissionGuard>
   );
 }
 

@@ -28,6 +28,7 @@ import { useLocale } from "use-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getAuditLogs } from "@/lib/api";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.auditLogs");
@@ -216,13 +217,18 @@ function Page() {
                     <TableCell>{log.created_at}</TableCell>
                     <TableCell>{log.updated_at}</TableCell>
                     <TableCell>
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() => handleOpenDialog(log.properties)}
+                      <PermissionGuard
+                        permissions={["audit_log_access", "audit_log_show"]}
+                        fallback={null}
                       >
-                        {t("viewProperties", { default: "View" })}
-                      </Button>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() => handleOpenDialog(log.properties)}
+                        >
+                          {t("viewProperties", { default: "View" })}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}

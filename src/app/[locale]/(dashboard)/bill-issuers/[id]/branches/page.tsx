@@ -27,6 +27,7 @@ import { useLocale } from "use-intl";
 import { useParams, useRouter } from "next/navigation";
 import { getBillIssuerBranchesList, getBillIssuerById } from "@/lib/api";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.billIssuerBranches");
@@ -194,16 +195,18 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<AddBusinessIcon />}
-            onClick={() =>
-              router.push(`/${locale}/bill-issuers/${id}/branches/create`)
-            }
-          >
-            {t("createBranch", { default: "Create Branch" })}
-          </Button>
+          <PermissionGuard permission="branch_create" fallback={null}>
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<AddBusinessIcon />}
+              onClick={() =>
+                router.push(`/${locale}/bill-issuers/${id}/branches/create`)
+              }
+            >
+              {t("createBranch", { default: "Create Branch" })}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -287,27 +290,34 @@ function Page() {
                     </TableCell>
                     <TableCell>{b.created_at ?? "-"}</TableCell>
                     <TableCell>
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() =>
-                          router.push(
-                            `/${locale}/bill-issuers/${id}/branches/${b.id}`
-                          )
-                        }
+                      <PermissionGuard
+                        permissions={["branch_access", "branch_show"]}
+                        fallback={null}
                       >
-                        {t("viewDetails", {
-                          default: t("details", { default: "Details" }),
-                        })}
-                      </Button>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() =>
+                            router.push(
+                              `/${locale}/bill-issuers/${id}/branches/${b.id}`
+                            )
+                          }
+                        >
+                          {t("viewDetails", {
+                            default: t("details", { default: "Details" }),
+                          })}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        aria-label="options"
-                        onClick={(e) => handleOpenMenu(e, b.id)}
-                      >
-                        <MoreVertIcon />
-                      </IconButton>
+                      <PermissionGuard permission="branch_edit" fallback={null}>
+                        <IconButton
+                          aria-label="options"
+                          onClick={(e) => handleOpenMenu(e, b.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -325,9 +335,11 @@ function Page() {
           </TableContainer>
 
           <Menu anchorEl={anchorEl} open={openMenu} onClose={handleCloseMenu}>
-            <MenuItem onClick={handleEdit}>
-              {t("edit", { default: "Edit" })}
-            </MenuItem>
+            <PermissionGuard permission="branch_edit" fallback={null}>
+              <MenuItem onClick={handleEdit}>
+                {t("edit", { default: "Edit" })}
+              </MenuItem>
+            </PermissionGuard>
           </Menu>
         </Box>
       )}

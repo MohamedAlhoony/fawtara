@@ -40,6 +40,7 @@ import {
   getFullAmountWithCommissions,
 } from "@/lib/api";
 import { Add } from "@mui/icons-material";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.collections");
@@ -343,14 +344,19 @@ function Page() {
               t("getFullAmountWithCommissions")
             )}
           </Button>
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() => router.push(`/${locale}/invoices/create`)}
+          <PermissionGuard
+            permission="invoice_payment_order_create"
+            fallback={null}
           >
-            {t("newInvoice")}
-          </Button>
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() => router.push(`/${locale}/invoices/create`)}
+            >
+              {t("newInvoice")}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -551,18 +557,26 @@ function Page() {
                       </TableCell>
                       <TableCell>
                         {invoice.settlement_id ? (
-                          <Button
-                            size="small"
-                            variant="text"
-                            onClick={() =>
-                              router.push(
-                                `/${locale}/reports/settlements/${invoice.settlement_id}`
-                              )
-                            }
+                          <PermissionGuard
+                            permissions={[
+                              "settlement_access",
+                              "settlement_show",
+                            ]}
+                            fallback={null}
                           >
-                            {invoice.settlement?.reference ||
-                              t("viewSettlement")}
-                          </Button>
+                            <Button
+                              size="small"
+                              variant="text"
+                              onClick={() =>
+                                router.push(
+                                  `/${locale}/reports/settlements/${invoice.settlement_id}`
+                                )
+                              }
+                            >
+                              {invoice.settlement?.reference ||
+                                t("viewSettlement")}
+                            </Button>
+                          </PermissionGuard>
                         ) : (
                           "N/A"
                         )}

@@ -34,6 +34,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Add } from "@mui/icons-material";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import { formatDate } from "@/utils/helpers";
 import { getRolesList } from "@/lib/api";
 
@@ -164,103 +165,104 @@ function Page() {
   };
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Toolbar
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <Typography variant="h5" mb={2} gutterBottom>
-          {t("title")}
-        </Typography>
-        <Box sx={{ display: "flex", gap: 2 }}>
-          <Button
-            onClick={handleClearFilters}
-            variant="outlined"
-            color="secondary"
-          >
-            {t("clearFilters")}
-          </Button>
-          <ExportButtons
-            data={[]}
-            fileName={t("title")}
-            loadingExcel={loadingExcel}
-            loadingPDF={loadingPDF}
-            onExportExcel={async (defaultExport) => {
-              const exportData = await handleExport("excel");
-              defaultExport(exportData);
-            }}
-            onExportPDF={async (defaultExport) => {
-              const exportData = await handleExport("pdf");
-              defaultExport(exportData);
-            }}
-          />
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() => router.push(`/${locale}/roles/create`)}
-          >
-            {t("newRole")}
-          </Button>
-        </Box>
-      </Toolbar>
+    <PermissionGuard permission="role_access">
+      <Box sx={{ width: "100%" }}>
+        <Toolbar
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography variant="h5" mb={2} gutterBottom>
+            {t("title")}
+          </Typography>
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Button
+              onClick={handleClearFilters}
+              variant="outlined"
+              color="secondary"
+            >
+              {t("clearFilters")}
+            </Button>
+            <ExportButtons
+              data={[]}
+              fileName={t("title")}
+              loadingExcel={loadingExcel}
+              loadingPDF={loadingPDF}
+              onExportExcel={async (defaultExport) => {
+                const exportData = await handleExport("excel");
+                defaultExport(exportData);
+              }}
+              onExportPDF={async (defaultExport) => {
+                const exportData = await handleExport("pdf");
+                defaultExport(exportData);
+              }}
+            />
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() => router.push(`/${locale}/roles/create`)}
+            >
+              {t("newRole")}
+            </Button>
+          </Box>
+        </Toolbar>
 
-      <Grid container spacing={2} sx={{ mb: 2 }}>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <TextField
-            label={t("search")}
-            variant="outlined"
-            fullWidth
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              if (e.target.value.trim()) {
-                setPage(1);
-              }
-            }}
-            helperText={t("searchHelper")}
-          />
+        <Grid container spacing={2} sx={{ mb: 2 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <TextField
+              label={t("search")}
+              variant="outlined"
+              fullWidth
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                if (e.target.value.trim()) {
+                  setPage(1);
+                }
+              }}
+              helperText={t("searchHelper")}
+            />
+          </Grid>
         </Grid>
-      </Grid>
 
-      {isLoading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
-          <CircularProgress />
-        </Box>
-      ) : isError ? (
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
-          <Typography color="error">{t("loadError")}</Typography>
-        </Box>
-      ) : (
-        <Box>
-          <TableContainer component={Paper}>
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>{t("id")}</TableCell>
-                  <TableCell>{t("name")}</TableCell>
-                  <TableCell>{t("user")}</TableCell>
-                  <TableCell>{t("createdAt")}</TableCell>
-                  {/* <TableCell>{t("permissions")}</TableCell> */}
-                  <TableCell>{t("details")}</TableCell>
-                  <TableCell>{t("actions")}</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {roles.map((r: any) => (
-                  <TableRow key={r.id}>
-                    <TableCell>{r.id}</TableCell>
-                    <TableCell>{r.title}</TableCell>
-                    <TableCell>
-                      {r.user?.full_name || r.user?.name || r.user_id}
-                    </TableCell>
-                    <TableCell>
-                      {r.created_at ? formatDate(r.created_at, locale) : "-"}
-                    </TableCell>
-                    {/* <TableCell>
+        {isLoading ? (
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+            <CircularProgress />
+          </Box>
+        ) : isError ? (
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+            <Typography color="error">{t("loadError")}</Typography>
+          </Box>
+        ) : (
+          <Box>
+            <TableContainer component={Paper}>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>{t("id")}</TableCell>
+                    <TableCell>{t("name")}</TableCell>
+                    <TableCell>{t("user")}</TableCell>
+                    <TableCell>{t("createdAt")}</TableCell>
+                    {/* <TableCell>{t("permissions")}</TableCell> */}
+                    <TableCell>{t("details")}</TableCell>
+                    <TableCell>{t("actions")}</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {roles.map((r: any) => (
+                    <TableRow key={r.id}>
+                      <TableCell>{r.id}</TableCell>
+                      <TableCell>{r.title}</TableCell>
+                      <TableCell>
+                        {r.user?.full_name || r.user?.name || r.user_id}
+                      </TableCell>
+                      <TableCell>
+                        {r.created_at ? formatDate(r.created_at, locale) : "-"}
+                      </TableCell>
+                      {/* <TableCell>
                       {(r.permissions || []).map((p: any) => (
                         <Chip
                           key={p.id}
@@ -270,45 +272,46 @@ function Page() {
                         />
                       ))}
                     </TableCell> */}
-                    <TableCell>
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() => handleViewDetails(r.id)}
-                      >
-                        {t("viewDetails")}
-                      </Button>
-                    </TableCell>
-                    <TableCell>
-                      <IconButton
-                        size="small"
-                        onClick={(e) => handleMenuOpen(e, r.id)}
-                      >
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                      <TableCell>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() => handleViewDetails(r.id)}
+                        >
+                          {t("viewDetails")}
+                        </Button>
+                      </TableCell>
+                      <TableCell>
+                        <IconButton
+                          size="small"
+                          onClick={(e) => handleMenuOpen(e, r.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
 
-          <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
-            <Pagination
-              count={lastPage || 0}
-              page={currentPage || 1}
-              onChange={(_, value) => setPage(value)}
-              color="primary"
-            />
+            <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
+              <Pagination
+                count={lastPage || 0}
+                page={currentPage || 1}
+                onChange={(_, value) => setPage(value)}
+                color="primary"
+              />
+            </Box>
           </Box>
-        </Box>
-      )}
+        )}
 
-      {/* actions menu */}
-      <Menu anchorEl={anchorEl} open={menuOpen} onClose={handleMenuClose}>
-        <MenuItem onClick={handleEditRole}>{t("edit")}</MenuItem>
-      </Menu>
-    </Box>
+        {/* actions menu */}
+        <Menu anchorEl={anchorEl} open={menuOpen} onClose={handleMenuClose}>
+          <MenuItem onClick={handleEditRole}>{t("edit")}</MenuItem>
+        </Menu>
+      </Box>
+    </PermissionGuard>
   );
 }
 

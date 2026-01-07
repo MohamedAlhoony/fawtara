@@ -26,6 +26,7 @@ import { useLocale } from "use-intl";
 import { useParams, useRouter } from "next/navigation";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
 import { getCustomerSubCustomers, getCustomerDetails } from "@/lib/api";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import { PersonAdd } from "@mui/icons-material";
 
 function Page() {
@@ -176,17 +177,19 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            startIcon={<PersonAdd />}
-            variant="contained"
-            onClick={() =>
-              router.push(
-                `/${locale}/customers/${customerId}/sub-customers/create`
-              )
-            }
-          >
-            {t("create") || "Create SubCustomer"}
-          </Button>
+          <PermissionGuard permission="sub_customer_create" fallback={null}>
+            <Button
+              startIcon={<PersonAdd />}
+              variant="contained"
+              onClick={() =>
+                router.push(
+                  `/${locale}/customers/${customerId}/sub-customers/create`
+                )
+              }
+            >
+              {t("create") || "Create SubCustomer"}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -252,25 +255,38 @@ function Page() {
                       {s.user?.full_name || s.user?.name || s.user_id || "-"}
                     </TableCell>
                     <TableCell>
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() =>
-                          router.push(
-                            `/${locale}/customers/${customerId}/sub-customers/${s.id}`
-                          )
-                        }
+                      <PermissionGuard
+                        permissions={[
+                          "sub_customer_access",
+                          "sub_customer_show",
+                        ]}
+                        fallback={null}
                       >
-                        {t("viewDetails") || t("details")}
-                      </Button>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() =>
+                            router.push(
+                              `/${locale}/customers/${customerId}/sub-customers/${s.id}`
+                            )
+                          }
+                        >
+                          {t("viewDetails") || t("details")}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        aria-label="options"
-                        onClick={(e) => handleOpenMenu(e, s.id)}
+                      <PermissionGuard
+                        permission="sub_customer_edit"
+                        fallback={null}
                       >
-                        <MoreVertIcon />
-                      </IconButton>
+                        <IconButton
+                          aria-label="options"
+                          onClick={(e) => handleOpenMenu(e, s.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -279,7 +295,9 @@ function Page() {
           </TableContainer>
 
           <Menu anchorEl={anchorEl} open={openMenu} onClose={handleCloseMenu}>
-            <MenuItem onClick={handleEdit}>{t("edit")}</MenuItem>
+            <PermissionGuard permission="sub_customer_edit" fallback={null}>
+              <MenuItem onClick={handleEdit}>{t("edit")}</MenuItem>
+            </PermissionGuard>
           </Menu>
         </Box>
       )}

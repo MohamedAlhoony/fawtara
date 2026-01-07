@@ -23,6 +23,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { getCustomerDetails, getCustomerSubCustomers } from "@/lib/api";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import { formatDate } from "@/utils/helpers";
 
 const CustomerDetailsPage: React.FC = () => {
@@ -244,25 +245,35 @@ const CustomerDetailsPage: React.FC = () => {
                     {sc.created_at ? formatDate(sc.created_at, locale) : dash}
                   </TableCell>
                   <TableCell>
-                    <Button
-                      variant="text"
-                      size="small"
-                      onClick={() =>
-                        router.push(
-                          `/${locale}/customers/${id}/sub-customers/${sc.id}`
-                        )
-                      }
+                    <PermissionGuard
+                      permissions={["sub_customer_access", "sub_customer_show"]}
+                      fallback={null}
                     >
-                      {t("viewDetails", { default: "View details" })}
-                    </Button>
+                      <Button
+                        variant="text"
+                        size="small"
+                        onClick={() =>
+                          router.push(
+                            `/${locale}/customers/${id}/sub-customers/${sc.id}`
+                          )
+                        }
+                      >
+                        {t("viewDetails", { default: "View details" })}
+                      </Button>
+                    </PermissionGuard>
                   </TableCell>
                   <TableCell>
-                    <IconButton
-                      size="small"
-                      onClick={(e) => handleOpenMenu(e, sc.id)}
+                    <PermissionGuard
+                      permission="sub_customer_edit"
+                      fallback={null}
                     >
-                      <MoreVertIcon fontSize="small" />
-                    </IconButton>
+                      <IconButton
+                        size="small"
+                        onClick={(e) => handleOpenMenu(e, sc.id)}
+                      >
+                        <MoreVertIcon fontSize="small" />
+                      </IconButton>
+                    </PermissionGuard>
                   </TableCell>
                 </TableRow>
               ))}
@@ -281,9 +292,11 @@ const CustomerDetailsPage: React.FC = () => {
         open={Boolean(menuAnchorEl)}
         onClose={handleCloseMenu}
       >
-        <MenuItem onClick={handleEdit}>
-          {t("edit", { default: "Edit" })}
-        </MenuItem>
+        <PermissionGuard permission="sub_customer_edit" fallback={null}>
+          <MenuItem onClick={handleEdit}>
+            {t("edit", { default: "Edit" })}
+          </MenuItem>
+        </PermissionGuard>
       </Menu>
     </Box>
   );

@@ -15,6 +15,7 @@ import {
 import { useRouter, useParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useTranslations } from "use-intl";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 type FormValues = {
   title: string;
@@ -80,92 +81,94 @@ function UpdateRolePage() {
   const permissions = permissionsRes?.data || [];
 
   return (
-    <Box
-      component="form"
-      onSubmit={handleSubmit(onSubmit)}
-      sx={{
-        mx: "auto",
-        mt: 2,
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-      }}
-    >
-      <h2>{t("updateRole.title")}</h2>
-      <Grid container spacing={2}>
-        <GridField
-          name="title"
-          label={t("updateRole.roleName")}
-          control={control}
-          rules={{
-            required: t("updateRole.messages.roleNameIsRequired"),
-            minLength: {
-              value: 3,
-              message: t("updateRole.messages.roleNameMinLength"),
-            },
-          }}
-          error={errors.title}
-        />
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Controller
-            name="permissions"
+    <PermissionGuard permission="role_edit">
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onSubmit)}
+        sx={{
+          mx: "auto",
+          mt: 2,
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
+        }}
+      >
+        <h2>{t("updateRole.title")}</h2>
+        <Grid container spacing={2}>
+          <GridField
+            name="title"
+            label={t("updateRole.roleName")}
             control={control}
             rules={{
-              validate: (value: number[]) =>
-                (value && value.length > 0) ||
-                t("updateRole.messages.permissionsIsRequired"),
+              required: t("updateRole.messages.roleNameIsRequired"),
+              minLength: {
+                value: 3,
+                message: t("updateRole.messages.roleNameMinLength"),
+              },
             }}
-            render={({ field }) => {
-              const selected = permissions.filter((p: any) =>
-                (field.value || []).includes(p.id)
-              );
-              return (
-                <Autocomplete
-                  multiple
-                  options={permissions}
-                  getOptionLabel={(option: any) => option.title}
-                  getOptionKey={(option: any) => option.id}
-                  value={selected}
-                  onChange={(_, value) =>
-                    field.onChange(value.map((v: any) => v.id))
-                  }
-                  loading={isLoadingPermissions}
-                  disableCloseOnSelect
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label={t("updateRole.permissions")}
-                      variant="outlined"
-                      error={!!errors.permissions}
-                      helperText={errors.permissions?.message as string}
-                    />
-                  )}
-                />
-              );
-            }}
+            error={errors.title}
           />
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <Controller
+              name="permissions"
+              control={control}
+              rules={{
+                validate: (value: number[]) =>
+                  (value && value.length > 0) ||
+                  t("updateRole.messages.permissionsIsRequired"),
+              }}
+              render={({ field }) => {
+                const selected = permissions.filter((p: any) =>
+                  (field.value || []).includes(p.id)
+                );
+                return (
+                  <Autocomplete
+                    multiple
+                    options={permissions}
+                    getOptionLabel={(option: any) => option.title}
+                    getOptionKey={(option: any) => option.id}
+                    value={selected}
+                    onChange={(_, value) =>
+                      field.onChange(value.map((v: any) => v.id))
+                    }
+                    loading={isLoadingPermissions}
+                    disableCloseOnSelect
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label={t("updateRole.permissions")}
+                        variant="outlined"
+                        error={!!errors.permissions}
+                        helperText={errors.permissions?.message as string}
+                      />
+                    )}
+                  />
+                );
+              }}
+            />
+          </Grid>
         </Grid>
-      </Grid>
-      <Box mt={2}>
-        <Button
-          type="submit"
-          variant="contained"
-          color="primary"
-          loading={updateRoleMutation.isPending}
-        >
-          {t("updateRole.updateButton")}
-        </Button>
-        <Button
-          type="button"
-          variant="outlined"
-          color="secondary"
-          sx={{ ml: 2 }}
-          onClick={() => router.push(`/${locale}/roles`)}
-        >
-          {t("common.cancel", { defaultValue: "Cancel" })}
-        </Button>
+        <Box mt={2}>
+          <Button
+            type="submit"
+            variant="contained"
+            color="primary"
+            loading={updateRoleMutation.isPending}
+          >
+            {t("updateRole.updateButton")}
+          </Button>
+          <Button
+            type="button"
+            variant="outlined"
+            color="secondary"
+            sx={{ ml: 2 }}
+            onClick={() => router.push(`/${locale}/roles`)}
+          >
+            {t("common.cancel", { defaultValue: "Cancel" })}
+          </Button>
+        </Box>
       </Box>
-    </Box>
+    </PermissionGuard>
   );
 }
 

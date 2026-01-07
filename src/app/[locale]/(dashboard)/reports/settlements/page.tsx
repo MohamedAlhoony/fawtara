@@ -31,6 +31,7 @@ import {
 } from "@/lib/api";
 import { formatDate } from "@/utils/helpers";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.settlements");
@@ -221,14 +222,18 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() => router.push(`/${locale}/reports/settlements/create`)}
-          >
-            {t("newSettlement")}
-          </Button>
+          <PermissionGuard permission="settlement_create" fallback={null}>
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() =>
+                router.push(`/${locale}/reports/settlements/create`)
+              }
+            >
+              {t("newSettlement")}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -273,40 +278,45 @@ function Page() {
                       {formatDate(settlement.created_at, locale)}
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        onClick={(e) => handleMenuOpen(settlement.id, e)}
-                        size="small"
+                      <PermissionGuard
+                        permissions={["settlement_access", "settlement_show"]}
+                        fallback={null}
                       >
-                        <MoreVert />
-                      </IconButton>
-                      <Menu
-                        anchorEl={anchorEls[settlement.id]}
-                        open={Boolean(anchorEls[settlement.id])}
-                        onClose={() => handleMenuClose(settlement.id)}
-                      >
-                        <MenuItem
-                          onClick={async () => {
-                            handleMenuClose(settlement.id);
-                            await handleDownloadPdf(settlement.id);
-                          }}
-                          disabled={loadingPdfId === String(settlement.id)}
+                        <IconButton
+                          onClick={(e) => handleMenuOpen(settlement.id, e)}
+                          size="small"
                         >
-                          {loadingPdfId === String(settlement.id)
-                            ? t("downloadingPdf")
-                            : t("downloadPdf")}
-                        </MenuItem>
-                        <MenuItem
-                          onClick={async () => {
-                            handleMenuClose(settlement.id);
-                            await handleDownloadExcel(settlement.id);
-                          }}
-                          disabled={loadingExcelId === String(settlement.id)}
+                          <MoreVert />
+                        </IconButton>
+                        <Menu
+                          anchorEl={anchorEls[settlement.id]}
+                          open={Boolean(anchorEls[settlement.id])}
+                          onClose={() => handleMenuClose(settlement.id)}
                         >
-                          {loadingExcelId === String(settlement.id)
-                            ? t("downloadingExcel")
-                            : t("downloadExcel")}
-                        </MenuItem>
-                      </Menu>
+                          <MenuItem
+                            onClick={async () => {
+                              handleMenuClose(settlement.id);
+                              await handleDownloadPdf(settlement.id);
+                            }}
+                            disabled={loadingPdfId === String(settlement.id)}
+                          >
+                            {loadingPdfId === String(settlement.id)
+                              ? t("downloadingPdf")
+                              : t("downloadPdf")}
+                          </MenuItem>
+                          <MenuItem
+                            onClick={async () => {
+                              handleMenuClose(settlement.id);
+                              await handleDownloadExcel(settlement.id);
+                            }}
+                            disabled={loadingExcelId === String(settlement.id)}
+                          >
+                            {loadingExcelId === String(settlement.id)
+                              ? t("downloadingExcel")
+                              : t("downloadExcel")}
+                          </MenuItem>
+                        </Menu>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}

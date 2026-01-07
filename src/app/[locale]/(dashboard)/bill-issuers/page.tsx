@@ -27,6 +27,7 @@ import { useLocale } from "use-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getBillIssuersList } from "@/lib/api";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function BillIssuersPage() {
   const t = useTranslations("app.billIssuers");
@@ -179,14 +180,16 @@ function BillIssuersPage() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<AddBusinessIcon />}
-            onClick={handleCreate}
-          >
-            {t("create", { default: "Create Bill Issuer" })}
-          </Button>
+          <PermissionGuard permission="bill_issuer_create" fallback={null}>
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<AddBusinessIcon />}
+              onClick={handleCreate}
+            >
+              {t("create", { default: "Create Bill Issuer" })}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -263,30 +266,45 @@ function BillIssuersPage() {
                     <TableCell>{b.authorized_phone ?? "-"}</TableCell>
                     <TableCell>{b.email ?? "-"}</TableCell>
                     <TableCell>
-                      <Button
-                        variant="text"
-                        size="small"
-                        onClick={() => handleViewBranches(b.id)}
+                      <PermissionGuard
+                        permissions={["bill_issuer_show_branches"]}
+                        fallback={null}
                       >
-                        {t("viewBranches", { default: "Branches" })}
-                      </Button>
+                        <Button
+                          variant="text"
+                          size="small"
+                          onClick={() => handleViewBranches(b.id)}
+                        >
+                          {t("viewBranches", { default: "Branches" })}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                     <TableCell>
-                      <Button
-                        variant="text"
-                        size="small"
-                        onClick={() => handleViewDetails(b.id)}
+                      <PermissionGuard
+                        permissions={["invoice_payment_order_show"]}
+                        fallback={null}
                       >
-                        {t("viewDetails", { default: "View" })}
-                      </Button>
+                        <Button
+                          variant="text"
+                          size="small"
+                          onClick={() => handleViewDetails(b.id)}
+                        >
+                          {t("viewDetails", { default: "View" })}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        aria-label="options"
-                        onClick={(e) => handleOpenMenu(e, b.id)}
+                      <PermissionGuard
+                        permission="bill_issuer_edit"
+                        fallback={null}
                       >
-                        <MoreVertIcon />
-                      </IconButton>
+                        <IconButton
+                          aria-label="options"
+                          onClick={(e) => handleOpenMenu(e, b.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -311,9 +329,11 @@ function BillIssuersPage() {
           </Box>
 
           <Menu anchorEl={anchorEl} open={openMenu} onClose={handleCloseMenu}>
-            <MenuItem onClick={handleEdit}>
-              {t("edit", { default: "Edit" })}
-            </MenuItem>
+            <PermissionGuard permission="bill_issuer_edit" fallback={null}>
+              <MenuItem onClick={handleEdit}>
+                {t("edit", { default: "Edit" })}
+              </MenuItem>
+            </PermissionGuard>
           </Menu>
         </Box>
       )}

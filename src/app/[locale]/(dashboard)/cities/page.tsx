@@ -28,6 +28,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Add } from "@mui/icons-material";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import { formatDate } from "@/utils/helpers";
 import { getCitiesList } from "@/lib/api";
 
@@ -184,14 +185,16 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() => router.push(`/${locale}/cities/create`)}
-          >
-            {t("newCity")}
-          </Button>
+          <PermissionGuard permission="city_create" fallback={null}>
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() => router.push(`/${locale}/cities/create`)}
+            >
+              {t("newCity")}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -251,22 +254,26 @@ function Page() {
                       {a.deleted_at ? t("inactive") : t("active")}
                     </TableCell> */}
                     <TableCell>
-                      <Button
-                        variant="text"
-                        size="small"
-                        onClick={() => handleShowAreas(a)}
-                      >
-                        {t("showAreas") || "Show Areas"}
-                      </Button>
+                      <PermissionGuard permission="city_access" fallback={null}>
+                        <Button
+                          variant="text"
+                          size="small"
+                          onClick={() => handleShowAreas(a)}
+                        >
+                          {t("showAreas") || "Show Areas"}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        size="small"
-                        disabled={!!a.deleted_at}
-                        onClick={(e) => handleMenuOpen(e, a.id)}
-                      >
-                        <MoreVertIcon />
-                      </IconButton>
+                      <PermissionGuard permission="city_edit" fallback={null}>
+                        <IconButton
+                          size="small"
+                          disabled={!!a.deleted_at}
+                          onClick={(e) => handleMenuOpen(e, a.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -287,7 +294,9 @@ function Page() {
 
       {/* actions menu */}
       <Menu anchorEl={anchorEl} open={menuOpen} onClose={handleMenuClose}>
-        <MenuItem onClick={handleEditCity}>{t("edit")}</MenuItem>
+        <PermissionGuard permission="city_edit" fallback={null}>
+          <MenuItem onClick={handleEditCity}>{t("edit")}</MenuItem>
+        </PermissionGuard>
       </Menu>
     </Box>
   );

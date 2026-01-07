@@ -35,6 +35,7 @@ import {
   getInvoicePaymentOrderListByInvoiceNo,
 } from "@/lib/api";
 import { Add } from "@mui/icons-material";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.invoices");
@@ -277,14 +278,19 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() => router.push(`/${locale}/invoices/create`)}
+          <PermissionGuard
+            permission="invoice_payment_order_create"
+            fallback={null}
           >
-            {t("newInvoice")}
-          </Button>
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() => router.push(`/${locale}/invoices/create`)}
+            >
+              {t("newInvoice")}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -485,15 +491,23 @@ function Page() {
                         {formatDate(inv.created_at, locale) ?? "-"}
                       </TableCell>
                       <TableCell>
-                        <Button
-                          size="small"
-                          variant="text"
-                          onClick={() =>
-                            router.push(`/${locale}/invoices/${inv.id}`)
-                          }
+                        <PermissionGuard
+                          permissions={[
+                            "invoice_payment_orders_not_gecol_access",
+                            "invoice_payment_order_show",
+                          ]}
+                          fallback={null}
                         >
-                          {t("viewDetails")}
-                        </Button>
+                          <Button
+                            size="small"
+                            variant="text"
+                            onClick={() =>
+                              router.push(`/${locale}/invoices/${inv.id}`)
+                            }
+                          >
+                            {t("viewDetails")}
+                          </Button>
+                        </PermissionGuard>
                       </TableCell>
                     </TableRow>
                   );

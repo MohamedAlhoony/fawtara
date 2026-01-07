@@ -8,6 +8,7 @@ import { createActivityType } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useTranslations } from "use-intl";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 type FormValues = {
   name: string;
@@ -40,64 +41,66 @@ function CreateActivityTypePage() {
   };
 
   return (
-    <Box
-      component="form"
-      onSubmit={handleSubmit(onSubmit)}
-      sx={{
-        mx: "auto",
-        mt: 2,
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-      }}
-    >
-      <h2>{t("createActivityType.title")}</h2>
-      <Grid container spacing={2}>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Controller
-            name="name"
-            control={control}
-            rules={{
-              required: t("createActivityType.messages.nameIsRequired"),
-              minLength: {
-                value: 3,
-                message: t("createActivityType.messages.nameMinLength"),
-              },
-            }}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                value={field.value ?? ""}
-                label={t("createActivityType.name")}
-                variant="outlined"
-                fullWidth
-                error={!!errors.name}
-                helperText={errors.name?.message}
-              />
-            )}
-          />
+    <PermissionGuard permission="activity_type_create">
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onSubmit)}
+        sx={{
+          mx: "auto",
+          mt: 2,
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
+        }}
+      >
+        <h2>{t("createActivityType.title")}</h2>
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <Controller
+              name="name"
+              control={control}
+              rules={{
+                required: t("createActivityType.messages.nameIsRequired"),
+                minLength: {
+                  value: 3,
+                  message: t("createActivityType.messages.nameMinLength"),
+                },
+              }}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  value={field.value ?? ""}
+                  label={t("createActivityType.name")}
+                  variant="outlined"
+                  fullWidth
+                  error={!!errors.name}
+                  helperText={errors.name?.message}
+                />
+              )}
+            />
+          </Grid>
         </Grid>
-      </Grid>
-      <Box mt={2}>
-        <Button
-          type="submit"
-          variant="contained"
-          color="primary"
-          loading={createMutation.isPending}
-        >
-          {t("createActivityType.createButton")}
-        </Button>
-        <Button
-          type="button"
-          variant="outlined"
-          color="secondary"
-          sx={{ ml: 2 }}
-          onClick={() => router.push(`/${locale}/activityTypes`)}
-        >
-          {t("common.cancel", { defaultValue: "Cancel" })}
-        </Button>
+        <Box mt={2}>
+          <Button
+            type="submit"
+            variant="contained"
+            color="primary"
+            loading={createMutation.isPending}
+          >
+            {t("createActivityType.createButton")}
+          </Button>
+          <Button
+            type="button"
+            variant="outlined"
+            color="secondary"
+            sx={{ ml: 2 }}
+            onClick={() => router.push(`/${locale}/activityTypes`)}
+          >
+            {t("common.cancel", { defaultValue: "Cancel" })}
+          </Button>
+        </Box>
       </Box>
-    </Box>
+    </PermissionGuard>
   );
 }
 

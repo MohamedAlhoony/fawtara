@@ -28,6 +28,7 @@ import { useLocale } from "use-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getCustomers } from "@/lib/api";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.customers");
@@ -161,7 +162,6 @@ function Page() {
           {t("title")}
         </Typography>
         <Box sx={{ display: "flex", gap: 2 }}>
-          {/* you can add "create customer" button here later */}
           <ExportButtons
             data={[]}
             fileName={t("title")}
@@ -176,14 +176,16 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<PersonAddIcon />}
-            onClick={() => router.push(`/${locale}/customers/create`)}
-          >
-            {t("createCustomer", { default: "Create Customer" })}
-          </Button>
+          <PermissionGuard permission="customer_create" fallback={null}>
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<PersonAddIcon />}
+              onClick={() => router.push(`/${locale}/customers/create`)}
+            >
+              {t("createCustomer", { default: "Create Customer" })}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -260,23 +262,38 @@ function Page() {
                     </TableCell>
 
                     <TableCell>
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() =>
-                          router.push(`/${locale}/customers/${c.id}`)
-                        }
+                      <PermissionGuard
+                        permissions={["customer_access", "customer_show"]}
+                        fallback={null}
                       >
-                        {t("viewDetails") || t("details")}
-                      </Button>
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={() =>
+                            router.push(`/${locale}/customers/${c.id}`)
+                          }
+                        >
+                          {t("viewDetails") || t("details")}
+                        </Button>
+                      </PermissionGuard>
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        aria-label="options"
-                        onClick={(e) => handleOpenMenu(e, c.id)}
+                      <PermissionGuard
+                        permissions={[
+                          "customer_edit",
+                          "sub_customer_create",
+                          "sub_customer_access",
+                          "sub_customer_show",
+                        ]}
+                        fallback={null}
                       >
-                        <MoreVertIcon />
-                      </IconButton>
+                        <IconButton
+                          aria-label="options"
+                          onClick={(e) => handleOpenMenu(e, c.id)}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </PermissionGuard>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -294,13 +311,22 @@ function Page() {
           </Box>
 
           <Menu anchorEl={anchorEl} open={openMenu} onClose={handleCloseMenu}>
-            <MenuItem onClick={handleEdit}>{t("edit")}</MenuItem>
-            <MenuItem onClick={handleCreateSubCustomer}>
-              {t("createSubCustomer")}
-            </MenuItem>
-            <MenuItem onClick={handleViewSubCustomers}>
-              {t("viewSubCustomers")}
-            </MenuItem>
+            <PermissionGuard permission="customer_edit" fallback={null}>
+              <MenuItem onClick={handleEdit}>{t("edit")}</MenuItem>
+            </PermissionGuard>
+            <PermissionGuard permission="sub_customer_create" fallback={null}>
+              <MenuItem onClick={handleCreateSubCustomer}>
+                {t("createSubCustomer")}
+              </MenuItem>
+            </PermissionGuard>
+            <PermissionGuard
+              permissions={["sub_customer_access", "sub_customer_show"]}
+              fallback={null}
+            >
+              <MenuItem onClick={handleViewSubCustomers}>
+                {t("viewSubCustomers")}
+              </MenuItem>
+            </PermissionGuard>
           </Menu>
         </Box>
       )}

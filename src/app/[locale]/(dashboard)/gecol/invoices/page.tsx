@@ -43,6 +43,7 @@ import PDFDialog from "@/components/PDFDialog/PDFDialog";
 import jsPDF from "jspdf";
 import Link from "next/link";
 import AddIcon from "@mui/icons-material/Add";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 function Page() {
   const t = useTranslations("app.bills");
@@ -507,14 +508,16 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<AddIcon />}
-            onClick={() => router.push(`/${locale}/gecol/invoices/create`)}
-          >
-            {t("newInvoice", { default: "New Invoice" })}
-          </Button>
+          <PermissionGuard permission="gecol_invoices_create" fallback={null}>
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<AddIcon />}
+              onClick={() => router.push(`/${locale}/gecol/invoices/create`)}
+            >
+              {t("newInvoice", { default: "New Invoice" })}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -796,29 +799,39 @@ function Page() {
                           "-"}
                       </TableCell>
                       <TableCell>
-                        <Button
-                          size="small"
-                          variant="text"
-                          onClick={() =>
-                            router.push(`/gecol/invoices/${inv.id}`)
-                          }
+                        <PermissionGuard
+                          permission="gecol_invoices_access"
+                          fallback={null}
                         >
-                          {t("viewDetails") || "View Details"}
-                        </Button>
+                          <Button
+                            size="small"
+                            variant="text"
+                            onClick={() =>
+                              router.push(`/gecol/invoices/${inv.id}`)
+                            }
+                          >
+                            {t("viewDetails") || "View Details"}
+                          </Button>
+                        </PermissionGuard>
                       </TableCell>
                       <TableCell>
-                        <Button
-                          size="small"
-                          variant="outlined"
-                          onClick={() => handlePrint(inv.id)}
-                          disabled={printingId === inv.id}
+                        <PermissionGuard
+                          permission="gecol_invoices_access"
+                          fallback={null}
                         >
-                          {printingId === inv.id ? (
-                            <CircularProgress size={16} />
-                          ) : (
-                            t("print") || "Print"
-                          )}
-                        </Button>
+                          <Button
+                            size="small"
+                            variant="outlined"
+                            onClick={() => handlePrint(inv.id)}
+                            disabled={printingId === inv.id}
+                          >
+                            {printingId === inv.id ? (
+                              <CircularProgress size={16} />
+                            ) : (
+                              t("print") || "Print"
+                            )}
+                          </Button>
+                        </PermissionGuard>
                       </TableCell>
                     </TableRow>
                   );

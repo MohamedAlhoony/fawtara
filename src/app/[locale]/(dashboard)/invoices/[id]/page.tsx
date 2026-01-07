@@ -21,6 +21,7 @@ import { formatDate } from "@/utils/helpers";
 import { getBillPaymentOrderById } from "@/lib/api";
 import PDFDialog from "@/components/PDFDialog/PDFDialog";
 import jsPDF from "jspdf";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 const BillDetailsPage = () => {
   const { id }: { id: string } = useParams();
@@ -337,9 +338,18 @@ const BillDetailsPage = () => {
           <Button variant="outlined" onClick={() => router.back()}>
             {t("back", { default: "Back" })}
           </Button>
-          <Button variant="contained" onClick={handlePrint} disabled={printing}>
-            {printing ? <CircularProgress size={16} /> : t("print")}
-          </Button>
+          <PermissionGuard
+            permission="invoice_payment_order_show"
+            fallback={null}
+          >
+            <Button
+              variant="contained"
+              onClick={handlePrint}
+              disabled={printing}
+            >
+              {printing ? <CircularProgress size={16} /> : t("print")}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 

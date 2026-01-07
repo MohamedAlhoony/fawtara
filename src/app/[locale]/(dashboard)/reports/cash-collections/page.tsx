@@ -33,6 +33,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useLocale } from "use-intl";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
 import { MoreVert, FileDownload, PictureAsPdf, Add } from "@mui/icons-material";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import {
   getCashCollections,
   getCashCollectionById,
@@ -291,16 +292,18 @@ function Page() {
               defaultExport(exportData);
             }}
           />
-          <Button
-            startIcon={<Add />}
-            variant="contained"
-            color="primary"
-            onClick={() =>
-              router.push(`/${locale}/reports/cash-collections/create`)
-            }
-          >
-            {t("newCashCollection")}
-          </Button>
+          <PermissionGuard permission="cash_collection_create" fallback={null}>
+            <Button
+              startIcon={<Add />}
+              variant="contained"
+              color="primary"
+              onClick={() =>
+                router.push(`/${locale}/reports/cash-collections/create`)
+              }
+            >
+              {t("newCashCollection")}
+            </Button>
+          </PermissionGuard>
         </Box>
       </Toolbar>
 
@@ -427,62 +430,80 @@ function Page() {
                         {formatDate(col.updated_at, locale)}
                       </TableCell>
                       <TableCell>
-                        <Button
-                          variant="text"
-                          size="small"
-                          onClick={() =>
-                            router.push(
-                              `/${locale}/reports/cash-collections/${col.id}`
-                            )
-                          }
+                        <PermissionGuard
+                          permissions={[
+                            "cash_collection_access",
+                            "cash_collection_show",
+                          ]}
+                          fallback={null}
                         >
-                          {t("viewDetails")}
-                        </Button>
+                          <Button
+                            variant="text"
+                            size="small"
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/reports/cash-collections/${col.id}`
+                              )
+                            }
+                          >
+                            {t("viewDetails")}
+                          </Button>
+                        </PermissionGuard>
                       </TableCell>
                       <TableCell>
-                        <IconButton onClick={(e) => handleMenuOpen(e, col.id)}>
-                          <MoreVert />
-                        </IconButton>
-                        <Menu
-                          anchorEl={anchorEls[col.id]}
-                          open={Boolean(anchorEls[col.id])}
-                          onClose={() => handleMenuClose(col.id)}
+                        <PermissionGuard
+                          permissions={[
+                            "cash_collection_access",
+                            "cash_collection_show",
+                          ]}
+                          fallback={null}
                         >
-                          <MuiMenuItem
-                            onClick={() => handleExportItemExcel(col.id)}
-                            disabled={loadingExcelId === col.id}
+                          <IconButton
+                            onClick={(e) => handleMenuOpen(e, col.id)}
                           >
-                            <ListItemIcon>
-                              {loadingExcelId === col.id ? (
-                                <CircularProgress size={20} />
-                              ) : (
-                                <FileDownload fontSize="small" />
-                              )}
-                            </ListItemIcon>
-                            <ListItemText>
-                              {loadingExcelId === col.id
-                                ? t("downloadingExcel")
-                                : t("exportExcel")}
-                            </ListItemText>
-                          </MuiMenuItem>
-                          <MuiMenuItem
-                            onClick={() => handleExportItemPDF(col.id)}
-                            disabled={loadingPdfId === col.id}
+                            <MoreVert />
+                          </IconButton>
+                          <Menu
+                            anchorEl={anchorEls[col.id]}
+                            open={Boolean(anchorEls[col.id])}
+                            onClose={() => handleMenuClose(col.id)}
                           >
-                            <ListItemIcon>
-                              {loadingPdfId === col.id ? (
-                                <CircularProgress size={20} />
-                              ) : (
-                                <PictureAsPdf fontSize="small" />
-                              )}
-                            </ListItemIcon>
-                            <ListItemText>
-                              {loadingPdfId === col.id
-                                ? t("downloadingPdf")
-                                : t("exportPDF")}
-                            </ListItemText>
-                          </MuiMenuItem>
-                        </Menu>
+                            <MuiMenuItem
+                              onClick={() => handleExportItemExcel(col.id)}
+                              disabled={loadingExcelId === col.id}
+                            >
+                              <ListItemIcon>
+                                {loadingExcelId === col.id ? (
+                                  <CircularProgress size={20} />
+                                ) : (
+                                  <FileDownload fontSize="small" />
+                                )}
+                              </ListItemIcon>
+                              <ListItemText>
+                                {loadingExcelId === col.id
+                                  ? t("downloadingExcel")
+                                  : t("exportExcel")}
+                              </ListItemText>
+                            </MuiMenuItem>
+                            <MuiMenuItem
+                              onClick={() => handleExportItemPDF(col.id)}
+                              disabled={loadingPdfId === col.id}
+                            >
+                              <ListItemIcon>
+                                {loadingPdfId === col.id ? (
+                                  <CircularProgress size={20} />
+                                ) : (
+                                  <PictureAsPdf fontSize="small" />
+                                )}
+                              </ListItemIcon>
+                              <ListItemText>
+                                {loadingPdfId === col.id
+                                  ? t("downloadingPdf")
+                                  : t("exportPDF")}
+                              </ListItemText>
+                            </MuiMenuItem>
+                          </Menu>
+                        </PermissionGuard>
                       </TableCell>
                     </TableRow>
                   ))

@@ -19,6 +19,7 @@ import {
   TableHead,
 } from "@mui/material";
 import { getRoleById } from "@/lib/api";
+import { PermissionGuard } from "@/components/PermissionGuard";
 import { formatDate } from "@/utils/helpers";
 
 const RoleDetailsPage: React.FC = () => {
@@ -93,52 +94,33 @@ const RoleDetailsPage: React.FC = () => {
   const permissions = role.permissions ?? [];
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Toolbar
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <Typography sx={{ mb: 2 }} variant="h5" gutterBottom>
-          {t("titlePage")} {role?.title ? `- ${role.title}` : ""}
-        </Typography>
-        <Box sx={{ display: "flex", gap: 1 }}>
-          <Button variant="outlined" onClick={() => router.back()}>
-            {t("back", { default: "Back" })}
-          </Button>
-        </Box>
-      </Toolbar>
+    <PermissionGuard permissions={["role_access", "role_show"]}>
+      <Box sx={{ width: "100%" }}>
+        <Toolbar
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography sx={{ mb: 2 }} variant="h5" gutterBottom>
+            {t("titlePage")} {role?.title ? `- ${role.title}` : ""}
+          </Typography>
+          <Box sx={{ display: "flex", gap: 1 }}>
+            <Button variant="outlined" onClick={() => router.back()}>
+              {t("back", { default: "Back" })}
+            </Button>
+          </Box>
+        </Toolbar>
 
-      {/* Role data section */}
-      <TableContainer component={Paper} sx={{ mb: 3 }}>
-        <Typography variant="h6" sx={{ px: 2, pt: 2 }}>
-          {t("section_roleData")}
-        </Typography>
-        <Table size="small">
-          <TableBody>
-            {roleRows.map((row, i) => (
-              <TableRow key={i}>
-                <TableCell sx={{ width: 260, fontWeight: 600 }}>
-                  {row.label}
-                </TableCell>
-                <TableCell>{row.value}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-
-      {/* User section */}
-      {userRows.length > 0 && (
+        {/* Role data section */}
         <TableContainer component={Paper} sx={{ mb: 3 }}>
           <Typography variant="h6" sx={{ px: 2, pt: 2 }}>
-            {t("section_user")}
+            {t("section_roleData")}
           </Typography>
           <Table size="small">
             <TableBody>
-              {userRows.map((row, i) => (
+              {roleRows.map((row, i) => (
                 <TableRow key={i}>
                   <TableCell sx={{ width: 260, fontWeight: 600 }}>
                     {row.label}
@@ -149,37 +131,58 @@ const RoleDetailsPage: React.FC = () => {
             </TableBody>
           </Table>
         </TableContainer>
-      )}
 
-      {/* Permissions section */}
-      <TableContainer component={Paper} sx={{ mb: 3 }}>
-        <Typography variant="h6" sx={{ px: 2, pt: 2 }}>
-          {t("section_permissions")}
-        </Typography>
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              <TableCell>{t("permissionId")}</TableCell>
-              <TableCell>{t("permissionTitle")}</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {permissions.length ? (
-              permissions.map((perm: any) => (
-                <TableRow key={perm.id}>
-                  <TableCell>{perm.id}</TableCell>
-                  <TableCell>{perm.title ?? dash}</TableCell>
-                </TableRow>
-              ))
-            ) : (
+        {/* User section */}
+        {userRows.length > 0 && (
+          <TableContainer component={Paper} sx={{ mb: 3 }}>
+            <Typography variant="h6" sx={{ px: 2, pt: 2 }}>
+              {t("section_user")}
+            </Typography>
+            <Table size="small">
+              <TableBody>
+                {userRows.map((row, i) => (
+                  <TableRow key={i}>
+                    <TableCell sx={{ width: 260, fontWeight: 600 }}>
+                      {row.label}
+                    </TableCell>
+                    <TableCell>{row.value}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
+
+        {/* Permissions section */}
+        <TableContainer component={Paper} sx={{ mb: 3 }}>
+          <Typography variant="h6" sx={{ px: 2, pt: 2 }}>
+            {t("section_permissions")}
+          </Typography>
+          <Table size="small">
+            <TableHead>
               <TableRow>
-                <TableCell colSpan={2}>{t("noPermissions")}</TableCell>
+                <TableCell>{t("permissionId")}</TableCell>
+                <TableCell>{t("permissionTitle")}</TableCell>
               </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Box>
+            </TableHead>
+            <TableBody>
+              {permissions.length ? (
+                permissions.map((perm: any) => (
+                  <TableRow key={perm.id}>
+                    <TableCell>{perm.id}</TableCell>
+                    <TableCell>{perm.title ?? dash}</TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={2}>{t("noPermissions")}</TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Box>
+    </PermissionGuard>
   );
 };
 

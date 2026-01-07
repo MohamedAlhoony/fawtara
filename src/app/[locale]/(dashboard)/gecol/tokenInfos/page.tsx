@@ -34,6 +34,7 @@ import {
 import { formatDate } from "@/utils/helpers";
 import ExportButtons from "@/components/exportButtons/ExportButtons";
 import Link from "next/link";
+import { PermissionGuard } from "@/components/PermissionGuard";
 
 type GecolStatus = "completed" | "failed" | "rejected";
 
@@ -486,9 +487,16 @@ function Page() {
                       <TableCell>{row.payment_method?.name || "-"}</TableCell>
                       <TableCell>
                         {invoiceId ? (
-                          <Link href={`/${locale}/gecol/invoices/${invoiceId}`}>
-                            {invoiceLabel}
-                          </Link>
+                          <PermissionGuard
+                            permission="gecol_invoices_access"
+                            fallback={invoiceLabel}
+                          >
+                            <Link
+                              href={`/${locale}/gecol/invoices/${invoiceId}`}
+                            >
+                              {invoiceLabel}
+                            </Link>
+                          </PermissionGuard>
                         ) : (
                           "-"
                         )}
@@ -497,11 +505,19 @@ function Page() {
                         {formatDate(row.created_at, locale) ?? "-"}
                       </TableCell>
                       <TableCell>
-                        <Link href={`/${locale}/gecol/tokenInfos/${row.id}`}>
-                          <Button size="small" variant="text">
-                            {t("viewDetails") || "View details"}
-                          </Button>
-                        </Link>
+                        <PermissionGuard
+                          permissions={[
+                            "gecol_token_info_access",
+                            "gecol_token_info_show",
+                          ]}
+                          fallback={null}
+                        >
+                          <Link href={`/${locale}/gecol/tokenInfos/${row.id}`}>
+                            <Button size="small" variant="text">
+                              {t("viewDetails") || "View details"}
+                            </Button>
+                          </Link>
+                        </PermissionGuard>
                       </TableCell>
                     </TableRow>
                   );
