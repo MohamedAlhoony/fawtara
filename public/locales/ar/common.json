@@ -18,6 +18,7 @@
       "newBillIssuer": "مُصدر فاتورة جديد",
       "invoicesManagement": "أمر سداد الفواتير",
       "settingsManagement": "الإعدادات",
+      "paymentMethods": "طرق الدفع",
       "reportInvoices": "الفواتير",
       "settlements": "التسويات",
       "collections": "التحصيلات",
@@ -386,6 +387,8 @@
     },
     "common": {
       "cancel": "إلغاء",
+      "accessDenied": "تم رفض الوصول",
+      "noPermission": "ليس لديك إذن للوصول إلى هذه الصفحة.",
       "back": "رجوع"
     },
     "subCustomers": {
@@ -1362,6 +1365,26 @@
       "settlementReference": "مرجع التسوية",
       "billIssuerName": "اسم مصدر الفاتورة",
       "noInvoices": "لا توجد فواتير."
+    },
+    "paymentMethods": {
+      "title": "طرق الدفع",
+      "id": "المعرف",
+      "name": "الاسم",
+      "provider": "الموفر",
+      "identifier": "المعرف الفريد",
+      "user": "المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "status": "الحالة",
+      "details": "التفاصيل",
+      "rowsPerPage": "عدد الصفوف في الصفحة",
+      "createPaymentMethod": "إنشاء طريقة دفع",
+      "loadError": "فشل في تحميل طرق الدفع.",
+      "viewDetails": "عرض التفاصيل",
+      "statusConfirmTitle": "تغيير الحالة",
+      "statusConfirmEnable": "هل أنت متأكد أنك تريد تفعيل هذه طريقة الدفع؟",
+      "statusConfirmDisable": "هل أنت متأكد أنك تريد تعطيل هذه طريقة الدفع؟",
+      "cancel": "إلغاء",
+      "proceed": "متابعة"
     }
   }
 }

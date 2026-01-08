@@ -229,6 +229,13 @@ function Layout({ children }: { children: React.ReactNode }) {
         visible:
           hasPermission("audit_log_access") || hasPermission("audit_log_show"),
       },
+      {
+        title: t("dashboard.paymentMethods"),
+        icon: (color: any) => <CreditCard color={color} />,
+        url: "/payment-methods",
+        // legacy: routes.paymentMethods.allowedPermissions => ["payment_method_access"]
+        visible: true,
+      },
     ];
 
     const reportsSubItems = [

@@ -1232,3 +1232,69 @@ export const createSettlement = async ({
     invoice_payment_order_ids,
   });
 };
+
+export const getPaymentMethods = async ({
+  limit,
+  page,
+}: {
+  page: number; // items per page (per_page) – kept name for backwards compatibility
+  limit: number; // current page for pagination (?page=)
+}): Promise<any> => {
+  return api.get<any>(`/payment-methods-list/${limit}`, {
+    params: {
+      page: page,
+    },
+  });
+};
+
+export const enablePaymentMethod = async ({
+  paymentMethodId,
+}: {
+  paymentMethodId: string;
+}): Promise<any> => {
+  return api.post<any>(`/payment-methods/enable-payment-method`, {
+    id: paymentMethodId,
+  });
+};
+export const disablePaymentMethod = async ({
+  paymentMethodId,
+}: {
+  paymentMethodId: string;
+}): Promise<any> => {
+  return api.delete<any>(`/payment-methods/${paymentMethodId}`);
+};
+export const createPaymentMethod = async ({
+  name,
+  user_id,
+  provider,
+  identifier,
+  data,
+  logo = null,
+}: {
+  name: string;
+  user_id: number;
+  provider: string;
+  identifier: string;
+  data: {
+    secure_key: string;
+    merchant_id: string;
+    terminal_id: string;
+  };
+  logo?: File | null;
+}): Promise<any> => {
+  const formData = new FormData();
+  formData.append("name", name);
+  formData.append("user_id", String(user_id));
+  formData.append("provider", provider);
+  formData.append("identifier", identifier);
+  formData.append("data", JSON.stringify(data));
+  if (logo) {
+    formData.append("logo", logo);
+  }
+
+  return api.post<any>("/payment-methods", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+};

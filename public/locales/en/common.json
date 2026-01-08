@@ -26,6 +26,7 @@
       "settingsManagement": "Settings Management",
       "activityTypes": "Activity Types",
       "cities": "Cities",
+      "paymentMethods": "Payment Methods",
       "toDate": "To Date",
       "fromDate": "From Date",
       "auditLogs": "Audit Logs",
@@ -388,7 +389,10 @@
       "subCustomerCreatedAt": "Sub customer created at"
     },
     "common": {
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "accessDenied": "Access Denied",
+      "back": "Back",
+      "noPermission": "You do not have permission to access this page."
     },
     "subCustomers": {
       "title": "Sub Customers",
@@ -1366,6 +1370,26 @@
       "settlementReference": "Settlement Reference",
       "billIssuerName": "Bill Issuer Name",
       "noInvoices": "No invoices found."
+    },
+    "paymentMethods": {
+      "title": "Payment methods",
+      "id": "ID",
+      "name": "Name",
+      "provider": "Provider",
+      "identifier": "Identifier",
+      "user": "User",
+      "createdAt": "Created at",
+      "status": "Status",
+      "details": "Details",
+      "rowsPerPage": "Rows per page",
+      "createPaymentMethod": "Create payment method",
+      "loadError": "Failed to load payment methods.",
+      "viewDetails": "View details",
+      "statusConfirmTitle": "Change status",
+      "statusConfirmEnable": "Are you sure you want to enable this payment method?",
+      "statusConfirmDisable": "Are you sure you want to disable this payment method?",
+      "cancel": "Cancel",
+      "proceed": "Proceed"
     }
   }
 }

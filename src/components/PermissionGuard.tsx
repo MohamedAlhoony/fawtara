@@ -15,14 +15,14 @@ interface PermissionGuardProps {
 
 /**
  * PermissionGuard component - Protects page content based on user permissions
- * 
+ *
  * Usage:
  * ```tsx
  * // Single permission
  * <PermissionGuard permission={FrontendPermissions.USERS_VIEW}>
  *   <YourPageContent />
  * </PermissionGuard>
- * 
+ *
  * // Multiple permissions (user needs ANY of them)
  * <PermissionGuard permissions={[FrontendPermissions.USERS_VIEW, FrontendPermissions.USERS_EDIT]}>
  *   <YourPageContent />
@@ -40,12 +40,14 @@ export const PermissionGuard: React.FC<PermissionGuardProps> = ({
 
   // Validate that either permission or permissions is provided
   if (!permission && !permissions) {
-    console.error('PermissionGuard: Either permission or permissions prop must be provided');
+    console.error(
+      "PermissionGuard: Either permission or permissions prop must be provided"
+    );
     return null;
   }
 
   // Check permissions - if permissions array is provided, check if user has any of them
-  const hasAccess = permissions 
+  const hasAccess = permissions
     ? hasAnyPermission(permissions)
     : hasPermission(permission!);
 
