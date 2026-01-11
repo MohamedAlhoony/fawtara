@@ -1417,7 +1417,7 @@
       "user": "المستخدم",
       "provider": "المزود",
       "identifier": "المعرف",
-      "dataSection": "بيانات التكوين",
+      "dataSection": "بيانات اضافية",
       "dataKey": "المفتاح",
       "dataValue": "القيمة",
       "createButton": "إنشاء",
