@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { useForm, Controller } from "react-hook-form";
+import React, { useState } from "react";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   Box,
@@ -11,20 +11,22 @@ import {
   Typography,
   Autocomplete,
   CircularProgress,
+  IconButton,
 } from "@mui/material";
+import { Add, Delete } from "@mui/icons-material";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useTranslations } from "use-intl";
 import { createPaymentMethod, getUsersList } from "@/lib/api";
+
+type DataField = { key: string; value: string };
 
 type CreatePaymentMethodFormValues = {
   name: string;
   user_id: number | null;
   provider: string;
   identifier: string;
-  secure_key: string;
-  merchant_id: string;
-  terminal_id: string;
+  data: DataField[];
 };
 
 function CreatePaymentMethodPage() {
@@ -42,10 +44,13 @@ function CreatePaymentMethodPage() {
       user_id: null,
       provider: "",
       identifier: "",
-      secure_key: "",
-      merchant_id: "",
-      terminal_id: "",
+      data: [{ key: "", value: "" }],
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "data",
   });
 
   const { data: usersData, isLoading: loadingUsers } = useQuery({
@@ -63,11 +68,10 @@ function CreatePaymentMethodPage() {
         user_id: Number(payload.user_id),
         provider: payload.provider,
         identifier: payload.identifier,
-        data: {
-          secure_key: payload.secure_key,
-          merchant_id: payload.merchant_id,
-          terminal_id: payload.terminal_id,
-        },
+        data: payload.data.reduce((acc, cur) => {
+          if (cur.key) acc[cur.key] = cur.value;
+          return acc;
+        }, {} as Record<string, string>),
       }),
     onSuccess: (res) => {
       if (res?.data?.code === 201 || res?.data?.code === 200) {
@@ -103,7 +107,7 @@ function CreatePaymentMethodPage() {
 
       <Grid container spacing={2}>
         {/* Name */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Controller
             name="name"
             control={control}
@@ -127,7 +131,7 @@ function CreatePaymentMethodPage() {
         </Grid>
 
         {/* User (owner) */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Controller
             name="user_id"
             control={control}
@@ -141,7 +145,6 @@ function CreatePaymentMethodPage() {
                 <Autocomplete
                   options={users}
                   loading={loadingUsers}
-                  getOptionKey={(option) => option.id}
                   getOptionLabel={(option: any) =>
                     option.full_name || option.name || ""
                   }
@@ -179,7 +182,7 @@ function CreatePaymentMethodPage() {
         </Grid>
 
         {/* Provider */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Controller
             name="provider"
             control={control}
@@ -199,7 +202,7 @@ function CreatePaymentMethodPage() {
         </Grid>
 
         {/* Identifier */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Controller
             name="identifier"
             control={control}
@@ -217,74 +220,95 @@ function CreatePaymentMethodPage() {
             )}
           />
         </Grid>
-
-        {/* Secure key */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Controller
-            name="secure_key"
-            control={control}
-            rules={{
-              required: t("createPaymentMethod.messages.secureKeyIsRequired"),
-            }}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                label={t("createPaymentMethod.secureKey")}
-                fullWidth
-                error={!!errors.secure_key}
-                helperText={errors.secure_key?.message}
-              />
-            )}
-          />
-        </Grid>
-
-        {/* Merchant ID */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Controller
-            name="merchant_id"
-            control={control}
-            rules={{
-              required: t("createPaymentMethod.messages.merchantIdIsRequired"),
-            }}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                label={t("createPaymentMethod.merchantId")}
-                fullWidth
-                error={!!errors.merchant_id}
-                helperText={errors.merchant_id?.message}
-              />
-            )}
-          />
-        </Grid>
-
-        {/* Terminal ID */}
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Controller
-            name="terminal_id"
-            control={control}
-            rules={{
-              required: t("createPaymentMethod.messages.terminalIdIsRequired"),
-            }}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                label={t("createPaymentMethod.terminalId")}
-                fullWidth
-                error={!!errors.terminal_id}
-                helperText={errors.terminal_id?.message}
-              />
-            )}
-          />
-        </Grid>
       </Grid>
+
+      {/* Dynamic Data Fields */}
+      <Box mt={2}>
+        <Typography variant="subtitle1" mb={1}>
+          {t("createPaymentMethod.dataSection", {
+            default: "Configuration Data",
+          })}
+        </Typography>
+        <Grid container spacing={2}>
+          {fields.map((item, idx) => (
+            <React.Fragment key={item.id}>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Controller
+                  name={`data.${idx}.key`}
+                  control={control}
+                  rules={
+                    {
+                      // required: t(
+                      //   "createPaymentMethod.messages.dataKeyIsRequired"
+                      // ),
+                    }
+                  }
+                  render={({ field }) => (
+                    <TextField
+                      {...field}
+                      label={t("createPaymentMethod.dataKey")}
+                      fullWidth
+                      error={!!errors.data?.[idx]?.key}
+                      helperText={errors.data?.[idx]?.key?.message}
+                    />
+                  )}
+                />
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Controller
+                  name={`data.${idx}.value`}
+                  control={control}
+                  rules={
+                    {
+                      // required: t(
+                      //   "createPaymentMethod.messages.dataValueIsRequired"
+                      // ),
+                    }
+                  }
+                  render={({ field }) => (
+                    <TextField
+                      {...field}
+                      label={t("createPaymentMethod.dataValue")}
+                      fullWidth
+                      error={!!errors.data?.[idx]?.value}
+                      helperText={errors.data?.[idx]?.value?.message}
+                    />
+                  )}
+                />
+              </Grid>
+              <Grid
+                size={{ xs: 12 }}
+                sx={{ display: "flex", alignItems: "center" }}
+              >
+                <IconButton
+                  aria-label="remove"
+                  color="error"
+                  disabled={fields.length === 1}
+                  onClick={() => remove(idx)}
+                >
+                  <Delete />
+                </IconButton>
+                {idx === fields.length - 1 && (
+                  <IconButton
+                    aria-label="add"
+                    color="primary"
+                    onClick={() => append({ key: "", value: "" })}
+                  >
+                    <Add />
+                  </IconButton>
+                )}
+              </Grid>
+            </React.Fragment>
+          ))}
+        </Grid>
+      </Box>
 
       <Box mt={2} display="flex" gap={2}>
         <Button
           type="submit"
           variant="contained"
           color="primary"
-          loading={createPaymentMethodMutation.isPending}
+          disabled={createPaymentMethodMutation.isPending}
         >
           {t("createPaymentMethod.createButton")}
         </Button>

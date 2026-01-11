@@ -1422,19 +1422,18 @@
       "user": "User",
       "provider": "Provider",
       "identifier": "Identifier",
-      "secureKey": "Secure key",
-      "merchantId": "Merchant ID",
-      "terminalId": "Terminal ID",
+      "dataSection": "Configuration Data",
+      "dataKey": "Key",
+      "dataValue": "Value",
       "createButton": "Create",
       "messages": {
-        "nameIsRequired": "Name is required.",
-        "nameMinLength": "Name must be at least 3 characters.",
-        "userIsRequired": "User is required.",
-        "providerIsRequired": "Provider is required.",
-        "identifierIsRequired": "Identifier is required.",
-        "secureKeyIsRequired": "Secure key is required.",
-        "merchantIdIsRequired": "Merchant ID is required.",
-        "terminalIdIsRequired": "Terminal ID is required."
+        "nameIsRequired": "Name is required",
+        "nameMinLength": "Name must be at least 3 characters",
+        "userIsRequired": "User is required",
+        "providerIsRequired": "Provider is required",
+        "identifierIsRequired": "Identifier is required",
+        "dataKeyIsRequired": "Key is required",
+        "dataValueIsRequired": "Value is required"
       }
     }
   }

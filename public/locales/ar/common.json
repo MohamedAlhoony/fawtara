@@ -1415,21 +1415,20 @@
       "title": "إنشاء وسيلة دفع",
       "name": "الاسم",
       "user": "المستخدم",
-      "provider": "المزوّد",
-      "identifier": "المعرّف",
-      "secureKey": "المفتاح السري",
-      "merchantId": "معرّف التاجر",
-      "terminalId": "معرّف الجهاز",
+      "provider": "المزود",
+      "identifier": "المعرف",
+      "dataSection": "بيانات التكوين",
+      "dataKey": "المفتاح",
+      "dataValue": "القيمة",
       "createButton": "إنشاء",
       "messages": {
-        "nameIsRequired": "الاسم مطلوب.",
-        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل.",
-        "userIsRequired": "المستخدم مطلوب.",
-        "providerIsRequired": "المزوّد مطلوب.",
-        "identifierIsRequired": "المعرّف مطلوب.",
-        "secureKeyIsRequired": "المفتاح السري مطلوب.",
-        "merchantIdIsRequired": "معرّف التاجر مطلوب.",
-        "terminalIdIsRequired": "معرّف الجهاز مطلوب."
+        "nameIsRequired": "الاسم مطلوب",
+        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "userIsRequired": "المستخدم مطلوب",
+        "providerIsRequired": "المزود مطلوب",
+        "identifierIsRequired": "المعرف مطلوب",
+        "dataKeyIsRequired": "المفتاح مطلوب",
+        "dataValueIsRequired": "القيمة مطلوبة"
       }
     }
   }

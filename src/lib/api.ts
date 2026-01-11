@@ -1283,13 +1283,9 @@ export const createPaymentMethod = async ({
   user_id: number;
   provider: string;
   identifier: string;
-  data: {
-    secure_key: string;
-    merchant_id: string;
-    terminal_id: string;
-  };
+  data: Record<string, any>;
 }): Promise<any> => {
-  return api.post<any>("/payment-methods", {
+  return api.post<any>(`/payment-methods`, {
     name,
     user_id,
     provider,
@@ -1311,11 +1307,7 @@ export const updatePaymentMethod = async ({
   user_id: number;
   provider: string;
   identifier: string;
-  data: {
-    secure_key: string;
-    merchant_id: string;
-    terminal_id: string;
-  };
+  data: Record<string, any>;
 }): Promise<any> => {
   return api.put<any>(`/payment-methods/${paymentMethodId}`, {
     name,
