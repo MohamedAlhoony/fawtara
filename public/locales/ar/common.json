@@ -1426,6 +1426,7 @@
         "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل",
         "userIsRequired": "المستخدم مطلوب",
         "providerIsRequired": "المزود مطلوب",
+        "dataKeyDuplicate": "المفتاح مكرر",
         "identifierIsRequired": "المعرف مطلوب",
         "dataKeyIsRequired": "المفتاح مطلوب",
         "dataValueIsRequired": "القيمة مطلوبة"

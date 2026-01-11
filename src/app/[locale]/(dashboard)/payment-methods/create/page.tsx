@@ -236,13 +236,26 @@ function CreatePaymentMethodPage() {
                 <Controller
                   name={`data.${idx}.key`}
                   control={control}
-                  rules={
-                    {
-                      // required: t(
-                      //   "createPaymentMethod.messages.dataKeyIsRequired"
-                      // ),
-                    }
-                  }
+                  rules={{
+                    // required: t("createPaymentMethod.messages.dataKeyIsRequired"),
+                    validate: (value) => {
+                      // Check for duplicate keys
+                      if (
+                        value &&
+                        control._formValues.data
+                          .filter((_: any, i: any) => i !== idx)
+                          .some((field: DataField) => field.key === value)
+                      ) {
+                        return t(
+                          "createPaymentMethod.messages.dataKeyDuplicate",
+                          {
+                            default: "Key must be unique",
+                          }
+                        );
+                      }
+                      return true;
+                    },
+                  }}
                   render={({ field }) => (
                     <TextField
                       {...field}

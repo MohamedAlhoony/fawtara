@@ -1430,6 +1430,7 @@
         "nameIsRequired": "Name is required",
         "nameMinLength": "Name must be at least 3 characters",
         "userIsRequired": "User is required",
+        "dataKeyDuplicate": "Duplicate key",
         "providerIsRequired": "Provider is required",
         "identifierIsRequired": "Identifier is required",
         "dataKeyIsRequired": "Key is required",
