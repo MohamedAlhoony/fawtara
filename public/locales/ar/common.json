@@ -1385,6 +1385,52 @@
       "statusConfirmDisable": "هل أنت متأكد أنك تريد تعطيل هذه طريقة الدفع؟",
       "cancel": "إلغاء",
       "proceed": "متابعة"
+    },
+    "paymentMethodDetails": {
+      "title": "تفاصيل وسيلة الدفع",
+      "loadError": "فشل في جلب تفاصيل وسيلة الدفع.",
+      "back": "رجوع",
+      "id": "المعرف",
+      "name": "الاسم",
+      "provider": "المزوّد",
+      "identifier": "المعرّف",
+      "userId": "معرّف المستخدم",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "تاريخ التعديل",
+      "deletedAt": "تاريخ الحذف",
+      "notDeleted": "غير محذوفة",
+      "logo": "الشعار",
+      "secureKey": "المفتاح السري",
+      "merchantId": "معرّف التاجر",
+      "terminalId": "معرّف الجهاز",
+      "userName": "اسم المستخدم",
+      "userFullName": "الاسم الكامل للمستخدم",
+      "userPhone": "هاتف المستخدم",
+      "email": "البريد الإلكتروني",
+      "section_paymentMethodData": "بيانات وسيلة الدفع",
+      "section_configData": "بيانات الإعدادات",
+      "section_userData": "بيانات المستخدم"
+    },
+    "createPaymentMethod": {
+      "title": "إنشاء وسيلة دفع",
+      "name": "الاسم",
+      "user": "المستخدم",
+      "provider": "المزوّد",
+      "identifier": "المعرّف",
+      "secureKey": "المفتاح السري",
+      "merchantId": "معرّف التاجر",
+      "terminalId": "معرّف الجهاز",
+      "createButton": "إنشاء",
+      "messages": {
+        "nameIsRequired": "الاسم مطلوب.",
+        "nameMinLength": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "userIsRequired": "المستخدم مطلوب.",
+        "providerIsRequired": "المزوّد مطلوب.",
+        "identifierIsRequired": "المعرّف مطلوب.",
+        "secureKeyIsRequired": "المفتاح السري مطلوب.",
+        "merchantIdIsRequired": "معرّف التاجر مطلوب.",
+        "terminalIdIsRequired": "معرّف الجهاز مطلوب."
+      }
     }
   }
 }

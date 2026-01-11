@@ -1390,6 +1390,52 @@
       "statusConfirmDisable": "Are you sure you want to disable this payment method?",
       "cancel": "Cancel",
       "proceed": "Proceed"
+    },
+    "paymentMethodDetails": {
+      "title": "Payment Method Details",
+      "loadError": "Failed to load payment method details.",
+      "back": "Back",
+      "id": "ID",
+      "name": "Name",
+      "provider": "Provider",
+      "identifier": "Identifier",
+      "userId": "User ID",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "deletedAt": "Deleted at",
+      "notDeleted": "Not deleted",
+      "logo": "Logo",
+      "secureKey": "Secure key",
+      "merchantId": "Merchant ID",
+      "terminalId": "Terminal ID",
+      "userName": "Username",
+      "userFullName": "User full name",
+      "userPhone": "User phone",
+      "email": "Email",
+      "section_paymentMethodData": "Payment method data",
+      "section_configData": "Configuration data",
+      "section_userData": "User data"
+    },
+    "createPaymentMethod": {
+      "title": "Create Payment Method",
+      "name": "Name",
+      "user": "User",
+      "provider": "Provider",
+      "identifier": "Identifier",
+      "secureKey": "Secure key",
+      "merchantId": "Merchant ID",
+      "terminalId": "Terminal ID",
+      "createButton": "Create",
+      "messages": {
+        "nameIsRequired": "Name is required.",
+        "nameMinLength": "Name must be at least 3 characters.",
+        "userIsRequired": "User is required.",
+        "providerIsRequired": "Provider is required.",
+        "identifierIsRequired": "Identifier is required.",
+        "secureKeyIsRequired": "Secure key is required.",
+        "merchantIdIsRequired": "Merchant ID is required.",
+        "terminalIdIsRequired": "Terminal ID is required."
+      }
     }
   }
 }

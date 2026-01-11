@@ -1263,13 +1263,21 @@ export const disablePaymentMethod = async ({
 }): Promise<any> => {
   return api.delete<any>(`/payment-methods/${paymentMethodId}`);
 };
+
+export const getPaymentMethodById = async ({
+  paymentMethodId,
+}: {
+  paymentMethodId: string;
+}): Promise<any> => {
+  return api.get<any>(`/payment-methods/${paymentMethodId}`);
+};
+
 export const createPaymentMethod = async ({
   name,
   user_id,
   provider,
   identifier,
   data,
-  logo = null,
 }: {
   name: string;
   user_id: number;
@@ -1280,21 +1288,40 @@ export const createPaymentMethod = async ({
     merchant_id: string;
     terminal_id: string;
   };
-  logo?: File | null;
 }): Promise<any> => {
-  const formData = new FormData();
-  formData.append("name", name);
-  formData.append("user_id", String(user_id));
-  formData.append("provider", provider);
-  formData.append("identifier", identifier);
-  formData.append("data", JSON.stringify(data));
-  if (logo) {
-    formData.append("logo", logo);
-  }
+  return api.post<any>("/payment-methods", {
+    name,
+    user_id,
+    provider,
+    identifier,
+    data,
+  });
+};
 
-  return api.post<any>("/payment-methods", formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+export const updatePaymentMethod = async ({
+  paymentMethodId,
+  name,
+  user_id,
+  provider,
+  identifier,
+  data,
+}: {
+  paymentMethodId: string;
+  name: string;
+  user_id: number;
+  provider: string;
+  identifier: string;
+  data: {
+    secure_key: string;
+    merchant_id: string;
+    terminal_id: string;
+  };
+}): Promise<any> => {
+  return api.put<any>(`/payment-methods/${paymentMethodId}`, {
+    name,
+    user_id,
+    provider,
+    identifier,
+    data,
   });
 };
