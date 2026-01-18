@@ -573,11 +573,8 @@ export const createBillIssuer = async ({
   authorizedEmployee,
   authorizedPhoneNumber,
   activityTypeId,
-  commissionType,
-  commissionValue,
-  becomCommissionType,
-  becomCommissionValue,
   logo,
+  commission_structures,
 }: {
   arabicName: string;
   englishName: string;
@@ -586,11 +583,15 @@ export const createBillIssuer = async ({
   authorizedEmployee: string;
   authorizedPhoneNumber: string;
   activityTypeId: string;
-  commissionType?: "PERCENTAGE" | "FIXED";
-  commissionValue?: string;
-  becomCommissionType?: "PERCENTAGE" | "FIXED";
-  becomCommissionValue?: string;
   logo?: File;
+  commission_structures: Array<{
+    service_id: "GECOL" | "Fawtara";
+    sales_target: number;
+    starting_package_value: number;
+    libyana_commission_percentage: number;
+    company_commission_percentage: number;
+    becom_commission_percentage: number;
+  }>;
 }): Promise<any> => {
   const formData = new FormData();
   formData.append("name_ar", arabicName);
@@ -601,21 +602,14 @@ export const createBillIssuer = async ({
   formData.append("authorized_phone", authorizedPhoneNumber);
   formData.append("activity_type_id", activityTypeId);
 
-  if (commissionType) {
-    formData.append("commission_type", commissionType);
-  }
-  if (commissionValue) {
-    formData.append("commission_value", commissionValue);
-  }
-  if (becomCommissionType) {
-    formData.append("becom_commission_type", becomCommissionType);
-  }
-  if (becomCommissionValue) {
-    formData.append("becom_commission_value", becomCommissionValue);
-  }
   if (logo) {
     formData.append("logo", logo);
   }
+
+  formData.append(
+    "commission_structures",
+    JSON.stringify(commission_structures)
+  );
 
   return api.post<any>("/bill-issuers", formData, {
     headers: {

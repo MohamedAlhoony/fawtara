@@ -234,7 +234,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         icon: (color: any) => <CreditCard color={color} />,
         url: "/payment-methods",
         // legacy: routes.paymentMethods.allowedPermissions => ["payment_method_access"]
-        visible: true,
+        visible: hasPermission("payment_method_access"),
       },
     ];
 

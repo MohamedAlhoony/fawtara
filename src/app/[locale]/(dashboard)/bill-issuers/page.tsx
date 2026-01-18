@@ -61,9 +61,9 @@ function BillIssuersPage() {
     staleTime: 5000,
   });
 
-  const billIssuers = data?.data?.data?.data ?? [];
-  const currentPage = data?.data?.data?.current_page ?? page;
-  const lastPage = data?.data?.data?.last_page ?? 0;
+  const billIssuers = data?.data?.data ?? [];
+  const currentPage = data?.data?.current_page ?? page;
+  const lastPage = data?.data?.last_page ?? 0;
 
   // options menu state (similar to customers page)
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -115,7 +115,7 @@ function BillIssuersPage() {
       limit: 1000000,
       all: true,
     });
-    return res?.data?.data?.data ?? [];
+    return res?.data?.data ?? [];
   };
 
   const getExportData = (items: any[]) =>
